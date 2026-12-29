@@ -26,9 +26,9 @@
   --bg:#1e1f22; --bg2:#2b2d31; --bg3:#313338; --bg4:#383a40; --input:#1e1f22;
   --text:#dbdee1; --muted:#949ba4; --faint:#80848e; --blurple:#5865f2; --blurple-h:#4752c4;
   --green:#248046; --red:#da373c; --yellow:#f0b232; --border:#1a1b1e; --border2:#3f4147;
-  --link:#00a8fc; --mention-bg:rgba(88,101,242,.3); --toolbar-h:57px; --dock-h:118px;
-  /* hiérarchie des couches : outils de bloc < barre < dock < tiroirs < popover < drag < toast < dépôt fichier (dialogues natifs au-dessus de tout) */
-  --z-tools:22; --z-toolbar:30; --z-dock:40; --z-backdrop:50; --z-drawer:55; --z-pop:70; --z-drag:90; --z-toast:100; --z-drop:110;
+  --link:#00a8fc; --mention-bg:rgba(88,101,242,.3); --toolbar-h:57px; --dock-h:118px; --side-w:266px;
+  /* hiérarchie des couches : outils de bloc < barre < navigation < dock < tiroirs < popover < drag < toast < dépôt fichier (dialogues natifs au-dessus de tout) */
+  --z-tools:22; --z-toolbar:30; --z-side:35; --z-dock:40; --z-backdrop:50; --z-drawer:55; --z-pop:70; --z-drag:90; --z-toast:100; --z-drop:110;
   --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
   --font-ui:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   --font-code:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -38,7 +38,10 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.5 var(--font-ui);
   letter-spacing:-.004em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-left:var(--side-w);
   padding-bottom:calc(var(--dock-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 30px)}
+body.side-collapsed{--side-w:70px}
+body.view-other{padding-bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button{font:inherit;letter-spacing:inherit;cursor:pointer}
 input,textarea,select{font:inherit;letter-spacing:inherit;color:var(--text);background:var(--input);border:1px solid var(--border);border-radius:6px;padding:8px 10px;width:100%;min-height:36px}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--blurple);outline-offset:-1px}
@@ -89,9 +92,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .discord-canvas{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px 22px 22px;
   box-shadow:0 18px 44px rgba(0,0,0,.32)}
 /* dock flottant de blocs */
-.dock{position:fixed;left:50%;transform:translateX(-50%);z-index:var(--z-dock);
+.dock{position:fixed;left:calc(50% + var(--side-w)/2);transform:translateX(-50%);z-index:var(--z-dock);
   bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  width:min(1020px,calc(100vw - 24px));
+  width:min(1020px,calc(100vw - 24px - var(--side-w)));
   background:rgba(35,36,40,.96);border:1px solid var(--border2);border-radius:18px;
   box-shadow:0 18px 44px rgba(0,0,0,.55);padding:9px 12px 11px;backdrop-filter:blur(10px)}
 .dock-head{display:flex;align-items:baseline;gap:10px;margin:0 2px 8px;min-width:0}
@@ -199,7 +202,7 @@ body.dragging .drop-end{border-color:rgba(88,101,242,.65);color:#c9cdfb;backgrou
 .drag-ghost .pic svg{width:20px;height:20px}.drag-ghost.no-drop{border-color:var(--red);opacity:.75}
 @keyframes flashRing{0%{box-shadow:0 0 0 3px var(--blurple)}100%{box-shadow:0 0 0 3px transparent}}
 .flash{animation:flashRing 1.4s ease-out}
-#toast{position:fixed;left:50%;bottom:calc(var(--dock-h) + 26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:var(--z-toast);
+#toast{position:fixed;left:calc(50% + var(--side-w)/2);bottom:calc(var(--dock-h) + 26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:var(--z-toast);
   background:#111214;color:#fff;border:1px solid var(--border2);border-radius:10px;padding:11px 16px;
   font-size:14.5px;font-weight:600;letter-spacing:-.01em;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
   max-width:92vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
@@ -457,10 +460,203 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
   h2.zone{font-size:17px}
   .card>h3{font-size:16px}
 }
+/* ---------- tableau de bord : navigation latérale + vues ---------- */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--side-w);z-index:var(--z-side);
+  background:#232428;border-right:1px solid var(--border);display:flex;flex-direction:column;
+  padding:14px 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  overflow-y:auto;overscroll-behavior:contain;transition:width .2s ease,transform .22s ease}
+.side-top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.side-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.side-brand svg{width:32px;height:32px;flex:none}
+.side-brand .bname{font-family:var(--font-display);font-size:18px;font-weight:800;color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.side-brand .bname em{font-style:normal;background:linear-gradient(90deg,#8b95ff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sideCollapse{flex:none}
+.guild-pick{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--bg3);
+  border:1px solid var(--border2);border-radius:10px;padding:9px 11px;color:var(--text);min-height:52px;margin-bottom:14px}
+.guild-pick:hover{border-color:var(--blurple)}
+.guild-pick .gava{width:34px;height:34px;border-radius:50%;flex:none;background:var(--blurple);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:750;overflow:hidden}
+.guild-pick .gava img{width:100%;height:100%;object-fit:cover}
+.guild-pick .gname{flex:1;min-width:0;font-weight:700;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guild-pick .gsub{display:block;font-weight:500;font-size:11.5px;color:var(--muted);white-space:normal;line-height:1.3}
+.guild-pick .chev{color:var(--muted);flex:none}
+.side-nav{display:flex;flex-direction:column;gap:3px}
+.side-nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;
+  color:var(--muted);border-radius:8px;padding:9px 11px;min-height:40px;font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.side-nav button svg{width:19px;height:19px;flex:none}
+.side-nav button:hover{background:var(--bg3);color:var(--text)}
+.side-nav button.active{background:var(--blurple);color:#fff}
+.side-nav button .nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:750;
+  border-radius:999px;padding:1px 7px;flex:none}
+.side-nav button.active .nav-badge{background:rgba(255,255,255,.28)}
+.side-section{font-size:11px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:16px 11px 7px}
+.side-foot{margin-top:auto;padding-top:14px;font-size:12px;color:var(--faint);line-height:1.45}
+.side-foot .botline{display:flex;align-items:center;gap:8px;color:var(--muted);font-weight:600}
+.side-foot .botline img{width:24px;height:24px;border-radius:50%;flex:none;background:var(--blurple)}
+#sideBackdrop{position:fixed;inset:0;z-index:57;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+#sideBackdrop.show{opacity:1;pointer-events:auto}
+#menuBtn{display:none}
+body.side-collapsed .side-brand .bname,body.side-collapsed .guild-pick .gname,
+body.side-collapsed .guild-pick .chev,body.side-collapsed .side-nav button span,
+body.side-collapsed .side-section,body.side-collapsed .side-foot{display:none}
+body.side-collapsed .sidebar{padding-left:10px;padding-right:10px}
+body.side-collapsed .side-top{flex-direction:column}
+body.side-collapsed .guild-pick{justify-content:center;padding:8px 4px}
+body.side-collapsed .side-nav button{justify-content:center;padding:10px 4px;position:relative}
+body.side-collapsed .side-nav button .nav-badge{position:absolute;top:3px;right:3px;margin:0;padding:0 5px;font-size:10px}
+.view-wrap{max-width:1020px;margin:0 auto;padding:22px 20px 10px}
+.view-head{margin-bottom:16px}
+.view-head h2{font-family:var(--font-display);font-size:25px;font-weight:800;letter-spacing:-.02em;color:#fff;margin:0 0 5px;
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.view-head p{margin:0;color:var(--muted);font-size:14px;max-width:760px}
+.badge.hosted{background:rgba(168,85,247,.18);color:#d8b4fe;border:1px solid rgba(168,85,247,.5);font-size:11.5px;padding:3px 8px;border-radius:999px}
+.badge.live{background:rgba(36,128,70,.2);color:#57f287;border:1px solid rgba(36,128,70,.5);font-size:11.5px;padding:3px 8px;border-radius:999px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.grid2>.card{margin-bottom:0}
+.view-wrap .card{background:var(--bg2)}
+.copyrow{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:8px;padding:8px 10px;margin-bottom:8px;min-width:0}
+.copyrow code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9cdfb;font-size:13px}
+.copyrow .prev{flex:1.2;min-width:0;color:var(--text);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copyrow .fmt{flex:none;font-size:11px;font-weight:750;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;width:74px}
+.copyrow .btn{flex:none}
+.kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted)}
+.kv b{color:var(--text)}
+.empty{border:1.5px dashed var(--border2);border-radius:12px;padding:24px 18px;text-align:center;color:var(--muted);font-size:14px}
+.empty b{color:var(--text)}
+.list-scroll{max-height:460px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+.chan-cat{font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:14px 4px 6px}
+.chan-cat:first-child{margin-top:2px}
+.chan-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:1px solid transparent;
+  color:var(--muted);border-radius:8px;padding:7px 10px;min-height:38px;font-size:14.5px;font-weight:600}
+.chan-row .hash{color:var(--faint);font-weight:700;flex:none}
+.chan-row .cname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chan-row .ctopic{font-size:12px;font-weight:500;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+button.chan-row:hover{background:var(--bg3);color:var(--text)}
+.chan-row.selected{background:rgba(88,101,242,.22);border-color:rgba(88,101,242,.6);color:#fff}
+.chan-row.muted{opacity:.55;cursor:default}
+.chan-row .iconbtn{min-width:30px;min-height:30px;padding:2px 7px;flex:none}
+.role-row,.emoji-grid{display:flex;flex-wrap:wrap;gap:7px}
+.role-chip{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--border2);
+  border-radius:999px;padding:5px 11px 5px 8px;font-size:13px;font-weight:650;color:var(--text);min-height:32px}
+.role-chip:hover{border-color:var(--blurple)}
+.role-chip i{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.25)}
+.emoji-btn{background:var(--bg);border:1px solid var(--border2);border-radius:9px;padding:7px;min-width:52px;min-height:52px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:10.5px;max-width:96px}
+.emoji-btn:hover{border-color:var(--blurple);color:var(--text)}
+.emoji-btn img{width:30px;height:30px;object-fit:contain}
+.emoji-btn span{max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guild-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.guild-card{display:flex;align-items:center;gap:11px;text-align:left;background:var(--bg3);border:1.5px solid var(--border2);
+  border-radius:11px;padding:11px 12px;color:var(--text);min-height:62px;min-width:0}
+.guild-card:hover{border-color:var(--blurple)}
+.guild-card.selected{border-color:var(--blurple);background:rgba(88,101,242,.16)}
+.guild-card .gava{width:40px;height:40px;border-radius:50%;flex:none;background:var(--blurple);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:750;overflow:hidden}
+.guild-card .gava img{width:100%;height:100%;object-fit:cover}
+.guild-card .gname{font-weight:700;color:#fff;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.guild-card .gsub{font-size:12px;color:var(--muted)}
+.srv-info{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.srv-info .gava{width:62px;height:62px;border-radius:50%;background:var(--blurple);color:#fff;flex:none;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;overflow:hidden}
+.srv-info .gava img{width:100%;height:100%;object-fit:cover}
+.srv-info h3{margin:0;font-family:var(--font-display);font-size:20px;color:#fff}
+.perm-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.perm-grid .check{font-size:13.5px;padding:5px 0}
+.swatch-grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.swatch{width:38px;height:38px;border-radius:9px;border:1px solid rgba(255,255,255,.22);padding:0;position:relative}
+.swatch:hover{outline:2px solid #fff;outline-offset:1px}
+.swatch span{position:absolute;left:0;right:0;bottom:-16px;font-size:9.5px;color:var(--faint);text-align:center}
+.md-table{display:flex;flex-direction:column;gap:8px}
+.md-row{display:grid;grid-template-columns:minmax(150px,1fr) 1.2fr auto;gap:12px;align-items:center;
+  background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:8px 11px;min-width:0}
+.md-row code{color:#c9cdfb;font-size:12.5px;overflow-wrap:anywhere}
+.md-row .render{min-width:0;font-size:14px;overflow-wrap:anywhere}
+.item-row{border:1px solid var(--border2);border-radius:10px;padding:12px;margin-bottom:10px;background:rgba(0,0,0,.16)}
+.item-row .ihead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.item-row .iname{font-family:var(--font-display);font-size:15.5px;font-weight:730;color:#fff;overflow-wrap:anywhere}
+.item-row .imeta{font-size:12.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.item-row .iactions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.countdown{font-family:var(--font-code);font-size:12.5px;color:#c9cdfb}
+.status-tag{font-size:11px;font-weight:750;border-radius:999px;padding:2px 8px;flex:none}
+.status-tag.pending{background:rgba(88,101,242,.22);color:#c9cdfb;border:1px solid rgba(88,101,242,.55)}
+.status-tag.sent{background:rgba(36,128,70,.2);color:#57f287;border:1px solid rgba(36,128,70,.5)}
+.status-tag.failed,.status-tag.missed{background:rgba(218,55,60,.16);color:#fa777c;border:1px solid rgba(218,55,60,.5)}
+.builder-field{border:1px solid var(--border2);border-radius:10px;padding:12px;margin-bottom:10px;background:rgba(0,0,0,.16)}
+.builder-field>h4{margin:0 0 10px;font-family:var(--font-display);font-size:14.5px;font-weight:700;color:var(--text);
+  display:flex;align-items:center;gap:8px}
+.builder-field>h4 .tools{margin-left:auto;display:flex;gap:5px}
+.modal-mock{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:18px;max-width:460px;margin:0 auto}
+.modal-mock h4{margin:0 0 14px;font-family:var(--font-discord);font-size:19px;color:#fff}
+.modal-mock .mm-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:12px 0 6px}
+.modal-mock .mm-label .req{color:#fa777c}
+.modal-mock .mm-input{background:var(--input);border:1px solid var(--border);border-radius:6px;padding:9px 11px;
+  color:var(--faint);font-size:14px;min-height:40px}
+.modal-mock .mm-input.paragraph{min-height:86px}
+.modal-mock .mm-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;background:var(--bg2);
+  margin-left:-18px;margin-right:-18px;margin-bottom:-18px;padding:13px 18px;border-radius:0 0 12px 12px}
+.msg-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.msg-actions .btn{min-height:40px}
+.loaded-line{display:none;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.45);border-radius:8px;
+  padding:9px 11px;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+.loaded-line.show{display:block}
+.searchrow{display:flex;gap:8px;margin-bottom:12px}
+.searchrow input{flex:1}
+@media(max-width:1080px){.grid2{grid-template-columns:1fr}.grid2>.card{margin-bottom:14px}}
+@media(max-width:900px){
+  body{padding-left:0}
+  body.side-collapsed{--side-w:266px}
+  .sidebar{width:min(300px,86vw);transform:translateX(-105%);visibility:hidden;z-index:58;
+    box-shadow:18px 0 44px rgba(0,0,0,.5);transition:transform .22s ease,visibility 0s .22s}
+  .sidebar.open{transform:none;visibility:visible;transition:transform .22s ease}
+  body.side-collapsed .side-brand .bname,body.side-collapsed .guild-pick .gname,
+  body.side-collapsed .guild-pick .chev,body.side-collapsed .side-nav button span,
+  body.side-collapsed .side-section,body.side-collapsed .side-foot{display:block}
+  body.side-collapsed .side-nav button{justify-content:flex-start}
+  body.side-collapsed .guild-pick{justify-content:flex-start}
+  #menuBtn{display:inline-flex;align-items:center;justify-content:center}
+  .dock{left:50%;width:calc(100vw - 16px)}
+  #toast{left:50%}
+  .view-wrap{padding:16px 12px 8px}
+  .perm-grid{grid-template-columns:1fr}
+  .md-row{grid-template-columns:1fr auto}
+  .md-row .render{grid-column:1/-1;order:3}
+  .copyrow .fmt{display:none}
+  .copyrow .prev{display:none}
+}
+@media(prefers-reduced-motion:reduce){.sidebar,#sideBackdrop{transition:none}}
 </style>
 </head>
 <body>
+<aside class="sidebar" id="sidebar" data-i18n-aria="navAria" aria-label="Navigation du tableau de bord">
+  <div class="side-top">
+    <div class="side-brand" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><defs><linearGradient id="bfg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5865f2"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#1e1f22"/><rect x="10" y="10" width="44" height="44" rx="8" fill="#2b2d31" stroke="#3f4147" stroke-width="2"/><rect x="10" y="10" width="7" height="44" rx="3.5" fill="url(#bfg2)"/><rect x="23" y="18" width="24" height="8" rx="3" fill="url(#bfg2)"/><rect x="23" y="30" width="15" height="8" rx="3" fill="#dbdee1"/><rect x="41" y="30" width="6" height="8" rx="3" fill="#57f287"/><rect x="23" y="42" width="19" height="6" rx="3" fill="#949ba4"/></svg>
+      <div class="bname">Bloc<em>Forge</em></div>
+    </div>
+    <button class="iconbtn" id="sideCollapse" type="button" data-i18n-aria="navCollapse" aria-label="Replier la navigation">«</button>
+  </div>
+  <button class="guild-pick" id="sideGuildBtn" type="button">
+    <span class="gava" id="sideGuildAva">?</span>
+    <span class="gname"><span id="sideGuildName" data-i18n="navNoGuild">Aucun serveur choisi</span><span class="gsub" id="sideGuildSub" data-i18n="navPickGuild">Connecte ton bot pour choisir</span></span>
+    <span class="chev" aria-hidden="true">⌄</span>
+  </button>
+  <nav class="side-nav" id="sideNav">
+    <button type="button" data-view="editor" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span data-i18n="navEditor">Éditeur de message</span></button>
+    <button type="button" data-view="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span data-i18n="navSaved">Messages enregistrés</span></button>
+    <button type="button" data-view="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg><span data-i18n="navTools">Outils</span></button>
+    <div class="side-section" data-i18n="navServerSection">Serveur</div>
+    <button type="button" data-view="scheduled"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v3l2 2"/></svg><span data-i18n="navScheduled">Messages programmés</span><span class="nav-badge" id="schedBadge" hidden>0</span></button>
+    <button type="button" data-view="sticky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M9 3h6l1 7 3 3H5l3-3 1-7Z"/></svg><span data-i18n="navSticky">Messages sticky</span></button>
+    <button type="button" data-view="forms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 12h6M9 17h4"/></svg><span data-i18n="navForms">Formulaires</span></button>
+    <button type="button" data-view="commands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg><span data-i18n="navCommands">Commandes</span></button>
+    <button type="button" data-view="server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.4 1Z"/></svg><span data-i18n="navServer">Paramètres du serveur</span></button>
+  </nav>
+  <div class="side-foot"><div class="botline" id="sideBotLine"></div><div data-i18n="navFoot" style="margin-top:8px">Tout tourne dans ton navigateur : aucun serveur BlocForge, tes secrets ne partent que vers Discord.</div></div>
+</aside>
+<div id="sideBackdrop"></div>
 <header class="toolbar">
+  <button class="iconbtn" id="menuBtn" type="button" data-i18n-aria="navOpen" aria-label="Ouvrir la navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <div class="brand" aria-label="BlocForge">
     <svg viewBox="0 0 64 64" role="img" aria-label="Logo BlocForge"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5865f2"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#1e1f22"/><rect x="10" y="10" width="44" height="44" rx="8" fill="#2b2d31" stroke="#3f4147" stroke-width="2"/><rect x="10" y="10" width="7" height="44" rx="3.5" fill="url(#bfg)"/><rect x="23" y="18" width="24" height="8" rx="3" fill="url(#bfg)"/><rect x="23" y="30" width="15" height="8" rx="3" fill="#dbdee1"/><rect x="41" y="30" width="6" height="8" rx="3" fill="#57f287"/><rect x="23" y="42" width="19" height="6" rx="3" fill="#949ba4"/></svg>
     <div><div class="bname">Bloc<em>Forge</em></div><div class="bslogan" data-i18n="slogan">Forge tes messages Discord en blocs</div></div>
@@ -475,7 +671,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
   <button class="btn small" data-open-drawer="send" type="button" data-i18n="sendCode">🚀 Envoi &amp; code</button>
   <button class="btn secondary small" id="resetBtn" type="button" data-i18n="reset">Réinitialiser</button>
 </header>
-<main class="canvas-wrap">
+<main class="canvas-wrap" id="editorView">
   <div class="canvas-head">
     <div class="preview-hint"><span aria-hidden="true">✏️</span><span data-i18n-html="previewHint"><b>Tout se modifie dans l'aperçu</b> : clique sur un texte, une image ou un bouton. Survole (ou touche) un bloc pour le déplacer, le dupliquer, ouvrir ses réglages ⚙ ou le supprimer. Glisse les blocs du dock en bas directement dans l'aperçu.</span></div>
     <div class="status-pill" id="canvasStatus" role="status"></div>
@@ -490,6 +686,244 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
     <p data-i18n-html="helpP2">Dans l'aperçu, clique sur <b>« + image à côté »</b> sur une galerie pour en ajouter une, et clique sur une image pour la changer ou la supprimer. Le bouton <b>« + Images côte à côte »</b> crée directement une galerie de 2 images.</p>
   </div>
 </main>
+
+<section class="view-wrap" id="view-saved" hidden>
+  <div class="view-head"><h2 data-i18n="navSaved">Messages enregistrés</h2>
+  <p data-i18n="savedIntro">Tes compositions sauvegardées dans ce navigateur. Ouvre-en une pour la modifier dans l'éditeur, exporte-la en fichier .blocforge ou duplique-la.</p></div>
+  <div class="card">
+    <div class="searchrow">
+      <input id="savedSearch" type="search" data-i18n-ph="savedSearchPh" placeholder="Rechercher une sauvegarde…" autocomplete="off">
+      <button class="btn small shrink" id="savedSaveBtn" type="button" data-i18n="saveToLib">Enregistrer dans Mes embeds</button>
+    </div>
+    <div class="drawer-actions" style="margin:0 0 12px">
+      <button class="btn secondary small" id="savedImportBtn" type="button" data-i18n="importFile">📂 Importer un fichier</button>
+      <button class="btn secondary small" id="savedExportBtn" type="button" data-i18n="exportFile">💾 Exporter (.blocforge)</button>
+    </div>
+    <div id="savedList"></div>
+    <div class="hint" data-i18n-html="libraryHint">Brouillon et sauvegardes restent <b>dans ce navigateur</b> (localStorage). Pour partager ou archiver, exporte un fichier <b>.blocforge</b> : seul BlocForge sait le rouvrir (les anciens fichiers <b>.dcembed</b> restent acceptés à l'import). <b>L'URL du webhook et le token du bot ne sont jamais inclus</b> dans les fichiers ni les sauvegardes.</div>
+  </div>
+</section>
+
+<section class="view-wrap" id="view-tools" hidden>
+  <div class="view-head"><h2 data-i18n="navTools">Outils</h2>
+  <p data-i18n="toolsIntro">Utilitaires Discord 100 % navigateur : rien n'est envoyé nulle part, chaque résultat se copie en un clic.</p></div>
+  <div class="grid2">
+    <div class="card"><h3 data-i18n="toolTsTitle">🕐 Timestamps Discord</h3>
+      <div class="field"><label for="tsInput" data-i18n="toolTsLabel">Date et heure</label>
+        <div class="row"><input id="tsInput" type="datetime-local">
+        <button class="btn secondary small shrink" id="tsNowBtn" type="button" data-i18n="toolNow">Maintenant</button></div>
+        <div class="hint" data-i18n="toolTsHint">Discord affiche ensuite l'heure dans le fuseau de chaque lecteur.</div></div>
+      <div id="tsOut"></div>
+    </div>
+    <div class="card"><h3 data-i18n="toolSnowTitle">❄️ Décodeur d'ID (snowflake)</h3>
+      <div class="field"><label for="snowInput" data-i18n="toolSnowLabel">ID Discord (serveur, salon, message, utilisateur…)</label>
+        <input id="snowInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="123456789012345678">
+        <div class="hint" data-i18n="toolSnowHint">La date de création est encodée dans l'ID lui-même : aucun appel à Discord.</div></div>
+      <div id="snowOut"></div>
+    </div>
+    <div class="card"><h3 data-i18n="toolPermTitle">🔐 Permissions &amp; invitation du bot</h3>
+      <div class="field"><label for="permClientId" data-i18n="toolClientId">Client ID de l'application</label>
+        <input id="permClientId" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="123456789012345678">
+        <div class="hint" data-i18n="toolClientIdHint">Portail développeur → ton application → General Information → Application ID.</div></div>
+      <div class="field"><label data-i18n="toolScopes">Scopes</label>
+        <div class="ai-checks">
+          <label class="check"><input type="checkbox" id="scopeBot" checked> bot</label>
+          <label class="check"><input type="checkbox" id="scopeCmds" checked> applications.commands</label>
+        </div></div>
+      <div class="field"><label data-i18n="toolPerms">Permissions</label>
+        <div class="perm-grid" id="permList"></div></div>
+      <div id="permWarn"></div>
+      <div id="permOut"></div>
+    </div>
+    <div class="card"><h3 data-i18n="toolColorTitle">🎨 Couleurs Discord</h3>
+      <div class="field"><label for="colorPick" data-i18n="toolColorLabel">Couleur</label>
+        <div class="row"><input type="color" id="colorPick" value="#5865f2">
+        <input id="colorHex" type="text" value="#5865F2" spellcheck="false" autocomplete="off" style="font-family:var(--font-code)"></div></div>
+      <div id="colorOut"></div>
+      <div id="colorPalettes"></div>
+    </div>
+    <div class="card"><h3 data-i18n="toolMdTitle">✍️ Aide markdown Discord</h3>
+      <div class="md-table" id="mdTable"></div>
+    </div>
+    <div class="card"><h3 data-i18n="toolCounterTitle">🔢 Compteur / validateur rapide</h3>
+      <div class="field"><label for="counterText" data-i18n="toolCounterLabel">Texte à analyser</label>
+        <textarea id="counterText" rows="6" data-i18n-ph="toolCounterPh" placeholder="Colle ton texte ici…"></textarea></div>
+      <div id="counterOut"></div>
+      <div class="hint" style="margin-top:10px" data-i18n="toolCounterHint">Limites Discord : 2 000 caractères pour un message classique (4 000 avec Nitro), 4 000 caractères de texte au total en Components V2.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view-wrap" id="view-scheduled" hidden>
+  <div class="view-head"><h2><span data-i18n="navScheduled">Messages programmés</span> <span class="badge live" data-i18n="badgeBrowser">fonctionne dans le navigateur</span></h2>
+  <p data-i18n="schedIntro">Programme l'envoi du message actuellement composé dans l'éditeur. L'envoi part automatiquement à l'heure dite, tant que cet onglet reste ouvert.</p></div>
+  <div class="note warn" data-i18n-html="schedWarn">⚠️ <b>Si tu fermes cet onglet, l'envoi ne partira pas</b> : BlocForge n'a pas de serveur. La liste est conservée dans ce navigateur et les envois manqués te seront signalés à la réouverture. Pour des envois 24/7 même PC éteint, héberge le planificateur exporté ci-dessous <span class="badge hosted">nécessite un bot hébergé</span>.</div>
+  <div class="card"><h3 data-i18n="schedNew">Programmer le message actuel</h3>
+    <div class="ai-grid">
+      <div class="field"><label for="schedName" data-i18n="schedNameLabel">Nom de l'envoi</label>
+        <input id="schedName" type="text" maxlength="80" data-i18n-ph="schedNamePh" placeholder="Ex. Annonce du tournoi"></div>
+      <div class="field"><label for="schedWhen" data-i18n="schedWhenLabel">Date et heure d'envoi</label>
+        <input id="schedWhen" type="datetime-local"></div>
+    </div>
+    <div class="send-tabs" role="group" data-i18n-aria="sendModeLabel" aria-label="Mode d'envoi">
+      <button type="button" data-sched-mode="webhook" aria-pressed="true" data-i18n="modeWebhook">Webhook</button>
+      <button type="button" data-sched-mode="bot" aria-pressed="false" data-i18n="modeBot">Bot</button>
+    </div>
+    <div id="schedWebhookPanel">
+      <div class="field"><label for="schedWebhook" data-i18n="webhookUrlLabel">URL du webhook Discord</label>
+        <input id="schedWebhook" class="bf-webhook" type="password" placeholder="https://discord.com/api/webhooks/…" autocomplete="off" spellcheck="false"></div>
+    </div>
+    <div id="schedBotPanel" hidden>
+      <div class="ai-grid">
+        <div class="field"><label data-i18n="botTokenLabel">Token du bot</label>
+          <input class="bf-token" type="password" data-i18n-ph="botTokenPh" placeholder="Colle le token de ton bot" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="schedChannel" data-i18n="channelIdLabel">ID du salon (channel ID)</label>
+          <input id="schedChannel" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="123456789012345678"></div>
+      </div>
+    </div>
+    <div class="hint" style="margin-bottom:10px" data-i18n="schedSecretHint">Le webhook et le token restent en mémoire dans cet onglet et ne sont jamais écrits dans la liste sauvegardée : après un rechargement, il faudra les ressaisir avant l'heure d'envoi.</div>
+    <button class="btn" id="schedAddBtn" type="button" data-i18n="schedAdd">⏰ Programmer cet envoi</button>
+    <div class="result" id="schedResult" role="status"></div>
+  </div>
+  <div class="card"><h3 data-i18n="schedListTitle">Envois programmés</h3><div id="schedList"></div></div>
+  <div class="card"><h3><span data-i18n="schedCodeTitle">Planificateur 24/7 à héberger</span> <span class="badge hosted" data-i18n="badgeHosted">nécessite un bot hébergé</span></h3>
+    <p class="hint" style="margin:0 0 10px" data-i18n="schedCodeHint">Code complet prêt à héberger (VPS, Raspberry Pi, hébergeur de bots…) : il envoie le message actuel de l'éditeur à la date choisie ci-dessus, même navigateur fermé.</p>
+    <div class="codetabs" id="schedCodeTabs"></div>
+    <pre class="code" id="schedCode"></pre>
+    <div class="row"><button class="btn small" type="button" data-export-copy="sched" data-i18n="copy">Copier</button>
+    <button class="btn secondary small" type="button" data-export-dl="sched" data-i18n="download">Télécharger</button></div>
+  </div>
+</section>
+
+<section class="view-wrap" id="view-sticky" hidden>
+  <div class="view-head"><h2><span data-i18n="navSticky">Messages sticky</span> <span class="badge hosted" data-i18n="badgeHosted">nécessite un bot hébergé</span></h2>
+  <p data-i18n="stickyIntro">Un message sticky reste toujours en bas du salon : à chaque nouveau message, le bot le supprime et le reposte. Ce comportement exige un bot connecté en permanence — BlocForge te donne le constructeur et le code prêt à héberger, plus l'envoi épinglé immédiat ci-dessous.</p></div>
+  <div class="card"><h3 data-i18n="stickyNowTitle">📌 Envoyer + épingler maintenant (navigateur)</h3>
+    <p class="hint" style="margin:0 0 12px" data-i18n="stickyNowHint">Envoie le message actuel de l'éditeur via ton bot et l'épingle dans le salon. Tu pourras ensuite le mettre à jour depuis l'éditeur sans le reposter. Ce n'est pas un vrai sticky automatique : il ne se repostera pas tout seul.</p>
+    <div class="ai-grid">
+      <div class="field"><label data-i18n="botTokenLabel">Token du bot</label>
+        <input class="bf-token" type="password" data-i18n-ph="botTokenPh" placeholder="Colle le token de ton bot" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="stickyChannel" data-i18n="channelIdLabel">ID du salon (channel ID)</label>
+        <input id="stickyChannel" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="123456789012345678"></div>
+      <div class="field"><label for="stickyName" data-i18n="stickyNameLabel">Nom du sticky</label>
+        <input id="stickyName" type="text" maxlength="80" data-i18n-ph="stickyNamePh" placeholder="Ex. Règles du salon"></div>
+    </div>
+    <button class="btn" id="stickySendBtn" type="button" data-i18n="stickySend">Envoyer et épingler</button>
+    <div class="result" id="stickyResult" role="status"></div>
+  </div>
+  <div class="card"><h3 data-i18n="stickyListTitle">Mes stickys épinglés</h3><div id="stickyList"></div></div>
+  <div class="card"><h3><span data-i18n="stickyCodeTitle">Vrai sticky automatique à héberger</span> <span class="badge hosted" data-i18n="badgeHosted">nécessite un bot hébergé</span></h3>
+    <p class="hint" style="margin:0 0 10px" data-i18n="stickyCodeHint">Bot complet qui reposte le message actuel de l'éditeur en bas du salon à chaque nouveau message (avec anti-spam). Renseigne le salon ci-dessus avant d'exporter.</p>
+    <div class="codetabs" id="stickyCodeTabs"></div>
+    <pre class="code" id="stickyCode"></pre>
+    <div class="row"><button class="btn small" type="button" data-export-copy="sticky" data-i18n="copy">Copier</button>
+    <button class="btn secondary small" type="button" data-export-dl="sticky" data-i18n="download">Télécharger</button></div>
+  </div>
+</section>
+
+<section class="view-wrap" id="view-forms" hidden>
+  <div class="view-head"><h2><span data-i18n="navForms">Formulaires</span> <span class="badge hosted" data-i18n="badgeHosted">nécessite un bot hébergé</span></h2>
+  <p data-i18n="formsIntro">Construis un formulaire Discord (modal) : titre, jusqu'à 5 champs, bouton déclencheur et commande slash. La collecte des réponses exige un bot hébergé : exporte le code complet ci-dessous, il envoie chaque réponse dans ton salon de logs.</p></div>
+  <div class="grid2">
+    <div class="card"><h3 data-i18n="formBuildTitle">Constructeur</h3>
+      <div class="ai-grid">
+        <div class="field"><label for="formTitle" data-i18n="formTitleLabel">Titre du formulaire (45 max)</label>
+          <input id="formTitle" type="text" maxlength="45"></div>
+        <div class="field"><label for="formCmd" data-i18n="formCmdLabel">Commande slash</label>
+          <input id="formCmd" type="text" maxlength="32" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="formBtnLabel" data-i18n="formBtnLabel">Texte du bouton</label>
+          <input id="formBtnLabel" type="text" maxlength="80"></div>
+        <div class="field"><label for="formBtnStyle" data-i18n="formBtnStyleLabel">Style du bouton</label>
+          <select id="formBtnStyle"></select></div>
+        <div class="field"><label for="formLogChannel" data-i18n="formLogLabel">ID du salon de logs (réponses)</label>
+          <input id="formLogChannel" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="123456789012345678"></div>
+      </div>
+      <div id="formFields"></div>
+      <button class="btn secondary small" id="formAddField" type="button" data-i18n="formAddField">+ Ajouter un champ</button>
+      <ul class="errors" id="formErrors" style="margin-top:12px"></ul>
+    </div>
+    <div class="card"><h3 data-i18n="formPreviewTitle">Aperçu</h3>
+      <div id="formPreview"></div>
+      <div class="hint" style="margin-top:12px" data-i18n="formPreviewHint">Le bouton ci-dessus est celui que le bot postera ; le modal s'ouvrira au clic, comme dans Discord.</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3><span data-i18n="formCodeTitle">Code complet à héberger</span> <span class="badge hosted" data-i18n="badgeHosted">nécessite un bot hébergé</span></h3>
+    <div class="codetabs" id="formCodeTabs"></div>
+    <pre class="code" id="formCode"></pre>
+    <div class="row"><button class="btn small" type="button" data-export-copy="form" data-i18n="copy">Copier</button>
+    <button class="btn secondary small" type="button" data-export-dl="form" data-i18n="download">Télécharger</button></div>
+  </div>
+</section>
+
+<section class="view-wrap" id="view-commands" hidden>
+  <div class="view-head"><h2><span data-i18n="navCommands">Commandes</span> <span class="badge hosted" data-i18n="badgeHosted">nécessite un bot hébergé</span></h2>
+  <p data-i18n="cmdIntro">Construis une commande slash dont la réponse est le message actuellement composé dans l'éditeur. Exporte le JSON d'enregistrement et le code complet du bot qui répondra à la commande.</p></div>
+  <div class="grid2">
+    <div class="card"><h3 data-i18n="cmdBuildTitle">Constructeur</h3>
+      <div class="ai-grid">
+        <div class="field"><label for="cmdName" data-i18n="cmdNameLabel">Nom (minuscules, sans espace)</label>
+          <input id="cmdName" type="text" maxlength="32" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="cmdDesc" data-i18n="cmdDescLabel">Description (100 max)</label>
+          <input id="cmdDesc" type="text" maxlength="100"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="cmdEphemeral"> <span data-i18n="cmdEphemeral">Réponse éphémère (visible par l'utilisateur seul)</span></label>
+      <div id="cmdOptions" style="margin-top:10px"></div>
+      <button class="btn secondary small" id="cmdAddOpt" type="button" data-i18n="cmdAddOpt">+ Ajouter une option</button>
+      <ul class="errors" id="cmdErrors" style="margin-top:12px"></ul>
+    </div>
+    <div class="card"><h3 data-i18n="cmdRegisterTitle">Enregistrer via ton bot (navigateur)</h3>
+      <p class="hint" style="margin:0 0 12px" data-i18n-html="cmdRegisterHint">BlocForge peut enregistrer la commande tout de suite via l'API Discord. <b>Elle apparaîtra dans Discord mais ne répondra pas</b> tant qu'aucun bot hébergé ne tourne pour la traiter.</p>
+      <div class="field"><label data-i18n="botTokenLabel">Token du bot</label>
+        <input class="bf-token" type="password" data-i18n-ph="botTokenPh" placeholder="Colle le token de ton bot" autocomplete="off" spellcheck="false"></div>
+      <div class="field"><label for="cmdScope" data-i18n="cmdScopeLabel">Portée</label>
+        <select id="cmdScope"></select>
+        <div class="hint" data-i18n="cmdScopeHint">Serveur choisi = effet immédiat. Globale = tous les serveurs, propagation jusqu'à 1 h.</div></div>
+      <button class="btn" id="cmdRegisterBtn" type="button" data-i18n="cmdRegister">Enregistrer la commande</button>
+      <div class="result" id="cmdResult" role="status"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3><span data-i18n="cmdCodeTitle">Exports</span> <span class="badge hosted" data-i18n="badgeHosted">nécessite un bot hébergé</span></h3>
+    <div class="codetabs" id="cmdCodeTabs"></div>
+    <pre class="code" id="cmdCode"></pre>
+    <div class="row"><button class="btn small" type="button" data-export-copy="cmd" data-i18n="copy">Copier</button>
+    <button class="btn secondary small" type="button" data-export-dl="cmd" data-i18n="download">Télécharger</button></div>
+  </div>
+</section>
+
+<section class="view-wrap" id="view-server" hidden>
+  <div class="view-head"><h2 data-i18n="navServer">Paramètres du serveur</h2>
+  <p data-i18n="srvIntro">Connecte ton bot pour voir ses serveurs, choisir un salon de destination en un clic, consulter rôles et emojis, et ajuster sujet et mode lent d'un salon.</p></div>
+  <div class="card"><h3 data-i18n="srvConnectTitle">Connexion du bot</h3>
+    <div class="field"><label data-i18n="botTokenLabel">Token du bot</label>
+      <div class="row"><input class="bf-token" type="password" data-i18n-ph="botTokenPh" placeholder="Colle le token de ton bot" autocomplete="off" spellcheck="false">
+      <button class="btn shrink" id="srvLoadBtn" type="button" data-i18n="srvLoad">Charger mes serveurs</button></div>
+      <div class="hint" data-i18n-html="srvTokenHint">Le token ne quitte ton navigateur que vers <b>discord.com</b>, n'est pas stocké par défaut et n'entre jamais dans les sauvegardes ni les exports. Lecture d'abord : aucune modification sans ta confirmation.</div></div>
+    <div id="srvBotLine"></div>
+    <div class="result" id="srvResult" role="status"></div>
+    <div id="srvGuilds"></div>
+  </div>
+  <div id="srvDetail" hidden>
+    <div class="card"><div class="srv-info" id="srvInfo"></div></div>
+    <div class="grid2">
+      <div class="card"><h3 data-i18n="srvChannelsTitle">Salons</h3>
+        <div class="searchrow"><input id="srvChanSearch" type="search" data-i18n-ph="srvChanSearchPh" placeholder="Rechercher un salon…" autocomplete="off"></div>
+        <div class="hint" style="margin-bottom:8px" data-i18n="srvChanHint">Clique sur un salon texte pour en faire la destination d'envoi du bot. ⚙ permet de modifier son sujet et son mode lent.</div>
+        <div class="list-scroll" id="srvChannels"></div>
+      </div>
+      <div>
+        <div class="card"><h3 data-i18n="srvRolesTitle">Rôles</h3>
+          <div class="hint" style="margin-bottom:10px" data-i18n="srvRolesHint">Clique sur un rôle pour copier sa mention &lt;@&amp;id&gt;.</div>
+          <div class="list-scroll"><div class="role-row" id="srvRoles"></div></div>
+        </div>
+        <div class="card"><h3 data-i18n="srvEmojisTitle">Emojis du serveur</h3>
+          <div class="hint" style="margin-bottom:10px" data-i18n="srvEmojisHint">Clique sur un emoji pour copier son code &lt;:nom:id&gt;, utilisable dans tes textes.</div>
+          <div class="list-scroll"><div class="emoji-grid" id="srvEmojis"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <aside class="dock" id="dock" data-i18n-aria="dockAria" aria-label="Dock de blocs à glisser dans l'aperçu"></aside>
 <div id="drawerBackdrop"></div>
 <aside class="drawer" id="libraryDrawer" data-i18n-aria="myEmbedsPlain" aria-label="Mes embeds" aria-hidden="true">
@@ -559,6 +993,21 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
     <div class="result" id="botResult" role="status"></div>
     <div class="hint" style="margin-top:10px" data-i18n-html="botSecurity">🔒 Le token ne quitte jamais ton navigateur, sauf vers <b>discord.com</b> pour tester et envoyer. Préfère le <b>webhook</b> quand tu n'as pas besoin des composants interactifs : c'est plus simple et moins risqué.</div>
     </div>
+  </div>
+  <div class="card"><h3 data-i18n="msgCardTitle">✏️ Message existant</h3>
+    <div class="hint" id="msgModeHint" style="margin-bottom:10px"></div>
+    <div class="field"><label for="msgIdInput" data-i18n="msgIdLabel">ID du message</label>
+      <input id="msgIdInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="123456789012345678">
+      <div class="hint" data-i18n-html="msgIdHint">Mode développeur activé : <b>clic droit sur le message → Copier l'ID du message</b>. Après un envoi depuis BlocForge, l'ID se remplit tout seul.</div></div>
+    <div class="loaded-line" id="msgLoadedLine" role="status"></div>
+    <div class="msg-actions">
+      <button class="btn secondary small" id="msgFetchBtn" type="button" data-i18n="msgFetch">⬇ Récupérer dans l'éditeur</button>
+      <button class="btn small" id="msgUpdateBtn" type="button" data-i18n="msgUpdate">Mettre à jour le message</button>
+      <button class="btn secondary small" id="msgPinBtn" type="button" data-i18n="msgPin">📌 Épingler</button>
+      <button class="btn secondary small" id="msgUnpinBtn" type="button" data-i18n="msgUnpin">Désépingler</button>
+    </div>
+    <button class="btn danger small" id="msgDeleteBtn" type="button" style="width:100%;margin-top:8px" data-i18n="msgDelete">🗑 Supprimer le message</button>
+    <div class="result" id="msgResult" role="status"></div>
   </div>
   <div class="card"><h3 data-i18n="validationTitle">Validation &amp; limites</h3>
     <div class="hint" id="limitCounters" style="margin-bottom:9px"></div>
@@ -970,7 +1419,148 @@ fr:{
   codeAttNote:"⚠️ Ce message contient des images générées en pièces jointes ({files}). Elles sont jointes automatiquement à l'envoi depuis BlocForge ; avec le code exporté, fournis ces fichiers en pièces jointes (attachment://…) ou télécharge-les depuis la proposition IA.",
   codeAttComment:"# ⚠️ Pièces jointes à fournir avec ce message : {files} (référencées en attachment://…). Télécharge-les depuis BlocForge.",
   codeAttCommentJs:"// ⚠️ Pièces jointes à fournir avec ce message : {files} (référencées en attachment://…). Télécharge-les depuis BlocForge.",
-  botFileBlocked:"❌ Envoi bloqué : le bloc <b>File</b> exige le fichier uploadé avec le message, ce que cet outil ne peut pas joindre depuis le navigateur. Retire le bloc File ou utilise l'export code bot."
+  botFileBlocked:"❌ Envoi bloqué : le bloc <b>File</b> exige le fichier uploadé avec le message, ce que cet outil ne peut pas joindre depuis le navigateur. Retire le bloc File ou utilise l'export code bot.",
+  navAria:"Navigation du tableau de bord",navCollapse:"Replier / déplier la navigation",navOpen:"Ouvrir la navigation",
+  navEditor:"Éditeur de message",navSaved:"Messages enregistrés",navTools:"Outils",navServerSection:"Serveur",
+  navScheduled:"Messages programmés",navSticky:"Messages sticky",navForms:"Formulaires",navCommands:"Commandes",
+  navServer:"Paramètres du serveur",navNoGuild:"Aucun serveur choisi",navPickGuild:"Connecte ton bot pour choisir",
+  navGuildSub:"Serveur sélectionné",navFoot:"Tout tourne dans ton navigateur : aucun serveur BlocForge, tes secrets ne partent que vers Discord.",
+  badgeHosted:"nécessite un bot hébergé",badgeBrowser:"fonctionne dans le navigateur",
+  savedIntro:"Tes compositions sauvegardées dans ce navigateur. Ouvre-en une pour la modifier dans l'éditeur, exporte-la en fichier .blocforge ou duplique-la.",
+  savedSearchPh:"Rechercher une sauvegarde…",savedNoResult:"Aucune sauvegarde ne correspond à « {q} ».",
+  toolsIntro:"Utilitaires Discord 100 % navigateur : rien n'est envoyé nulle part, chaque résultat se copie en un clic.",
+  toolTsTitle:"🕐 Timestamps Discord",toolTsLabel:"Date et heure",toolNow:"Maintenant",
+  toolTsHint:"Discord affiche ensuite l'heure dans le fuseau de chaque lecteur.",
+  tsShortTime:"Heure courte",tsLongTime:"Heure longue",tsShortDate:"Date courte",tsLongDate:"Date longue",
+  tsShortDT:"Date + heure",tsLongDT:"Date + heure (jour)",tsRelative:"Relatif",
+  toolSnowTitle:"❄️ Décodeur d'ID (snowflake)",toolSnowLabel:"ID Discord (serveur, salon, message, utilisateur…)",
+  toolSnowHint:"La date de création est encodée dans l'ID lui-même : aucun appel à Discord.",
+  snowInvalid:"Entre un ID Discord valide (17 à 20 chiffres).",snowCreated:"Créé le",snowAge:"Âge",
+  snowWorker:"Worker",snowProcess:"Processus",snowIncrement:"Incrément",snowUnix:"Timestamp Unix",
+  toolPermTitle:"🔐 Permissions & invitation du bot",toolClientId:"Client ID de l'application",
+  toolClientIdHint:"Portail développeur → ton application → General Information → Application ID.",
+  toolScopes:"Scopes",toolPerms:"Permissions",permValueLabel:"Valeur des permissions",
+  inviteLabel:"Lien d'invitation",inviteOpen:"Ouvrir",permAdminWarn:"⚠️ <b>Administrateur</b> donne tous les pouvoirs à ton bot, y compris bannir et supprimer des salons. Évite-le sauf si tu sais exactement pourquoi.",
+  permNeedClient:"Renseigne le Client ID pour générer le lien d'invitation.",
+  toolColorTitle:"🎨 Couleurs Discord",toolColorLabel:"Couleur",
+  colorHex:"Hexadécimal",colorInt:"Entier (accent_color)",colorRgb:"RGB",colorCss:"CSS",
+  paletteBrand:"Marque Discord",paletteButtons:"Boutons",paletteRoles:"Rôles par défaut",paletteStatus:"Statuts",
+  toolMdTitle:"✍️ Aide markdown Discord",
+  toolCounterTitle:"🔢 Compteur / validateur rapide",toolCounterLabel:"Texte à analyser",toolCounterPh:"Colle ton texte ici…",
+  toolCounterHint:"Limites Discord : 2 000 caractères pour un message classique (4 000 avec Nitro), 4 000 caractères de texte au total en Components V2.",
+  cntChars:"Caractères",cntWords:"Mots",cntLines:"Lignes",cntMentions:"Mentions",cntLinks:"Liens",cntEmojis:"Emojis custom",
+  cntOkClassic:"✓ Tient dans un message classique (2 000)",cntOverClassic:"⚠ Trop long pour un message classique (2 000)",
+  cntOkV2:"✓ Tient dans la limite Components V2 (4 000)",cntOverV2:"⚠ Trop long même en Components V2 (4 000)",
+  copiedToast:"Copié ✓",
+  msgCardTitle:"✏️ Message existant",msgIdLabel:"ID du message",
+  msgIdHint:"Mode développeur activé : <b>clic droit sur le message → Copier l'ID du message</b>. Après un envoi depuis BlocForge, l'ID se remplit tout seul.",
+  msgFetch:"⬇ Récupérer dans l'éditeur",msgUpdate:"Mettre à jour le message",msgPin:"📌 Épingler",msgUnpin:"Désépingler",
+  msgDelete:"🗑 Supprimer le message",
+  msgHintBot:"Mode <b>Bot</b> : utilise le token et l'ID de salon ci-dessus pour récupérer, modifier, épingler ou supprimer un message du bot.",
+  msgHintWebhook:"Mode <b>Webhook</b> : utilise l'URL du webhook ci-dessus. Seuls les messages envoyés par ce webhook peuvent être récupérés, modifiés ou supprimés. Épingler exige le mode Bot.",
+  msgIdInvalid:"❌ ID de message invalide (17 à 20 chiffres).",
+  msgFetching:"Récupération…",msgUpdating:"Mise à jour…",
+  msgFetched:"✅ Message récupéré et chargé dans l'éditeur. Modifie-le puis clique « Mettre à jour le message ».",
+  msgFetchedClassic:"✅ Message classique récupéré et converti en blocs (texte + embeds). La mise à jour le convertira en Components V2.",
+  msgFetchedEmpty:"⚠️ Ce message ne contient ni composants V2, ni texte, ni embed convertible.",
+  msgUpdated:"✅ Message mis à jour sur Discord.",
+  msgDeleted:"✅ Message supprimé.",msgPinned:"📌 Message épinglé.",msgUnpinned:"Message désépinglé.",
+  msgPinNeedsBot:"❌ Épingler exige le mode Bot (un webhook ne peut pas épingler). Bascule sur l'onglet Bot.",
+  msgDeleteTitle:"Supprimer ce message ?",msgDeleteBody:"Le message <code>{id}</code> sera supprimé définitivement de Discord. Cette action est irréversible.",
+  msgLoadedLine:"Message chargé : <code>{id}</code>{pin} — les boutons ci-dessous agissent dessus.",
+  msgLoadedPin:" · 📌 épinglé",msgAuthor:"par {name}",
+  err404Message:"❌ Message introuvable (404) : ID faux, message supprimé, ou le bot ne voit pas ce salon.",
+  err404Guild:"❌ Serveur introuvable (404) : le bot n'est probablement plus membre de ce serveur.",
+  err403Pin:"❌ Permissions manquantes (403) : il faut « Épingler des messages » (ou Gérer les messages) dans ce salon.",
+  err403Manage:"❌ Permissions manquantes (403) : le bot n'a pas le droit de modifier ce salon (Gérer les salons).",
+  err403Generic:"❌ Permissions manquantes (403) : le bot n'a pas accès à cette ressource.",
+  err400:"❌ Discord a refusé la demande (400){detail}",
+  schedIntro:"Programme l'envoi du message actuellement composé dans l'éditeur. L'envoi part automatiquement à l'heure dite, tant que cet onglet reste ouvert.",
+  schedWarn:"⚠️ <b>Si tu fermes cet onglet, l'envoi ne partira pas</b> : BlocForge n'a pas de serveur. La liste est conservée dans ce navigateur et les envois manqués te seront signalés à la réouverture. Pour des envois 24/7 même PC éteint, héberge le planificateur exporté ci-dessous <span class=\"badge hosted\">nécessite un bot hébergé</span>.",
+  schedNew:"Programmer le message actuel",schedNameLabel:"Nom de l'envoi",schedNamePh:"Ex. Annonce du tournoi",
+  schedWhenLabel:"Date et heure d'envoi",schedAdd:"⏰ Programmer cet envoi",
+  schedSecretHint:"Le webhook et le token restent en mémoire dans cet onglet et ne sont jamais écrits dans la liste sauvegardée : après un rechargement, il faudra les ressaisir avant l'heure d'envoi.",
+  schedListTitle:"Envois programmés",schedEmpty:"Aucun envoi programmé pour le moment. Compose ton message dans l'éditeur, puis programme-le ci-dessus.",
+  schedCodeTitle:"Planificateur 24/7 à héberger",
+  schedCodeHint:"Code complet prêt à héberger (VPS, Raspberry Pi, hébergeur de bots…) : il envoie le message actuel de l'éditeur à la date choisie ci-dessus, même navigateur fermé.",
+  schedWhenPast:"❌ Choisis une date et une heure dans le futur.",
+  schedAdded:"⏰ Envoi programmé pour le {date}. Garde cet onglet ouvert.",
+  schedStatusPending:"En attente",schedStatusSent:"Envoyé",schedStatusFailed:"Échec",schedStatusMissed:"Manqué (onglet fermé)",
+  schedIn:"dans {countdown}",schedAt:"le {date}",schedViaWebhook:"via webhook",schedViaBot:"via bot · salon {id}",
+  schedCancel:"Annuler",schedSendNow:"Envoyer maintenant",schedOpenEditor:"Ouvrir dans l'éditeur",schedRemove:"Retirer",
+  schedCancelled:"Envoi programmé annulé.",schedSentToast:"✅ Message programmé « {name} » envoyé !",
+  schedFailedToast:"❌ L'envoi programmé « {name} » a échoué : {error}",
+  schedNoSecret:"secret manquant : ressaisis le webhook / token dans l'onglet avant l'heure d'envoi",
+  schedDefaultName:"Message programmé",
+  stickyIntro:"Un message sticky reste toujours en bas du salon : à chaque nouveau message, le bot le supprime et le reposte. Ce comportement exige un bot connecté en permanence — BlocForge te donne le constructeur et le code prêt à héberger, plus l'envoi épinglé immédiat ci-dessous.",
+  stickyNowTitle:"📌 Envoyer + épingler maintenant (navigateur)",
+  stickyNowHint:"Envoie le message actuel de l'éditeur via ton bot et l'épingle dans le salon. Tu pourras ensuite le mettre à jour depuis l'éditeur sans le reposter. Ce n'est pas un vrai sticky automatique : il ne se repostera pas tout seul.",
+  stickyNameLabel:"Nom du sticky",stickyNamePh:"Ex. Règles du salon",stickySend:"Envoyer et épingler",
+  stickyListTitle:"Mes stickys épinglés",stickyEmpty:"Aucun sticky pour le moment.",
+  stickyCodeTitle:"Vrai sticky automatique à héberger",
+  stickyCodeHint:"Bot complet qui reposte le message actuel de l'éditeur en bas du salon à chaque nouveau message (avec anti-spam). Renseigne le salon ci-dessus avant d'exporter.",
+  stickySent:"✅ Sticky envoyé et épinglé dans le salon.",
+  stickySentNoPin:"⚠️ Message envoyé, mais l'épinglage a échoué (permission « Épingler des messages » manquante ?). Il est quand même enregistré ci-dessous.",
+  stickyUpdate:"Mettre à jour avec l'éditeur",stickyUpdated:"✅ Sticky mis à jour.",
+  stickyUnpinDelete:"Désépingler + supprimer",stickyForget:"Oublier",stickyView:"Voir le message",
+  stickyChannelLine:"Salon {id} · message {mid}",
+  stickyDefaultName:"Sticky",
+  formsIntro:"Construis un formulaire Discord (modal) : titre, jusqu'à 5 champs, bouton déclencheur et commande slash. La collecte des réponses exige un bot hébergé : exporte le code complet ci-dessous, il envoie chaque réponse dans ton salon de logs.",
+  formBuildTitle:"Constructeur",formTitleLabel:"Titre du formulaire (45 max)",formCmdLabel:"Commande slash",
+  formBtnLabel:"Texte du bouton",formBtnStyleLabel:"Style du bouton",formLogLabel:"ID du salon de logs (réponses)",
+  formAddField:"+ Ajouter un champ",formPreviewTitle:"Aperçu",
+  formPreviewHint:"Le bouton ci-dessus est celui que le bot postera ; le modal s'ouvrira au clic, comme dans Discord.",
+  formCodeTitle:"Code complet à héberger",
+  formFieldN:"Champ {n}",formFieldLabel:"Libellé (45 max)",formFieldStyle:"Type",formStyleShort:"Court (1 ligne)",
+  formStylePara:"Paragraphe (multi-lignes)",formFieldPh:"Placeholder (100 max)",formFieldRequired:"Requis",
+  formFieldMin:"Longueur min",formFieldMax:"Longueur max",
+  formErrTitle:"Le titre est requis (45 caractères max).",formErrCmd:"La commande doit faire 1 à 32 caractères : minuscules, chiffres, - et _.",
+  formErrFields:"Il faut entre 1 et 5 champs.",formErrLabel:"Champ {n} : libellé requis (45 max).",
+  formErrLen:"Champ {n} : longueurs invalides (min 0-4000, max 1-4000, min ≤ max).",
+  formErrLog:"Renseigne l'ID du salon de logs pour recevoir les réponses.",
+  formSubmit:"Envoyer",formCancel:"Annuler",
+  cmdIntro:"Construis une commande slash dont la réponse est le message actuellement composé dans l'éditeur. Exporte le JSON d'enregistrement et le code complet du bot qui répondra à la commande.",
+  cmdBuildTitle:"Constructeur",cmdNameLabel:"Nom (minuscules, sans espace)",cmdDescLabel:"Description (100 max)",
+  cmdEphemeral:"Réponse éphémère (visible par l'utilisateur seul)",cmdAddOpt:"+ Ajouter une option",
+  cmdRegisterTitle:"Enregistrer via ton bot (navigateur)",
+  cmdRegisterHint:"BlocForge peut enregistrer la commande tout de suite via l'API Discord. <b>Elle apparaîtra dans Discord mais ne répondra pas</b> tant qu'aucun bot hébergé ne tourne pour la traiter.",
+  cmdScopeLabel:"Portée",cmdScopeHint:"Serveur choisi = effet immédiat. Globale = tous les serveurs, propagation jusqu'à 1 h.",
+  cmdScopeGlobal:"Globale (tous les serveurs)",cmdScopeGuild:"Serveur : {name}",
+  cmdRegister:"Enregistrer la commande",cmdCodeTitle:"Exports",
+  cmdOptN:"Option {n}",cmdOptName:"Nom",cmdOptDesc:"Description",cmdOptType:"Type",cmdOptRequired:"Requise",
+  cmdOptChoices:"Choix (séparés par des virgules, optionnel)",
+  cmdTypeString:"Texte",cmdTypeInt:"Nombre entier",cmdTypeNumber:"Nombre décimal",cmdTypeBool:"Oui / Non",
+  cmdTypeUser:"Utilisateur",cmdTypeChannel:"Salon",cmdTypeRole:"Rôle",
+  cmdErrName:"Le nom doit faire 1 à 32 caractères : minuscules, chiffres, - et _.",
+  cmdErrDesc:"La description est requise (100 caractères max).",
+  cmdErrOpt:"Option {n} : nom invalide (minuscules, sans espace) ou description manquante.",
+  cmdErrOptOrder:"Les options requises doivent venir avant les optionnelles.",
+  cmdErrChoices:"Option {n} : 25 choix maximum, 100 caractères chacun.",
+  cmdRegistered:"✅ Commande /{name} enregistrée{scope}. Elle ne répondra qu'une fois ton bot hébergé en ligne.",
+  cmdRegisteredGuild:" sur {name}",cmdRegisteredGlobal:" en global",
+  cmdConfirmTitle:"Enregistrer /{name} ?",
+  cmdConfirmBody:"La commande sera enregistrée via l'API Discord{scope}. <b>Elle ne répondra pas</b> tant qu'aucun bot hébergé ne tourne. Continuer ?",
+  srvIntro:"Connecte ton bot pour voir ses serveurs, choisir un salon de destination en un clic, consulter rôles et emojis, et ajuster sujet et mode lent d'un salon.",
+  srvConnectTitle:"Connexion du bot",srvLoad:"Charger mes serveurs",
+  srvTokenHint:"Le token ne quitte ton navigateur que vers <b>discord.com</b>, n'est pas stocké par défaut et n'entre jamais dans les sauvegardes ni les exports. Lecture d'abord : aucune modification sans ta confirmation.",
+  srvLoading:"Chargement…",srvNoGuilds:"Ton bot n'est membre d'aucun serveur. Invite-le avec le générateur de lien dans les Outils.",
+  srvGuildsCount:"{n} serveur(s) — clique pour ouvrir",srvOwner:"propriétaire du bot",
+  srvMembers:"≈ {n} membres",srvChannelsTitle:"Salons",srvChanSearchPh:"Rechercher un salon…",
+  srvChanHint:"Clique sur un salon texte pour en faire la destination d'envoi du bot. ⚙ permet de modifier son sujet et son mode lent.",
+  srvNoChannels:"Aucun salon ne correspond.",srvNoCategory:"Sans catégorie",
+  srvDestSet:"🎯 Destination : #{name} ({guild}). L'envoi bot visera ce salon.",
+  srvDestCurrent:"destination actuelle",srvEditChannel:"Modifier sujet / mode lent",
+  srvRolesTitle:"Rôles",srvRolesHint:"Clique sur un rôle pour copier sa mention <@&id>.",
+  srvEmojisTitle:"Emojis du serveur",srvEmojisHint:"Clique sur un emoji pour copier son code <:nom:id>, utilisable dans tes textes.",
+  srvNoEmojis:"Ce serveur n'a pas d'emoji custom.",srvNoRoles:"Aucun rôle.",
+  srvChanTypeVoice:"vocal",srvChanTypeForum:"forum",srvChanTypeStage:"scène",srvChanTypeAnnounce:"annonces",
+  srvChanTypeThread:"fil",srvChanTypeOther:"type {n}",
+  srvEditTitle:"#{name}",srvTopicLabel:"Sujet du salon (topic, 1 024 max)",srvSlowLabel:"Mode lent",
+  srvSlowOff:"Désactivé",srvSlowSec:"{n} s",srvSlowMin:"{n} min",srvSlowHour:"{n} h",
+  srvSaveChannel:"Enregistrer",srvChannelSaved:"✅ Salon #{name} mis à jour.",
+  srvIdCopied:"Copié : {code}",srvBotLine:"Bot connecté : <b>{name}</b>",
+  srvPartialError:"⚠️ Une partie des données n'a pas pu être chargée : {error}",
+  codeTabPy:"Python · discord.py",codeTabJs:"JavaScript · discord.js",codeTabJson:"JSON d'enregistrement"
 },
 en:{
   docTitle:"BlocForge — Forge your Discord messages from blocks",
@@ -1243,7 +1833,148 @@ en:{
   codeAttNote:"⚠️ This message contains generated images as attachments ({files}). They are attached automatically when sending from BlocForge; with exported code, provide these files as attachments (attachment://…) or download them from the AI proposal.",
   codeAttComment:"# ⚠️ Attachments to provide with this message: {files} (referenced as attachment://…). Download them from BlocForge.",
   codeAttCommentJs:"// ⚠️ Attachments to provide with this message: {files} (referenced as attachment://…). Download them from BlocForge.",
-  botFileBlocked:"❌ Sending blocked: the <b>File</b> block requires the file to be uploaded with the message, which this tool cannot attach from the browser. Remove the File block or use the bot code export."
+  botFileBlocked:"❌ Sending blocked: the <b>File</b> block requires the file to be uploaded with the message, which this tool cannot attach from the browser. Remove the File block or use the bot code export.",
+  navAria:"Dashboard navigation",navCollapse:"Collapse / expand navigation",navOpen:"Open navigation",
+  navEditor:"Message Editor",navSaved:"Saved Messages",navTools:"Utility Tools",navServerSection:"Server",
+  navScheduled:"Scheduled Messages",navSticky:"Sticky Messages",navForms:"Forms",navCommands:"Commands",
+  navServer:"Server Settings",navNoGuild:"No server selected",navPickGuild:"Connect your bot to choose",
+  navGuildSub:"Selected server",navFoot:"Everything runs in your browser: no BlocForge server, your secrets only ever go to Discord.",
+  badgeHosted:"requires a hosted bot",badgeBrowser:"works in the browser",
+  savedIntro:"Your compositions saved in this browser. Open one to edit it, export it as a .blocforge file, or duplicate it.",
+  savedSearchPh:"Search saved messages…",savedNoResult:"No saved message matches “{q}”.",
+  toolsIntro:"Discord utilities, 100% in your browser: nothing is sent anywhere, every result copies in one click.",
+  toolTsTitle:"🕐 Discord timestamps",toolTsLabel:"Date and time",toolNow:"Now",
+  toolTsHint:"Discord then shows the time in each reader's own timezone.",
+  tsShortTime:"Short time",tsLongTime:"Long time",tsShortDate:"Short date",tsLongDate:"Long date",
+  tsShortDT:"Date + time",tsLongDT:"Date + time (weekday)",tsRelative:"Relative",
+  toolSnowTitle:"❄️ ID decoder (snowflake)",toolSnowLabel:"Discord ID (server, channel, message, user…)",
+  toolSnowHint:"The creation date is encoded in the ID itself: no call to Discord.",
+  snowInvalid:"Enter a valid Discord ID (17 to 20 digits).",snowCreated:"Created on",snowAge:"Age",
+  snowWorker:"Worker",snowProcess:"Process",snowIncrement:"Increment",snowUnix:"Unix timestamp",
+  toolPermTitle:"🔐 Bot permissions & invite",toolClientId:"Application Client ID",
+  toolClientIdHint:"Developer Portal → your application → General Information → Application ID.",
+  toolScopes:"Scopes",toolPerms:"Permissions",permValueLabel:"Permissions value",
+  inviteLabel:"Invite link",inviteOpen:"Open",permAdminWarn:"⚠️ <b>Administrator</b> gives your bot every power, including banning and deleting channels. Avoid it unless you know exactly why.",
+  permNeedClient:"Enter the Client ID to generate the invite link.",
+  toolColorTitle:"🎨 Discord colors",toolColorLabel:"Color",
+  colorHex:"Hex",colorInt:"Integer (accent_color)",colorRgb:"RGB",colorCss:"CSS",
+  paletteBrand:"Discord brand",paletteButtons:"Buttons",paletteRoles:"Default roles",paletteStatus:"Statuses",
+  toolMdTitle:"✍️ Discord markdown help",
+  toolCounterTitle:"🔢 Quick counter / validator",toolCounterLabel:"Text to analyze",toolCounterPh:"Paste your text here…",
+  toolCounterHint:"Discord limits: 2,000 characters for a classic message (4,000 with Nitro), 4,000 characters of text total in Components V2.",
+  cntChars:"Characters",cntWords:"Words",cntLines:"Lines",cntMentions:"Mentions",cntLinks:"Links",cntEmojis:"Custom emojis",
+  cntOkClassic:"✓ Fits in a classic message (2,000)",cntOverClassic:"⚠ Too long for a classic message (2,000)",
+  cntOkV2:"✓ Fits the Components V2 limit (4,000)",cntOverV2:"⚠ Too long even for Components V2 (4,000)",
+  copiedToast:"Copied ✓",
+  msgCardTitle:"✏️ Existing message",msgIdLabel:"Message ID",
+  msgIdHint:"With Developer Mode on: <b>right-click the message → Copy Message ID</b>. After sending from BlocForge, the ID fills in automatically.",
+  msgFetch:"⬇ Fetch into the editor",msgUpdate:"Update the message",msgPin:"📌 Pin",msgUnpin:"Unpin",
+  msgDelete:"🗑 Delete the message",
+  msgHintBot:"<b>Bot</b> mode: uses the token and channel ID above to fetch, edit, pin or delete a message sent by the bot.",
+  msgHintWebhook:"<b>Webhook</b> mode: uses the webhook URL above. Only messages sent by this webhook can be fetched, edited or deleted. Pinning requires Bot mode.",
+  msgIdInvalid:"❌ Invalid message ID (17 to 20 digits).",
+  msgFetching:"Fetching…",msgUpdating:"Updating…",
+  msgFetched:"✅ Message fetched and loaded into the editor. Edit it, then click “Update the message”.",
+  msgFetchedClassic:"✅ Classic message fetched and converted to blocks (text + embeds). Updating it will convert it to Components V2.",
+  msgFetchedEmpty:"⚠️ This message has no V2 components, text or convertible embed.",
+  msgUpdated:"✅ Message updated on Discord.",
+  msgDeleted:"✅ Message deleted.",msgPinned:"📌 Message pinned.",msgUnpinned:"Message unpinned.",
+  msgPinNeedsBot:"❌ Pinning requires Bot mode (a webhook cannot pin). Switch to the Bot tab.",
+  msgDeleteTitle:"Delete this message?",msgDeleteBody:"Message <code>{id}</code> will be permanently deleted from Discord. This cannot be undone.",
+  msgLoadedLine:"Loaded message: <code>{id}</code>{pin} — the buttons below act on it.",
+  msgLoadedPin:" · 📌 pinned",msgAuthor:"by {name}",
+  err404Message:"❌ Message not found (404): wrong ID, deleted message, or the bot cannot see this channel.",
+  err404Guild:"❌ Server not found (404): the bot is probably no longer a member of this server.",
+  err403Pin:"❌ Missing permissions (403): the bot needs “Pin Messages” (or Manage Messages) in this channel.",
+  err403Manage:"❌ Missing permissions (403): the bot cannot edit this channel (Manage Channels).",
+  err403Generic:"❌ Missing permissions (403): the bot has no access to this resource.",
+  err400:"❌ Discord rejected the request (400){detail}",
+  schedIntro:"Schedule sending the message currently composed in the editor. It sends automatically at the chosen time, as long as this tab stays open.",
+  schedWarn:"⚠️ <b>If you close this tab, the message will not be sent</b>: BlocForge has no server. The list is kept in this browser and missed sends are flagged when you come back. For 24/7 sending even with your PC off, host the scheduler exported below <span class=\"badge hosted\">requires a hosted bot</span>.",
+  schedNew:"Schedule the current message",schedNameLabel:"Send name",schedNamePh:"E.g. Tournament announcement",
+  schedWhenLabel:"Send date and time",schedAdd:"⏰ Schedule this send",
+  schedSecretHint:"The webhook and token stay in this tab's memory and are never written to the saved list: after a reload you will need to re-enter them before the send time.",
+  schedListTitle:"Scheduled sends",schedEmpty:"No scheduled sends yet. Compose your message in the editor, then schedule it above.",
+  schedCodeTitle:"24/7 scheduler to host",
+  schedCodeHint:"Complete code ready to host (VPS, Raspberry Pi, bot host…): it sends the editor's current message at the date chosen above, even with the browser closed.",
+  schedWhenPast:"❌ Pick a date and time in the future.",
+  schedAdded:"⏰ Send scheduled for {date}. Keep this tab open.",
+  schedStatusPending:"Pending",schedStatusSent:"Sent",schedStatusFailed:"Failed",schedStatusMissed:"Missed (tab closed)",
+  schedIn:"in {countdown}",schedAt:"on {date}",schedViaWebhook:"via webhook",schedViaBot:"via bot · channel {id}",
+  schedCancel:"Cancel",schedSendNow:"Send now",schedOpenEditor:"Open in editor",schedRemove:"Remove",
+  schedCancelled:"Scheduled send cancelled.",schedSentToast:"✅ Scheduled message “{name}” sent!",
+  schedFailedToast:"❌ Scheduled send “{name}” failed: {error}",
+  schedNoSecret:"missing secret: re-enter the webhook / token in this tab before the send time",
+  schedDefaultName:"Scheduled message",
+  stickyIntro:"A sticky message always stays at the bottom of the channel: on every new message, the bot deletes and reposts it. That requires a bot connected around the clock — BlocForge gives you the builder and ready-to-host code, plus the immediate pinned send below.",
+  stickyNowTitle:"📌 Send + pin now (browser)",
+  stickyNowHint:"Sends the editor's current message through your bot and pins it in the channel. You can then update it from the editor without reposting. This is not a true automatic sticky: it will not repost itself.",
+  stickyNameLabel:"Sticky name",stickyNamePh:"E.g. Channel rules",stickySend:"Send and pin",
+  stickyListTitle:"My pinned stickies",stickyEmpty:"No stickies yet.",
+  stickyCodeTitle:"True automatic sticky to host",
+  stickyCodeHint:"Complete bot that reposts the editor's current message at the bottom of the channel on every new message (with anti-spam). Fill in the channel above before exporting.",
+  stickySent:"✅ Sticky sent and pinned in the channel.",
+  stickySentNoPin:"⚠️ Message sent, but pinning failed (missing “Pin Messages” permission?). It is still saved below.",
+  stickyUpdate:"Update with the editor",stickyUpdated:"✅ Sticky updated.",
+  stickyUnpinDelete:"Unpin + delete",stickyForget:"Forget",stickyView:"View message",
+  stickyChannelLine:"Channel {id} · message {mid}",
+  stickyDefaultName:"Sticky",
+  formsIntro:"Build a Discord form (modal): title, up to 5 fields, a trigger button and a slash command. Collecting answers requires a hosted bot: export the complete code below, it posts every answer to your log channel.",
+  formBuildTitle:"Builder",formTitleLabel:"Form title (45 max)",formCmdLabel:"Slash command",
+  formBtnLabel:"Button text",formBtnStyleLabel:"Button style",formLogLabel:"Log channel ID (answers)",
+  formAddField:"+ Add a field",formPreviewTitle:"Preview",
+  formPreviewHint:"The button above is the one the bot will post; the modal opens on click, just like in Discord.",
+  formCodeTitle:"Complete code to host",
+  formFieldN:"Field {n}",formFieldLabel:"Label (45 max)",formFieldStyle:"Type",formStyleShort:"Short (1 line)",
+  formStylePara:"Paragraph (multi-line)",formFieldPh:"Placeholder (100 max)",formFieldRequired:"Required",
+  formFieldMin:"Min length",formFieldMax:"Max length",
+  formErrTitle:"A title is required (45 characters max).",formErrCmd:"The command must be 1–32 characters: lowercase, digits, - and _.",
+  formErrFields:"You need between 1 and 5 fields.",formErrLabel:"Field {n}: label required (45 max).",
+  formErrLen:"Field {n}: invalid lengths (min 0–4000, max 1–4000, min ≤ max).",
+  formErrLog:"Enter the log channel ID to receive answers.",
+  formSubmit:"Submit",formCancel:"Cancel",
+  cmdIntro:"Build a slash command whose reply is the message currently composed in the editor. Export the registration JSON and the complete bot code that will answer the command.",
+  cmdBuildTitle:"Builder",cmdNameLabel:"Name (lowercase, no spaces)",cmdDescLabel:"Description (100 max)",
+  cmdEphemeral:"Ephemeral reply (only the user sees it)",cmdAddOpt:"+ Add an option",
+  cmdRegisterTitle:"Register through your bot (browser)",
+  cmdRegisterHint:"BlocForge can register the command right away through the Discord API. <b>It will appear in Discord but will not respond</b> until a hosted bot is running to handle it.",
+  cmdScopeLabel:"Scope",cmdScopeHint:"Selected server = immediate effect. Global = every server, propagation up to 1 hour.",
+  cmdScopeGlobal:"Global (all servers)",cmdScopeGuild:"Server: {name}",
+  cmdRegister:"Register the command",cmdCodeTitle:"Exports",
+  cmdOptN:"Option {n}",cmdOptName:"Name",cmdOptDesc:"Description",cmdOptType:"Type",cmdOptRequired:"Required",
+  cmdOptChoices:"Choices (comma-separated, optional)",
+  cmdTypeString:"Text",cmdTypeInt:"Integer",cmdTypeNumber:"Decimal number",cmdTypeBool:"Yes / No",
+  cmdTypeUser:"User",cmdTypeChannel:"Channel",cmdTypeRole:"Role",
+  cmdErrName:"The name must be 1–32 characters: lowercase, digits, - and _.",
+  cmdErrDesc:"A description is required (100 characters max).",
+  cmdErrOpt:"Option {n}: invalid name (lowercase, no spaces) or missing description.",
+  cmdErrOptOrder:"Required options must come before optional ones.",
+  cmdErrChoices:"Option {n}: 25 choices max, 100 characters each.",
+  cmdRegistered:"✅ Command /{name} registered{scope}. It will only respond once your hosted bot is online.",
+  cmdRegisteredGuild:" on {name}",cmdRegisteredGlobal:" globally",
+  cmdConfirmTitle:"Register /{name}?",
+  cmdConfirmBody:"The command will be registered through the Discord API{scope}. <b>It will not respond</b> until a hosted bot is running. Continue?",
+  srvIntro:"Connect your bot to see its servers, pick a destination channel in one click, browse roles and emojis, and adjust a channel's topic and slowmode.",
+  srvConnectTitle:"Bot connection",srvLoad:"Load my servers",
+  srvTokenHint:"The token only leaves your browser towards <b>discord.com</b>, is not stored by default, and never enters saves or exports. Read-first: nothing changes without your confirmation.",
+  srvLoading:"Loading…",srvNoGuilds:"Your bot is not a member of any server. Invite it with the link generator in Utility Tools.",
+  srvGuildsCount:"{n} server(s) — click to open",srvOwner:"bot owner",
+  srvMembers:"≈ {n} members",srvChannelsTitle:"Channels",srvChanSearchPh:"Search a channel…",
+  srvChanHint:"Click a text channel to make it the bot's send destination. ⚙ edits its topic and slowmode.",
+  srvNoChannels:"No channel matches.",srvNoCategory:"No category",
+  srvDestSet:"🎯 Destination: #{name} ({guild}). Bot sends will target this channel.",
+  srvDestCurrent:"current destination",srvEditChannel:"Edit topic / slowmode",
+  srvRolesTitle:"Roles",srvRolesHint:"Click a role to copy its <@&id> mention.",
+  srvEmojisTitle:"Server emojis",srvEmojisHint:"Click an emoji to copy its <:name:id> code, usable in your texts.",
+  srvNoEmojis:"This server has no custom emojis.",srvNoRoles:"No roles.",
+  srvChanTypeVoice:"voice",srvChanTypeForum:"forum",srvChanTypeStage:"stage",srvChanTypeAnnounce:"announcements",
+  srvChanTypeThread:"thread",srvChanTypeOther:"type {n}",
+  srvEditTitle:"#{name}",srvTopicLabel:"Channel topic (1,024 max)",srvSlowLabel:"Slowmode",
+  srvSlowOff:"Off",srvSlowSec:"{n}s",srvSlowMin:"{n} min",srvSlowHour:"{n}h",
+  srvSaveChannel:"Save",srvChannelSaved:"✅ Channel #{name} updated.",
+  srvIdCopied:"Copied: {code}",srvBotLine:"Connected bot: <b>{name}</b>",
+  srvPartialError:"⚠️ Part of the data could not be loaded: {error}",
+  codeTabPy:"Python · discord.py",codeTabJs:"JavaScript · discord.js",codeTabJson:"Registration JSON"
 }};
 function t(key,params){
   let s=(I18N[lang]&&I18N[lang][key])||I18N.fr[key]||key;
@@ -1276,6 +2007,7 @@ function setLang(next){
   renderLibrary();
   if(typeof aiRenderDynamic==="function")aiRenderDynamic();
   if(typeof renderBotInfo==="function")renderBotInfo();
+  if(typeof renderDashDynamic==="function")renderDashDynamic();
   measureChrome();
   if(desc)reopenPop(desc);
 }
@@ -2503,6 +3235,8 @@ async function sendWebhook(){
     if(res.ok){
       showResult(true,t("sendSuccess")+(data&&data.id?t("sendMsgId",{id:esc(data.id)}):"")
         +(hasBotOnly()?t("sendStripped"):""));
+      if(data&&data.id&&typeof setLoadedMessage==="function")
+        setLoadedMessage({id:data.id,channelId:data.channel_id||"",mode:"webhook",pinned:!!data.pinned});
     }else{
       let detail="";
       if(data){
@@ -2532,6 +3266,7 @@ function setSendMode(mode){
   $("#webhookPanel").hidden=sendMode!=="webhook";
   $("#botPanel").hidden=sendMode!=="bot";
   renderValidation();
+  if(typeof renderMsgCard==="function")renderMsgCard();
 }
 function botToken(){return $("#botToken").value.trim();}
 function channelIdValue(){return $("#channelId").value.trim();}
@@ -2540,8 +3275,14 @@ function showBotResult(ok,html){
 }
 function discordErrorHtml(status,data,context){
   if(status===401)return t("err401");
+  if(status===403&&context==="pin")return t("err403Pin");
+  if(status===403&&context==="manage")return t("err403Manage");
+  if(status===403&&(context==="guild"||context==="guilds"||context==="roles"||context==="emojis"||context==="commands"))return t("err403Generic");
   if(status===403)return t("err403");
   if(status===404&&context==="channel")return t("err404Channel");
+  if(status===404&&context==="message")return t("err404Message");
+  if(status===404&&(context==="guild"||context==="roles"||context==="emojis"))return t("err404Guild");
+  if(status===400)return t("err400",{detail:data&&data.message?" — "+esc(data.message):""});
   if(status===429){
     const secs=data&&data.retry_after?Math.ceil(data.retry_after):1;
     return t("err429",{seconds:fmtNum(secs)});
@@ -2626,6 +3367,8 @@ async function sendViaBot(){
         html+='<br><a href="https://discord.com/channels/'+esc(guildId)+"/"+esc(channelIdValue())+"/"+esc(data.id)
           +'" target="_blank" rel="noopener" style="color:var(--link)">'+esc(t("viewMessage"))+"</a>";
       showBotResult(true,html);
+      if(data&&data.id&&typeof setLoadedMessage==="function")
+        setLoadedMessage({id:data.id,channelId:channelIdValue(),guildId:guildId,mode:"bot",pinned:!!data.pinned});
     }else{
       showBotResult(false,discordErrorHtml(res.status,data,"channel")
         +(data&&data.errors?"<pre>"+esc(JSON.stringify(data.errors,null,2))+"</pre>":""));
@@ -3187,15 +3930,8 @@ function loadLibrary(){
   catch(e){return[];}
 }
 function saveLibrary(lib){return storageSet(LIB_KEY,JSON.stringify(lib));}
-function renderLibrary(){
-  const lib=loadLibrary();
-  const el=$("#library");if(!el)return;
-  if(!lib.length){
-    el.innerHTML='<div class="hint">'+esc(t("noSaves"))+"</div>";
-    return;
-  }
-  el.innerHTML=lib.slice().sort((a,b)=>String(b.modified).localeCompare(String(a.modified))).map(it=>
-'<div class="lib-item"><div class="lib-name">'+esc(it.name||t("untitled"))+"</div>"
+function libItemHtml(it){
+  return '<div class="lib-item"><div class="lib-name">'+esc(it.name||t("untitled"))+"</div>"
     +'<div class="lib-date">'+esc(t("modifiedOn",{date:fmtDate(it.modified)}))+"</div>"
     +'<div class="lib-actions">'
     +'<button class="btn small" type="button" data-lib="open" data-id="'+esc(it.id)+'">'+esc(t("openBtn"))+"</button>"
@@ -3203,7 +3939,20 @@ function renderLibrary(){
     +'<button class="btn secondary small" type="button" data-lib="rename" data-id="'+esc(it.id)+'">'+esc(t("renameBtn"))+"</button>"
     +'<button class="btn secondary small" type="button" data-lib="dup" data-id="'+esc(it.id)+'">'+esc(t("dupTitle"))+"</button>"
     +'<button class="btn danger small" type="button" data-lib="del" data-id="'+esc(it.id)+'">'+esc(t("delTitle"))+"</button>"
-    +"</div></div>").join("");
+    +"</div></div>";
+}
+function renderLibrary(){
+  const lib=loadLibrary().slice().sort((a,b)=>String(b.modified).localeCompare(String(a.modified)));
+  const el=$("#library");
+  if(el)el.innerHTML=lib.length?lib.map(libItemHtml).join("")
+    :'<div class="hint">'+esc(t("noSaves"))+"</div>";
+  const saved=$("#savedList");
+  if(saved){
+    const q=(($("#savedSearch")||{}).value||"").trim().toLowerCase();
+    const list=q?lib.filter(it=>String(it.name||"").toLowerCase().indexOf(q)>=0):lib;
+    saved.innerHTML=list.length?list.map(libItemHtml).join("")
+      :'<div class="empty">'+esc(q?t("savedNoResult",{q:q}):t("noSaves"))+"</div>";
+  }
 }
 function saveToLibrary(){
   compName=($("#compName").value||"").trim()||t("untitled");
@@ -3463,13 +4212,15 @@ $("#fileInput").addEventListener("change",e=>{
   e.target.value="";
   importDcembedFile(f);
 });
-$("#library").addEventListener("click",e=>{
+function libAction(e){
   const btn=e.target.closest("[data-lib]");if(!btn)return;
   const id=btn.getAttribute("data-id"),act=btn.getAttribute("data-lib");
   const lib=loadLibrary();const item=lib.find(x=>x.id===id);if(!item)return;
   if(act==="open"){
     confirmReplace(()=>{
       applyComposition(item.name,item.created,item.state,item.id);
+      if(typeof showView==="function")showView("editor");
+      setDrawer(null);
       toast(t("openLibToast",{name:item.name}));
     },t("whatOpenSave"));
   }else if(act==="export"){
@@ -3504,7 +4255,8 @@ $("#library").addEventListener("click",e=>{
         }
       }}]);
   }
-});
+}
+$("#library").addEventListener("click",libAction);
 /* glisser-déposer un fichier .blocforge sur le site */
 let dragFileDepth=0;
 window.addEventListener("dragenter",e=>{
@@ -4539,6 +5291,1696 @@ function initAi(){
     aiUndoState=null;$("#aiUndoBar").classList.remove("show");});
 }
 
+/* ---------- Tableau de bord : navigation, vues, outils, serveur ----------
+   Tout passe par le navigateur et l'API REST Discord (webhook / token de
+   bot). Ce qui exige un bot connecté en permanence (sticky automatique,
+   collecte de formulaires, réponses aux commandes, envois 24/7) est fourni
+   en code prêt à héberger, avec badge explicite — jamais simulé. */
+let currentView="editor";
+const VIEW_IDS=["editor","saved","tools","scheduled","sticky","forms","commands","server"];
+function showView(name){
+  if(VIEW_IDS.indexOf(name)<0)name="editor";
+  currentView=name;
+  closePop({restoreFocus:false});
+  $("#editorView").hidden=name!=="editor";
+  $("#dock").style.display=name==="editor"?"":"none";
+  document.body.classList.toggle("view-other",name!=="editor");
+  VIEW_IDS.slice(1).forEach(v=>{const el=$("#view-"+v);if(el)el.hidden=v!==name;});
+  document.querySelectorAll("#sideNav [data-view]").forEach(b=>
+    b.classList.toggle("active",b.getAttribute("data-view")===name));
+  closeMobileSide();
+  if(name==="editor")measureChrome();
+  if(name==="saved")renderLibrary();
+  if(name==="tools")renderTools();
+  if(name==="scheduled"){renderSched();renderExport("sched");}
+  if(name==="sticky"){renderSticky();renderExport("sticky");}
+  if(name==="forms")renderFormAll();
+  if(name==="commands")renderCmdAll();
+  if(name==="server")renderServerAll();
+  window.scrollTo(0,0);
+}
+function closeMobileSide(){
+  $("#sidebar").classList.remove("open");
+  $("#sideBackdrop").classList.remove("show");
+}
+async function copyText(text,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=text;
+    document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand("copy");}catch(err){}
+    ta.remove();
+  }
+  if(btn){const old=btn.textContent;btn.textContent=ok?t("copyDone"):t("copyFail");
+    setTimeout(()=>btn.textContent=old,1600);}
+  else toast(ok?t("copiedToast"):t("copyFail"));
+  return ok;
+}
+function downloadText(filename,text){
+  const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+/* exports de code (planificateur, sticky, formulaire, commande) */
+const exportTab={sched:"py",sticky:"py",form:"py",cmd:"json"};
+function exportDef(name){
+  return {
+    sched:{tabs:[["py",t("codeTabPy")],["js",t("codeTabJs")]],tabsEl:"#schedCodeTabs",codeEl:"#schedCode",
+      file:{py:"scheduler.py",js:"scheduler.js"},gen:genSchedCode},
+    sticky:{tabs:[["py",t("codeTabPy")],["js",t("codeTabJs")]],tabsEl:"#stickyCodeTabs",codeEl:"#stickyCode",
+      file:{py:"sticky.py",js:"sticky.js"},gen:genStickyCode},
+    form:{tabs:[["py",t("codeTabPy")],["js",t("codeTabJs")]],tabsEl:"#formCodeTabs",codeEl:"#formCode",
+      file:{py:"form_bot.py",js:"form_bot.js"},gen:genFormCode},
+    cmd:{tabs:[["json",t("codeTabJson")],["py",t("codeTabPy")],["js",t("codeTabJs")]],tabsEl:"#cmdCodeTabs",codeEl:"#cmdCode",
+      file:{json:"command.json",py:"command_bot.py",js:"command_bot.js"},gen:genCmdCode}
+  }[name];
+}
+function renderExport(name){
+  const d=exportDef(name);if(!d)return;
+  const tabsEl=$(d.tabsEl),codeEl=$(d.codeEl);if(!tabsEl||!codeEl)return;
+  tabsEl.innerHTML=d.tabs.map(x=>'<button type="button" data-export-tab="'+name+":"+x[0]+'" class="'
+    +(exportTab[name]===x[0]?"on":"")+'">'+esc(x[1])+"</button>").join("");
+  codeEl.textContent=d.gen(exportTab[name]);
+}
+/* payload + corps d'envoi depuis un état donné (éditeur ou snapshot) */
+function buildSendFor(st,mode){
+  const keep=state;
+  state=cleanState(st);
+  let payload;
+  if(mode==="webhook"){
+    payload=webhookPayload();
+  }else{
+    payload=buildPayload();delete payload.username;delete payload.avatar_url;
+  }
+  const body=buildSendBody(payload);
+  const botOnly=hasBotOnly(),fileBlock=hasFileBlock();
+  state=keep;
+  return{payload,body,botOnly,fileBlock};
+}
+function webhookBase(url){return url.replace(/\/+$/,"");}
+async function webhookFetch(url,path,options){
+  const u=new URL(webhookBase(url)+path);
+  u.searchParams.set("with_components","true");
+  const isForm=options&&typeof FormData!=="undefined"&&options.body instanceof FormData;
+  const res=await fetch(u.toString(),Object.assign({},options||{},{
+    headers:Object.assign(isForm?{}:{"Content-Type":"application/json"},(options&&options.headers)||{})}));
+  const text=await res.text();
+  let data=null;try{data=JSON.parse(text);}catch(e){}
+  return{res,data};
+}
+function resultHtml(el,ok,html){el.className="result "+(ok?"ok":"err");el.innerHTML=html;}
+async function withBusy(btn,label,fn){
+  const old=btn.textContent;btn.disabled=true;if(label)btn.textContent=label;
+  try{return await fn();}
+  finally{btn.disabled=false;btn.textContent=old;}
+}
+/* ---------- Message existant : récupérer / mettre à jour / supprimer / épingler ---------- */
+let loadedMessage=null;
+function setLoadedMessage(m){
+  loadedMessage=m;
+  if(m&&m.id)$("#msgIdInput").value=m.id;
+  renderMsgCard();
+}
+function renderMsgCard(){
+  const hint=$("#msgModeHint");if(!hint)return;
+  hint.innerHTML=t(sendMode==="bot"?"msgHintBot":"msgHintWebhook");
+  const line=$("#msgLoadedLine");
+  if(loadedMessage&&loadedMessage.id){
+    line.className="loaded-line show";
+    line.innerHTML=t("msgLoadedLine",{id:esc(loadedMessage.id),
+      pin:loadedMessage.pinned?t("msgLoadedPin"):""});
+  }else{line.className="loaded-line";line.innerHTML="";}
+}
+function msgTarget(resultEl){
+  const id=$("#msgIdInput").value.trim();
+  if(!/^\d{17,20}$/.test(id)){resultHtml(resultEl,false,t("msgIdInvalid"));return null;}
+  if(sendMode==="bot"){
+    if(!checkBotInputs((ok,html)=>resultHtml(resultEl,ok,html)))return null;
+    return{mode:"bot",id,channelId:channelIdValue(),token:botToken()};
+  }
+  const url=$("#webhookUrl").value.trim();
+  if(!WEBHOOK_RE.test(url)){resultHtml(resultEl,false,t("sendInvalidUrl"));return null;}
+  return{mode:"webhook",id,url};
+}
+function classicToBlocks(msg){
+  const blocks=[];
+  if(msg.content&&msg.content.trim())blocks.push({type:"text",content:msg.content});
+  (msg.embeds||[]).forEach(e=>{
+    const children=[];
+    if(e.title)children.push({type:"text",content:"## "+e.title});
+    if(e.description)children.push({type:"text",content:e.description});
+    (e.fields||[]).forEach(f=>children.push({type:"text",
+      content:"**"+(f.name||"")+"**\n"+(f.value||"")}));
+    if(e.image&&e.image.url)children.push({type:"gallery",
+      items:[{url:e.image.url,description:"",spoiler:false}]});
+    if(e.footer&&e.footer.text)children.push({type:"text",content:"-# "+e.footer.text});
+    if(children.length)blocks.push({type:"container",
+      accent:typeof e.color==="number"?intToHex(e.color):"#5865f2",
+      accentOn:typeof e.color==="number",spoiler:false,children});
+  });
+  return blocks;
+}
+async function fetchExistingMessage(btn){
+  const out=$("#msgResult");const tg=msgTarget(out);if(!tg)return;
+  await withBusy(btn,t("msgFetching"),async()=>{
+    try{
+      const r=tg.mode==="bot"
+        ?await botFetch("/channels/"+tg.channelId+"/messages/"+tg.id,tg.token)
+        :await webhookFetch(tg.url,"/messages/"+tg.id);
+      if(!r.res.ok){resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"message"));return;}
+      const msg=r.data;
+      const isV2=!!(msg.flags&32768)&&Array.isArray(msg.components)&&msg.components.length;
+      const blocks=isV2?msg.components.map(importBlock).filter(Boolean):classicToBlocks(msg);
+      if(!blocks.length){resultHtml(out,false,t("msgFetchedEmpty"));return;}
+      const author=msg.author||{};
+      const st={username:author.username||"",avatar_url:author.avatar
+        ?"https://cdn.discordapp.com/avatars/"+author.id+"/"+author.avatar+".png?size=128":"",
+        blocks,attachments:[]};
+      confirmReplace(()=>{
+        applyComposition(compName,compCreated,st,currentLibId);
+        baselineSnapshot=null;scheduleAutosave();
+        setLoadedMessage({id:msg.id,channelId:msg.channel_id||tg.channelId||"",
+          guildId:msg.guild_id||"",mode:tg.mode,pinned:!!msg.pinned});
+        showView("editor");setDrawer("send");
+        let html=t(isV2?"msgFetched":"msgFetchedClassic");
+        if(msg.attachments&&msg.attachments.length)
+          html+="<br>📎 "+esc(msg.attachments.map(a=>a.filename).join(", "));
+        resultHtml(out,true,html);
+      },t("msgFetch"));
+    }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+  });
+}
+async function updateExistingMessage(btn){
+  const out=$("#msgResult");const tg=msgTarget(out);if(!tg)return;
+  const errs=validate();
+  if(errs.length){resultHtml(out,false,t("sendFixValidation",{n:fmtNum(errs.length)}));return;}
+  const built=buildSendFor(state,tg.mode);
+  if(tg.mode==="webhook"&&built.botOnly&&!$("#stripBot").checked){
+    resultHtml(out,false,t("sendBotOnlyBlocked"));return;}
+  if(tg.mode==="bot"&&built.fileBlock){resultHtml(out,false,t("botFileBlocked"));return;}
+  await withBusy(btn,t("msgUpdating"),async()=>{
+    try{
+      const r=tg.mode==="bot"
+        ?await botFetch("/channels/"+tg.channelId+"/messages/"+tg.id,tg.token,
+          {method:"PATCH",body:built.body.body})
+        :await webhookFetch(tg.url,"/messages/"+tg.id,{method:"PATCH",body:built.body.body});
+      if(r.res.ok){
+        setLoadedMessage({id:tg.id,channelId:tg.channelId||(r.data&&r.data.channel_id)||"",
+          guildId:(r.data&&r.data.guild_id)||"",mode:tg.mode,pinned:!!(r.data&&r.data.pinned)});
+        resultHtml(out,true,t("msgUpdated"));
+      }else resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"message")
+        +(r.data&&r.data.errors?"<pre>"+esc(JSON.stringify(r.data.errors,null,2))+"</pre>":""));
+    }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+  });
+}
+function deleteExistingMessage(){
+  const out=$("#msgResult");const tg=msgTarget(out);if(!tg)return;
+  appDialog(t("msgDeleteTitle"),"<p>"+t("msgDeleteBody",{id:esc(tg.id)})+"</p>",
+    [{label:t("cancel")},{label:t("msgDelete"),cls:"danger",onClick:async()=>{
+      try{
+        const r=tg.mode==="bot"
+          ?await botFetch("/channels/"+tg.channelId+"/messages/"+tg.id,tg.token,{method:"DELETE"})
+          :await webhookFetch(tg.url,"/messages/"+tg.id,{method:"DELETE"});
+        if(r.res.ok||r.res.status===204){
+          if(loadedMessage&&loadedMessage.id===tg.id)setLoadedMessage(null);
+          $("#msgIdInput").value="";
+          resultHtml(out,true,t("msgDeleted"));
+        }else resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"message"));
+      }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+    }}]);
+}
+async function pinExistingMessage(btn,pin){
+  const out=$("#msgResult");
+  if(sendMode!=="bot"){resultHtml(out,false,t("msgPinNeedsBot"));return;}
+  const tg=msgTarget(out);if(!tg)return;
+  await withBusy(btn,null,async()=>{
+    try{
+      const r=await botFetch("/channels/"+tg.channelId+"/pins/"+tg.id,tg.token,
+        {method:pin?"PUT":"DELETE"});
+      if(r.res.ok||r.res.status===204){
+        if(loadedMessage&&loadedMessage.id===tg.id)loadedMessage.pinned=pin;
+        renderMsgCard();
+        resultHtml(out,true,t(pin?"msgPinned":"msgUnpinned"));
+      }else resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"pin"));
+    }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+  });
+}
+
+/* ---------- Outils (100 % navigateur) ---------- */
+function copyRow(fmtLabel,code,preview){
+  return '<div class="copyrow"><span class="fmt">'+esc(fmtLabel)+"</span><code>"+esc(code)
+    +'</code><span class="prev">'+esc(preview||"")+'</span>'
+    +'<button class="btn secondary small" type="button" data-copy="'+esc(code)+'">'+esc(t("copy"))+"</button></div>";
+}
+function relTime(date){
+  const diff=date.getTime()-Date.now(),abs=Math.abs(diff);
+  const rtf=new Intl.RelativeTimeFormat(locale(),{numeric:"auto"});
+  const units=[[31557600000,"year"],[2592000000,"month"],[604800000,"week"],[86400000,"day"],
+    [3600000,"hour"],[60000,"minute"],[1000,"second"]];
+  for(const[ms,unit]of units)if(abs>=ms||unit==="second")
+    return rtf.format(Math.round(diff/ms),unit);
+  return "";
+}
+function renderTs(){
+  const input=$("#tsInput");if(!input)return;
+  if(!input.value){
+    const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+    input.value=d.toISOString().slice(0,16);
+  }
+  const date=new Date(input.value);
+  const out=$("#tsOut");if(isNaN(date)){out.innerHTML="";return;}
+  const ts=Math.floor(date.getTime()/1000);
+  const f=(o)=>date.toLocaleString(locale(),o);
+  const rows=[
+    ["t",t("tsShortTime"),f({hour:"2-digit",minute:"2-digit"})],
+    ["T",t("tsLongTime"),f({hour:"2-digit",minute:"2-digit",second:"2-digit"})],
+    ["d",t("tsShortDate"),f({day:"2-digit",month:"2-digit",year:"numeric"})],
+    ["D",t("tsLongDate"),f({day:"numeric",month:"long",year:"numeric"})],
+    ["f",t("tsShortDT"),f({day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})],
+    ["F",t("tsLongDT"),f({weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"})],
+    ["R",t("tsRelative"),relTime(date)]
+  ];
+  out.innerHTML=rows.map(r=>copyRow(r[1],"<t:"+ts+":"+r[0]+">",r[2])).join("");
+}
+function renderSnow(){
+  const input=$("#snowInput"),out=$("#snowOut");if(!input||!out)return;
+  const v=input.value.trim();
+  if(!v){out.innerHTML="";return;}
+  if(!/^\d{17,20}$/.test(v)){out.innerHTML='<div class="hint">'+esc(t("snowInvalid"))+"</div>";return;}
+  const id=BigInt(v);
+  const ms=Number(id>>22n)+1420070400000;
+  const date=new Date(ms);
+  out.innerHTML='<div class="kv" style="margin-bottom:10px">'
+    +"<span>"+esc(t("snowCreated"))+" <b>"+esc(date.toLocaleString(locale(),
+      {dateStyle:"full",timeStyle:"medium"}))+"</b></span>"
+    +"<span>"+esc(t("snowAge"))+" <b>"+esc(relTime(date))+"</b></span></div>"
+    +copyRow(t("snowUnix"),String(Math.floor(ms/1000)),"<t:"+Math.floor(ms/1000)+":F>")
+    +'<div class="kv"><span>'+esc(t("snowWorker"))+" <b>"+String((id>>17n)&31n)+"</b></span>"
+    +"<span>"+esc(t("snowProcess"))+" <b>"+String((id>>12n)&31n)+"</b></span>"
+    +"<span>"+esc(t("snowIncrement"))+" <b>"+String(id&4095n)+"</b></span></div>";
+}
+const PERMS=[
+  [0,"Créer une invitation","Create Invite"],[1,"Expulser des membres","Kick Members"],
+  [2,"Bannir des membres","Ban Members"],[3,"Administrateur","Administrator"],
+  [4,"Gérer les salons","Manage Channels"],[5,"Gérer le serveur","Manage Server"],
+  [6,"Ajouter des réactions","Add Reactions"],[7,"Voir les logs d'audit","View Audit Log"],
+  [8,"Orateur prioritaire","Priority Speaker"],[9,"Stream (Go Live)","Stream"],
+  [10,"Voir les salons","View Channels"],[11,"Envoyer des messages","Send Messages"],
+  [12,"Envoyer des messages TTS","Send TTS Messages"],[13,"Gérer les messages","Manage Messages"],
+  [14,"Intégrer des liens","Embed Links"],[15,"Joindre des fichiers","Attach Files"],
+  [16,"Lire l'historique","Read Message History"],[17,"Mentionner @everyone","Mention Everyone"],
+  [18,"Emojis externes","Use External Emojis"],[19,"Voir les statistiques","View Server Insights"],
+  [20,"Se connecter (vocal)","Connect"],[21,"Parler (vocal)","Speak"],
+  [22,"Couper le micro des membres","Mute Members"],[23,"Rendre sourd","Deafen Members"],
+  [24,"Déplacer des membres","Move Members"],[25,"Détection de la voix","Use Voice Activity"],
+  [26,"Changer son pseudo","Change Nickname"],[27,"Gérer les pseudos","Manage Nicknames"],
+  [28,"Gérer les rôles","Manage Roles"],[29,"Gérer les webhooks","Manage Webhooks"],
+  [30,"Gérer les expressions","Manage Expressions"],[31,"Utiliser les commandes","Use Application Commands"],
+  [32,"Demander à parler","Request to Speak"],[33,"Gérer les événements","Manage Events"],
+  [34,"Gérer les fils","Manage Threads"],[35,"Créer des fils publics","Create Public Threads"],
+  [36,"Créer des fils privés","Create Private Threads"],[37,"Stickers externes","Use External Stickers"],
+  [38,"Messages dans les fils","Send Messages in Threads"],[39,"Activités intégrées","Use Embedded Activities"],
+  [40,"Modérer les membres (timeout)","Moderate Members"],[42,"Utiliser la soundboard","Use Soundboard"],
+  [43,"Créer des expressions","Create Expressions"],[44,"Créer des événements","Create Events"],
+  [45,"Sons externes","Use External Sounds"],[46,"Messages vocaux","Send Voice Messages"],
+  [49,"Créer des sondages","Create Polls"],[51,"Épingler des messages","Pin Messages"]
+];
+const permChecked=new Set([6,10,11,14,15,16,18,31,38,51]);
+function renderPerms(){
+  const list=$("#permList");if(!list)return;
+  list.innerHTML=PERMS.map(p=>'<label class="check"><input type="checkbox" data-perm="'+p[0]+'"'
+    +(permChecked.has(p[0])?" checked":"")+"> "+esc(lang==="fr"?p[1]:p[2])+"</label>").join("");
+  renderPermOut();
+}
+function renderPermOut(){
+  const out=$("#permOut"),warn=$("#permWarn");if(!out)return;
+  let value=0n;
+  permChecked.forEach(b=>{value|=1n<<BigInt(b);});
+  warn.innerHTML=permChecked.has(3)?'<div class="note warn">'+t("permAdminWarn")+"</div>":"";
+  const clientId=$("#permClientId").value.trim();
+  const scopes=[];
+  if($("#scopeBot").checked)scopes.push("bot");
+  if($("#scopeCmds").checked)scopes.push("applications.commands");
+  let html=copyRow(t("permValueLabel"),value.toString(),"");
+  if(/^\d{17,20}$/.test(clientId)&&scopes.length){
+    const link="https://discord.com/oauth2/authorize?client_id="+clientId
+      +"&permissions="+value.toString()+"&scope="+encodeURIComponent(scopes.join(" "));
+    html+='<div class="copyrow"><span class="fmt">'+esc(t("inviteLabel"))+"</span><code>"+esc(link)
+      +'</code><button class="btn secondary small" type="button" data-copy="'+esc(link)+'">'+esc(t("copy"))
+      +'</button><a class="btn small" style="text-decoration:none" href="'+esc(link)
+      +'" target="_blank" rel="noopener">'+esc(t("inviteOpen"))+"</a></div>";
+  }else html+='<div class="hint">'+esc(t("permNeedClient"))+"</div>";
+  out.innerHTML=html;
+}
+const PALETTES=[
+  ["paletteBrand",[["Blurple","#5865F2"],["Green","#57F287"],["Yellow","#FEE75C"],["Fuchsia","#EB459E"],
+    ["Red","#ED4245"],["White","#FFFFFF"],["Black","#000000"],["Dark","#2C2F33"],["Greyple","#99AAB5"]]],
+  ["paletteButtons",[["Primary","#5865F2"],["Secondary","#4E5058"],["Success","#248046"],["Danger","#DA373C"]]],
+  ["paletteStatus",[["Online","#23A55A"],["Idle","#F0B232"],["DND","#F23F43"],["Offline","#80848E"],["Streaming","#593695"]]],
+  ["paletteRoles",[["","#1ABC9C"],["","#11806A"],["","#2ECC71"],["","#1F8B4C"],["","#3498DB"],["","#206694"],
+    ["","#9B59B6"],["","#71368A"],["","#E91E63"],["","#AD1457"],["","#F1C40F"],["","#C27C0E"],
+    ["","#E67E22"],["","#A84300"],["","#E74C3C"],["","#992D22"],["","#95A5A6"],["","#979C9F"],
+    ["","#607D8B"],["","#546E7A"]]]
+];
+function renderColors(){
+  const pick=$("#colorPick"),hex=$("#colorHex"),out=$("#colorOut"),pal=$("#colorPalettes");
+  if(!pick||!out)return;
+  const value=pick.value.toUpperCase();
+  if(document.activeElement!==hex)hex.value=value;
+  const n=hexToInt(value);
+  const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  out.innerHTML=copyRow(t("colorHex"),value,"")
+    +copyRow(t("colorInt"),String(n),"accent_color")
+    +copyRow(t("colorRgb"),"rgb("+r+", "+g+", "+b+")","")
+    +copyRow(t("colorCss"),"background: "+value+";","");
+  pal.innerHTML=PALETTES.map(p=>'<label style="margin-top:14px">'+esc(t(p[0]))+'</label>'
+    +'<div class="swatch-grid" style="margin-bottom:4px">'
+    +p[1].map(c=>'<button type="button" class="swatch" data-swatch="'+c[1]+'" title="'+esc(c[0]||c[1])
+      +" — "+c[1]+'" aria-label="'+esc(c[0]||c[1])+'" style="background:'+c[1]+'"></button>').join("")
+    +"</div>").join("");
+}
+const MD_ROWS=[
+  ["**gras**","**bold**"],["*italique*","*italic*"],["__souligné__","__underline__"],
+  ["~~barré~~","~~strikethrough~~"],["||spoiler||","||spoiler||"],["`code`","`code`"],
+  ["```\nbloc de code\n```","```\ncode block\n```"],
+  ["# Grand titre","# Big heading"],["## Titre","## Heading"],["### Petit titre","### Small heading"],
+  ["-# Petit texte gris","-# Small grey text"],["> Citation","> Quote"],
+  ["- élément de liste","- list item"],["1. liste numérotée","1. numbered list"],
+  ["[texte du lien](https://discord.com)","[link text](https://discord.com)"],
+  ["<@123456789012345678>","<@123456789012345678>"],
+  ["<@&123456789012345678>","<@&123456789012345678>"],
+  ["<#123456789012345678>","<#123456789012345678>"],
+  ["<:nom:123456789012345678>","<:name:123456789012345678>"],
+  ["<t:1735689600:R>","<t:1735689600:R>"],["@everyone","@everyone"]
+];
+function renderMd(){
+  const el=$("#mdTable");if(!el)return;
+  el.innerHTML=MD_ROWS.map(r=>{
+    const syntax=lang==="fr"?r[0]:r[1];
+    return '<div class="md-row"><code>'+esc(syntax)+'</code><div class="render md">'
+      +md(syntax)+'</div><button class="btn secondary small" type="button" data-copy="'
+      +esc(syntax)+'">'+esc(t("copy"))+"</button></div>";
+  }).join("");
+}
+function renderCounter(){
+  const ta=$("#counterText"),out=$("#counterOut");if(!ta||!out)return;
+  const v=ta.value;
+  const chars=v.length,words=v.trim()?v.trim().split(/\s+/).length:0,
+    lines=v?v.split("\n").length:0,
+    mentions=(v.match(/<@[!&]?\d+>|<#\d+>|@everyone|@here/g)||[]).length,
+    links=(v.match(/https?:\/\/\S+/g)||[]).length,
+    emojis=(v.match(/<a?:\w+:\d+>/g)||[]).length;
+  const stat=(label,n)=>"<span>"+esc(label)+" <b>"+fmtNum(n)+"</b></span>";
+  out.innerHTML='<div class="kv">'
+    +stat(t("cntChars"),chars)+stat(t("cntWords"),words)+stat(t("cntLines"),lines)
+    +stat(t("cntMentions"),mentions)+stat(t("cntLinks"),links)+stat(t("cntEmojis"),emojis)
+    +'</div><ul class="errors" style="margin-top:10px">'
+    +'<li class="'+(chars<=2000?"good":"")+'">'+esc(t(chars<=2000?"cntOkClassic":"cntOverClassic"))+"</li>"
+    +'<li class="'+(chars<=4000?"good":"")+'">'+esc(t(chars<=4000?"cntOkV2":"cntOverV2"))+"</li></ul>";
+}
+function renderTools(){
+  renderTs();renderSnow();renderPerms();renderColors();renderMd();renderCounter();
+}
+
+/* ---------- Paramètres du serveur (lecture d'abord, token du bot) ---------- */
+let srv={bot:null,guilds:[],guild:null,channels:[],roles:[],emojis:[]};
+function guildIconUrl(g,size){
+  return g&&g.icon?"https://cdn.discordapp.com/icons/"+g.id+"/"+g.icon+".png?size="+(size||128):"";
+}
+function guildAvaHtml(g){
+  const url=guildIconUrl(g,128);
+  return url?'<img src="'+esc(url)+'" alt="">':esc((g.name||"?").trim().charAt(0).toUpperCase());
+}
+function renderNavGuild(){
+  const name=$("#sideGuildName"),sub=$("#sideGuildSub"),ava=$("#sideGuildAva");
+  if(!name)return;
+  if(srv.guild){
+    name.textContent=srv.guild.name;
+    name.removeAttribute("data-i18n");
+    sub.textContent=t("navGuildSub");sub.removeAttribute("data-i18n");
+    ava.innerHTML=guildAvaHtml(srv.guild);
+  }else{
+    name.textContent=t("navNoGuild");sub.textContent=t("navPickGuild");
+    ava.textContent="?";
+  }
+  const line=$("#sideBotLine");
+  if(line)line.innerHTML=srv.bot
+    ?'<img src="'+esc(botAvatarUrl(srv.bot))+'" alt=""><span>'+esc(srv.bot.username)+"</span>":"";
+}
+function renderServerAll(){
+  const line=$("#srvBotLine");
+  if(line)line.innerHTML=srv.bot
+    ?'<div class="bot-info"><img src="'+esc(botAvatarUrl(srv.bot))+'" alt=""><div>'
+      +t("srvBotLine",{name:esc(srv.bot.username)})+"</div></div>":"";
+  const grid=$("#srvGuilds");
+  if(grid){
+    if(!srv.guilds.length)grid.innerHTML="";
+    else grid.innerHTML='<div class="hint" style="margin:4px 0 10px">'
+      +esc(t("srvGuildsCount",{n:fmtNum(srv.guilds.length)}))+'</div><div class="guild-grid">'
+      +srv.guilds.map(g=>'<button type="button" class="guild-card'
+        +(srv.guild&&srv.guild.id===g.id?" selected":"")+'" data-guild="'+esc(g.id)+'">'
+        +'<span class="gava">'+guildAvaHtml(g)+'</span><span style="min-width:0">'
+        +'<span class="gname">'+esc(g.name)+'</span><br><span class="gsub">'
+        +esc(g.owner?t("srvOwner"):g.id)+"</span></span></button>").join("")+"</div>";
+  }
+  const detail=$("#srvDetail");
+  if(detail)detail.hidden=!srv.guild;
+  if(srv.guild){
+    const g=srv.guild;
+    $("#srvInfo").innerHTML='<span class="gava">'+guildAvaHtml(g)+'</span><div style="min-width:0">'
+      +"<h3>"+esc(g.name)+"</h3><div class=\"kv\">"
+      +(typeof g.approximate_member_count==="number"
+        ?"<span>"+esc(t("srvMembers",{n:fmtNum(g.approximate_member_count)}))+"</span>":"")
+      +"<span>ID <b>"+esc(g.id)+"</b></span>"
+      +copyRowMini(g.id)
+      +"</div></div>";
+    renderChannels();renderRoles();renderEmojis();
+  }
+  renderNavGuild();
+  renderCmdScope();
+}
+function copyRowMini(code){
+  return '<button class="btn secondary small" type="button" data-copy="'+esc(code)+'">'
+    +esc(t("copy"))+" ID</button>";
+}
+async function loadGuilds(btn){
+  const out=$("#srvResult");
+  if(!botToken()){resultHtml(out,false,t("botTokenMissing"));return;}
+  await withBusy(btn,t("srvLoading"),async()=>{
+    try{
+      const me=await botFetch("/users/@me",botToken());
+      if(!me.res.ok){resultHtml(out,false,discordErrorHtml(me.res.status,me.data,"me"));return;}
+      srv.bot=me.data;
+      const r=await botFetch("/users/@me/guilds",botToken());
+      if(!r.res.ok){resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"guilds"));return;}
+      srv.guilds=Array.isArray(r.data)?r.data:[];
+      out.className="result";out.innerHTML="";
+      if(!srv.guilds.length)resultHtml(out,false,t("srvNoGuilds"));
+      renderServerAll();
+    }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+  });
+}
+async function selectGuild(id){
+  const out=$("#srvResult");
+  resultHtml(out,true,esc(t("srvLoading")));
+  try{
+    const g=await botFetch("/guilds/"+id+"?with_counts=true",botToken());
+    if(!g.res.ok){resultHtml(out,false,discordErrorHtml(g.res.status,g.data,"guild"));return;}
+    srv.guild=g.data;
+    const errors=[];
+    const load=async(path,ctx)=>{
+      try{
+        const r=await botFetch(path,botToken());
+        if(r.res.ok&&Array.isArray(r.data))return r.data;
+        errors.push(discordErrorHtml(r.res.status,r.data,ctx).replace(/<[^>]+>/g,""));
+      }catch(e){errors.push(e.message);}
+      return[];
+    };
+    srv.channels=await load("/guilds/"+id+"/channels","guild");
+    srv.roles=await load("/guilds/"+id+"/roles","roles");
+    srv.emojis=await load("/guilds/"+id+"/emojis","emojis");
+    if(errors.length)resultHtml(out,false,t("srvPartialError",{error:esc(errors[0])}));
+    else{out.className="result";out.innerHTML="";}
+    renderServerAll();
+    const detail=$("#srvDetail");
+    if(detail)detail.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+}
+const CHAN_TYPE_KEY={2:"srvChanTypeVoice",15:"srvChanTypeForum",13:"srvChanTypeStage",
+  5:"srvChanTypeAnnounce",10:"srvChanTypeThread",11:"srvChanTypeThread",12:"srvChanTypeThread"};
+function renderChannels(){
+  const el=$("#srvChannels");if(!el)return;
+  const q=(($("#srvChanSearch")||{}).value||"").trim().toLowerCase();
+  const chans=srv.channels.filter(c=>c.type!==4)
+    .filter(c=>!q||String(c.name||"").toLowerCase().indexOf(q)>=0);
+  if(!chans.length){el.innerHTML='<div class="hint">'+esc(t("srvNoChannels"))+"</div>";return;}
+  const cats=srv.channels.filter(c=>c.type===4)
+    .sort((a,b)=>(a.position||0)-(b.position||0));
+  const groups=[{id:null,name:t("srvNoCategory")}].concat(cats);
+  const dest=channelIdValue();
+  el.innerHTML=groups.map(cat=>{
+    const list=chans.filter(c=>(c.parent_id||null)===(cat.id||null))
+      .sort((a,b)=>(a.position||0)-(b.position||0));
+    if(!list.length)return"";
+    return '<div class="chan-cat">'+esc(cat.name)+"</div>"+list.map(c=>{
+      const clickable=c.type===0||c.type===5;
+      const selected=dest===c.id;
+      const inner='<span class="hash">'+(c.type===2||c.type===13?"🔊":"#")+'</span>'
+        +'<span class="cname">'+esc(c.name)+"</span>"
+        +(selected?'<span class="badge ok">'+esc(t("srvDestCurrent"))+"</span>":"")
+        +(clickable&&c.topic?'<span class="ctopic">'+esc(c.topic)+"</span>":"")
+        +(!clickable?'<span class="ctopic">'+esc(CHAN_TYPE_KEY[c.type]
+            ?t(CHAN_TYPE_KEY[c.type]):t("srvChanTypeOther",{n:c.type}))+"</span>":"");
+      if(!clickable)return '<div class="chan-row muted">'+inner+"</div>";
+      return '<div style="display:flex;gap:6px;align-items:center">'
+        +'<button type="button" class="chan-row'+(selected?" selected":"")
+        +'" data-chan="'+esc(c.id)+'" style="flex:1;min-width:0">'+inner+"</button>"
+        +'<button type="button" class="iconbtn" data-chan-edit="'+esc(c.id)
+        +'" aria-label="'+esc(t("srvEditChannel"))+'" title="'+esc(t("srvEditChannel"))+'">⚙</button></div>';
+    }).join("");
+  }).join("");
+}
+function pickChannel(id){
+  const c=srv.channels.find(x=>x.id===id);if(!c)return;
+  $("#channelId").value=id;
+  if(botInfo&&botInfo.channelId!==id){botInfo=null;renderBotInfo();}
+  const sc=$("#schedChannel");if(sc)sc.value=id;
+  const st=$("#stickyChannel");if(st)st.value=id;
+  setSendMode("bot");
+  renderChannels();
+  toast(t("srvDestSet",{name:c.name,guild:srv.guild?srv.guild.name:""}));
+}
+const SLOWMODES=[0,5,10,15,30,60,120,300,600,900,1800,3600,7200,21600];
+function slowLabel(s){
+  if(!s)return t("srvSlowOff");
+  if(s<60)return t("srvSlowSec",{n:s});
+  if(s<3600)return t("srvSlowMin",{n:Math.round(s/60)});
+  return t("srvSlowHour",{n:Math.round(s/3600)});
+}
+function editChannelDialog(id){
+  const c=srv.channels.find(x=>x.id===id);if(!c)return;
+  const dlg=appDialog(t("srvEditTitle",{name:c.name}),
+    '<div class="field"><label>'+esc(t("srvTopicLabel"))+'</label>'
+    +'<textarea id="chanTopic" rows="3" maxlength="1024">'+esc(c.topic||"")+"</textarea></div>"
+    +'<div class="field"><label>'+esc(t("srvSlowLabel"))+'</label><select id="chanSlow">'
+    +SLOWMODES.map(s=>'<option value="'+s+'"'+(s===(c.rate_limit_per_user||0)?" selected":"")
+      +">"+esc(slowLabel(s))+"</option>").join("")+"</select></div>"
+    +'<div class="result" id="chanEditResult" role="status"></div>',
+    [{label:t("cancel")},
+     {label:t("srvSaveChannel"),cls:"",keepOpen:true,onClick:async()=>{
+       const topic=$("#chanTopic").value.slice(0,1024);
+       const slow=+$("#chanSlow").value;
+       const out=$("#chanEditResult");
+       try{
+         const r=await botFetch("/channels/"+id,botToken(),
+           {method:"PATCH",body:JSON.stringify({topic:topic,rate_limit_per_user:slow})});
+         if(r.res.ok){
+           c.topic=topic;c.rate_limit_per_user=slow;
+           renderChannels();dlg.close();
+           toast(t("srvChannelSaved",{name:c.name}));
+         }else resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"manage"));
+       }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+     }}]);
+}
+function renderRoles(){
+  const el=$("#srvRoles");if(!el)return;
+  const roles=srv.roles.slice().sort((a,b)=>(b.position||0)-(a.position||0));
+  if(!roles.length){el.innerHTML='<div class="hint">'+esc(t("srvNoRoles"))+"</div>";return;}
+  el.innerHTML=roles.map(r=>{
+    const color=r.color?intToHex(r.color):"#99aab5";
+    const code=r.name==="@everyone"?"@everyone":"<@&"+r.id+">";
+    return '<button type="button" class="role-chip" data-copy="'+esc(code)+'" title="'+esc(code)+'">'
+      +'<i style="background:'+color+'"></i>'+esc(r.name)+"</button>";
+  }).join("");
+}
+function renderEmojis(){
+  const el=$("#srvEmojis");if(!el)return;
+  if(!srv.emojis.length){el.innerHTML='<div class="hint">'+esc(t("srvNoEmojis"))+"</div>";return;}
+  el.innerHTML=srv.emojis.map(e=>{
+    const code="<"+(e.animated?"a":"")+":"+e.name+":"+e.id+">";
+    return '<button type="button" class="emoji-btn" data-copy="'+esc(code)+'" title="'+esc(code)+'">'
+      +'<img src="https://cdn.discordapp.com/emojis/'+esc(e.id)+"."+(e.animated?"gif":"png")
+      +'?size=64" alt=":'+esc(e.name)+':" loading="lazy"><span>'+esc(e.name)+"</span></button>";
+  }).join("");
+}
+
+/* ---------- Code exporté : constructeur Components V2 partagé ---------- */
+function pyBuilderCode(){
+  return "def build(item):\n"
+    +"    t = item[\"type\"]\n"
+    +"    if t == 10:\n        return ui.TextDisplay(item[\"content\"])\n"
+    +"    if t == 14:\n        return ui.Separator(visible=item.get(\"divider\", True),\n"
+    +"                            spacing=discord.SeparatorSpacing.large if item.get(\"spacing\") == 2 else discord.SeparatorSpacing.small)\n"
+    +"    if t == 12:\n        return ui.MediaGallery(*[ui.MediaGalleryItem(media=i[\"media\"][\"url\"],\n"
+    +"            description=i.get(\"description\"), spoiler=i.get(\"spoiler\", False)) for i in item[\"items\"]])\n"
+    +"    if t == 13:\n        return ui.File(item[\"file\"][\"url\"], spoiler=item.get(\"spoiler\", False))\n"
+    +"    if t == 9:\n        acc = item[\"accessory\"]\n"
+    +"        accessory = (ui.Thumbnail(acc[\"media\"][\"url\"], description=acc.get(\"description\"),\n"
+    +"                     spoiler=acc.get(\"spoiler\", False)) if acc[\"type\"] == 11 else build(acc))\n"
+    +"        return ui.Section(*[ui.TextDisplay(c[\"content\"]) for c in item[\"components\"]], accessory=accessory)\n"
+    +"    if t == 17:\n        return ui.Container(*[build(c) for c in item[\"components\"]],\n"
+    +"                            accent_colour=item.get(\"accent_color\"), spoiler=item.get(\"spoiler\", False))\n"
+    +"    if t == 1:\n        return ui.ActionRow(*[build(c) for c in item[\"components\"]])\n"
+    +"    if t == 2:\n        return ui.Button(style=discord.ButtonStyle(item[\"style\"]), label=item.get(\"label\"),\n"
+    +"                         url=item.get(\"url\"), custom_id=item.get(\"custom_id\"),\n"
+    +"                         disabled=item.get(\"disabled\", False))\n"
+    +"    if t in (3, 5, 6, 7, 8):\n"
+    +"        cls = {3: ui.StringSelect, 5: ui.UserSelect, 6: ui.RoleSelect,\n"
+    +"               7: ui.MentionableSelect, 8: ui.ChannelSelect}[t]\n"
+    +"        kwargs = dict(custom_id=item[\"custom_id\"], placeholder=item.get(\"placeholder\"),\n"
+    +"                      min_values=item.get(\"min_values\", 1), max_values=item.get(\"max_values\", 1))\n"
+    +"        if t == 3:\n            kwargs[\"options\"] = [discord.SelectOption(label=o[\"label\"], value=o[\"value\"],\n"
+    +"                description=o.get(\"description\"), default=o.get(\"default\", False)) for o in item[\"options\"]]\n"
+    +"        return cls(**kwargs)\n"
+    +"    raise ValueError(f\"Type de composant inconnu : {t}\")\n\n"
+    +"class MessageView(ui.LayoutView):\n"
+    +"    def __init__(self):\n        super().__init__(timeout=None)\n"
+    +"        for item in COMPONENTS:\n            self.add_item(build(item))\n";
+}
+function editorComponents(){return buildPayload().components;}
+function codeChannelId(inputSel){
+  const v=inputSel?($(inputSel)||{}).value:"";
+  return /^\d{17,20}$/.test((v||"").trim())?v.trim():channelIdValue()||"123456789012345678";
+}
+
+/* ---------- Messages programmés (onglet ouvert) ---------- */
+const SCHED_KEY="blocforge-scheduled-v1";
+let schedList=[],schedCreds={},schedMode="webhook";
+function loadSched(){
+  try{const v=JSON.parse(localStorage.getItem(SCHED_KEY)||"[]");
+    schedList=Array.isArray(v)?v:[];}catch(e){schedList=[];}
+  let changed=false;
+  schedList.forEach(it=>{
+    if(it.status==="pending"&&new Date(it.when).getTime()<Date.now()-30000){
+      it.status="missed";changed=true;
+    }
+  });
+  if(changed)saveSched();
+}
+function saveSched(){
+  const clean=schedList.map(it=>({id:it.id,name:it.name,when:it.when,mode:it.mode,
+    channelId:it.channelId||"",state:it.state,status:it.status,error:it.error||"",
+    createdAt:it.createdAt}));
+  storageSet(SCHED_KEY,JSON.stringify(clean));
+}
+function schedBadge(){
+  const n=schedList.filter(it=>it.status==="pending").length;
+  const b=$("#schedBadge");
+  if(b){b.hidden=!n;b.textContent=String(n);}
+}
+function countdownText(when){
+  let s=Math.max(0,Math.floor((new Date(when).getTime()-Date.now())/1000));
+  const d=Math.floor(s/86400);s-=d*86400;
+  const h=Math.floor(s/3600);s-=h*3600;
+  const m=Math.floor(s/60);s-=m*60;
+  const pad=n=>String(n).padStart(2,"0");
+  return (d?d+" j ":"")+pad(h)+":"+pad(m)+":"+pad(s);
+}
+function renderSched(){
+  const el=$("#schedList");if(!el)return;
+  schedBadge();
+  if(!schedList.length){
+    el.innerHTML='<div class="empty">'+esc(t("schedEmpty"))+"</div>";return;
+  }
+  const sorted=schedList.slice().sort((a,b)=>String(a.when).localeCompare(String(b.when)));
+  el.innerHTML=sorted.map(it=>{
+    const statusKey={pending:"schedStatusPending",sending:"schedStatusPending",sent:"schedStatusSent",
+      failed:"schedStatusFailed",missed:"schedStatusMissed"}[it.status]||"schedStatusPending";
+    return '<div class="item-row"><div class="ihead"><span class="iname">'+esc(it.name)+"</span>"
+      +'<span class="status-tag '+(it.status==="sending"?"pending":esc(it.status))+'">'+esc(t(statusKey))+"</span>"
+      +(it.status==="pending"?'<span class="countdown" data-sched-count="'+esc(it.id)+'">'
+        +esc(t("schedIn",{countdown:countdownText(it.when)}))+"</span>":"")
+      +'</div><div class="imeta">'
+      +esc(t("schedAt",{date:fmtDate(it.when)}))+" · "
+      +esc(it.mode==="bot"?t("schedViaBot",{id:it.channelId}):t("schedViaWebhook"))
+      +(it.error?"<br>❌ "+esc(it.error):"")
+      +'</div><div class="iactions">'
+      +(it.status==="pending"
+        ?'<button class="btn secondary small" type="button" data-sched-act="now" data-id="'+esc(it.id)+'">'+esc(t("schedSendNow"))+"</button>"
+         +'<button class="btn danger small" type="button" data-sched-act="cancel" data-id="'+esc(it.id)+'">'+esc(t("schedCancel"))+"</button>"
+        :'<button class="btn secondary small" type="button" data-sched-act="now" data-id="'+esc(it.id)+'">'+esc(t("schedSendNow"))+"</button>"
+         +'<button class="btn danger small" type="button" data-sched-act="remove" data-id="'+esc(it.id)+'">'+esc(t("schedRemove"))+"</button>")
+      +'<button class="btn secondary small" type="button" data-sched-act="open" data-id="'+esc(it.id)+'">'+esc(t("schedOpenEditor"))+"</button>"
+      +"</div></div>";
+  }).join("");
+}
+function setSchedMode(mode){
+  schedMode=mode==="bot"?"bot":"webhook";
+  document.querySelectorAll("[data-sched-mode]").forEach(b=>
+    b.setAttribute("aria-pressed",b.getAttribute("data-sched-mode")===schedMode?"true":"false"));
+  $("#schedWebhookPanel").hidden=schedMode!=="webhook";
+  $("#schedBotPanel").hidden=schedMode!=="bot";
+}
+function addSched(){
+  const out=$("#schedResult");
+  const whenVal=$("#schedWhen").value;
+  const when=whenVal?new Date(whenVal):null;
+  if(!when||isNaN(when)||when.getTime()<=Date.now()){
+    resultHtml(out,false,t("schedWhenPast"));return;}
+  const errs=validate();
+  if(errs.length){resultHtml(out,false,t("sendFixValidation",{n:fmtNum(errs.length)}));return;}
+  let channelId="";
+  if(schedMode==="webhook"){
+    if(!WEBHOOK_RE.test($("#webhookUrl").value.trim())){
+      resultHtml(out,false,t("sendInvalidUrl"));return;}
+    if(hasBotOnly()&&!$("#stripBot").checked){
+      resultHtml(out,false,t("sendBotOnlyBlocked"));return;}
+  }else{
+    channelId=$("#schedChannel").value.trim();
+    if(!botToken()){resultHtml(out,false,t("botTokenMissing"));return;}
+    if(!/^\d{17,20}$/.test(channelId)){resultHtml(out,false,t("channelIdInvalid"));return;}
+    if(hasFileBlock()){resultHtml(out,false,t("botFileBlocked"));return;}
+  }
+  const item={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    name:($("#schedName").value||"").trim()||compName||t("schedDefaultName"),
+    when:when.toISOString(),mode:schedMode,channelId:channelId,
+    state:cleanState(state),status:"pending",error:"",createdAt:new Date().toISOString()};
+  schedCreds[item.id]={webhook:$("#webhookUrl").value.trim(),token:botToken()};
+  schedList.push(item);saveSched();renderSched();
+  resultHtml(out,true,t("schedAdded",{date:fmtDate(item.when)}));
+}
+async function fireSched(item){
+  const creds=schedCreds[item.id]||{};
+  const built=buildSendFor(item.state,item.mode);
+  try{
+    let r;
+    if(item.mode==="webhook"){
+      const url=creds.webhook||$("#webhookUrl").value.trim();
+      if(!WEBHOOK_RE.test(url))throw new Error(t("schedNoSecret"));
+      if(built.botOnly&&!$("#stripBot").checked)throw new Error(t("sendBotOnlyBlocked").replace(/<[^>]+>/g,""));
+      const u=new URL(url);u.searchParams.set("wait","true");u.searchParams.set("with_components","true");
+      const res=await fetch(u.toString(),{method:"POST",headers:built.body.headers,body:built.body.body});
+      const text=await res.text();let data=null;try{data=JSON.parse(text);}catch(e){}
+      r={res,data};
+      if(!res.ok)throw new Error(discordErrorHtml(res.status,data,"channel").replace(/<[^>]+>/g,""));
+    }else{
+      const token=creds.token||botToken();
+      if(!token)throw new Error(t("schedNoSecret"));
+      if(built.fileBlock)throw new Error(t("botFileBlocked").replace(/<[^>]+>/g,""));
+      r=await botFetch("/channels/"+item.channelId+"/messages",token,
+        {method:"POST",body:built.body.body});
+      if(!r.res.ok)throw new Error(discordErrorHtml(r.res.status,r.data,"channel").replace(/<[^>]+>/g,""));
+    }
+    item.status="sent";item.error="";
+    toast(t("schedSentToast",{name:item.name}));
+  }catch(e){
+    item.status="failed";item.error=e.message;
+    toast(t("schedFailedToast",{name:item.name,error:e.message}));
+  }
+  saveSched();renderSched();
+}
+function schedTick(){
+  let due=false;
+  schedList.forEach(it=>{
+    if(it.status==="pending"&&new Date(it.when).getTime()<=Date.now()){
+      it.status="sending";due=true;
+      fireSched(it);
+    }
+  });
+  document.querySelectorAll("[data-sched-count]").forEach(el=>{
+    const it=schedList.find(x=>x.id===el.getAttribute("data-sched-count"));
+    if(it&&it.status==="pending")
+      el.textContent=t("schedIn",{countdown:countdownText(it.when)});
+  });
+  if(due)schedBadge();
+}
+function genSchedCode(fmt){
+  const fr=lang==="fr";
+  const whenVal=($("#schedWhen")||{}).value;
+  const when=whenVal?new Date(whenVal):new Date(Date.now()+3600000);
+  const epoch=Math.floor(when.getTime()/1000);
+  const chan=codeChannelId("#schedChannel");
+  const comps=editorComponents();
+  if(fmt==="js"){
+    return "// npm install discord.js (v14+)\n"
+      +"const { Client, GatewayIntentBits, MessageFlags } = require(\"discord.js\");\n\n"
+      +"const TOKEN = \"VOTRE_TOKEN_BOT\"; // "+(fr?"ne jamais partager":"never share it")+"\n"
+      +"const CHANNEL_ID = \""+chan+"\";\n"
+      +"const SEND_AT_MS = "+(epoch*1000)+"; // "+when.toLocaleString(locale())+"\n"
+      +"const COMPONENTS = "+JSON.stringify(comps,null,2)+";\n\n"
+      +"const client = new Client({ intents: [GatewayIntentBits.Guilds] });\n\n"
+      +"client.once(\"ready\", () => {\n"
+      +"  console.log(\""+(fr?"Bot prêt, envoi programmé pour":"Bot ready, send scheduled for")+"\", new Date(SEND_AT_MS).toLocaleString());\n"
+      +"  const timer = setInterval(async () => {\n"
+      +"    if (Date.now() < SEND_AT_MS) return;\n"
+      +"    clearInterval(timer);\n"
+      +"    try {\n"
+      +"      const channel = await client.channels.fetch(CHANNEL_ID);\n"
+      +"      await channel.send({ flags: MessageFlags.IsComponentsV2, components: COMPONENTS });\n"
+      +"      console.log(\""+(fr?"Message envoyé.":"Message sent.")+"\");\n"
+      +"    } catch (err) {\n"
+      +"      console.error(\""+(fr?"Échec de l'envoi :":"Send failed:")+"\", err);\n"
+      +"    }\n"
+      +"  }, 1000);\n"
+      +"});\n\nclient.login(TOKEN);\n";
+  }
+  return "# pip install -U discord.py  (Components V2 : 2.6+)\n"
+    +"import asyncio\nimport time\n\nimport discord\nfrom discord import ui\n\n"
+    +"TOKEN = \"VOTRE_TOKEN_BOT\"  # "+(fr?"ne jamais partager":"never share it")+"\n"
+    +"CHANNEL_ID = "+chan+"\n"
+    +"SEND_AT_EPOCH = "+epoch+"  # "+when.toLocaleString(locale())+"\n\n"
+    +"COMPONENTS = "+pyLiteral(comps)+"\n\n"
+    +pyBuilderCode()+"\n"
+    +"intents = discord.Intents.default()\nclient = discord.Client(intents=intents)\n\n"
+    +"@client.event\nasync def on_ready():\n"
+    +"    print(f\""+(fr?"Bot prêt : {client.user}. Envoi programmé…":"Bot ready: {client.user}. Send scheduled…")+"\")\n"
+    +"    wait = SEND_AT_EPOCH - time.time()\n"
+    +"    if wait > 0:\n        await asyncio.sleep(wait)\n"
+    +"    channel = client.get_channel(CHANNEL_ID)\n"
+    +"    if channel is None:\n"
+    +"        print(\""+(fr?"Salon introuvable : vérifie l'ID et que le bot est sur le serveur.":"Channel not found: check the ID and that the bot is on the server.")+"\")\n"
+    +"        return\n"
+    +"    await channel.send(view=MessageView())\n"
+    +"    print(\""+(fr?"Message envoyé.":"Message sent.")+"\")\n\n"
+    +"client.run(TOKEN)\n";
+}
+
+/* ---------- Messages sticky ---------- */
+const STICKY_KEY="blocforge-sticky-v1";
+let stickyList=[];
+function loadSticky(){
+  try{const v=JSON.parse(localStorage.getItem(STICKY_KEY)||"[]");
+    stickyList=Array.isArray(v)?v:[];}catch(e){stickyList=[];}
+}
+function saveSticky(){storageSet(STICKY_KEY,JSON.stringify(stickyList));}
+function renderSticky(){
+  const el=$("#stickyList");if(!el)return;
+  if(!stickyList.length){
+    el.innerHTML='<div class="empty">'+esc(t("stickyEmpty"))+"</div>";return;
+  }
+  el.innerHTML=stickyList.map(it=>'<div class="item-row"><div class="ihead">'
+    +'<span class="iname">📌 '+esc(it.name)+'</span></div>'
+    +'<div class="imeta">'+esc(t("stickyChannelLine",{id:it.channelId,mid:it.messageId}))+"</div>"
+    +'<div class="iactions">'
+    +'<button class="btn small" type="button" data-sticky-act="update" data-id="'+esc(it.id)+'">'+esc(t("stickyUpdate"))+"</button>"
+    +(it.guildId?'<a class="btn secondary small" style="text-decoration:none" target="_blank" rel="noopener" href="https://discord.com/channels/'
+      +esc(it.guildId)+"/"+esc(it.channelId)+"/"+esc(it.messageId)+'">'+esc(t("stickyView"))+"</a>":"")
+    +'<button class="btn danger small" type="button" data-sticky-act="delete" data-id="'+esc(it.id)+'">'+esc(t("stickyUnpinDelete"))+"</button>"
+    +'<button class="btn secondary small" type="button" data-sticky-act="forget" data-id="'+esc(it.id)+'">'+esc(t("stickyForget"))+"</button>"
+    +"</div></div>").join("");
+}
+async function sendSticky(btn){
+  const out=$("#stickyResult");
+  const channelId=$("#stickyChannel").value.trim();
+  if(!botToken()){resultHtml(out,false,t("botTokenMissing"));return;}
+  if(!/^\d{17,20}$/.test(channelId)){resultHtml(out,false,t("channelIdInvalid"));return;}
+  const errs=validate();
+  if(errs.length){resultHtml(out,false,t("sendFixValidation",{n:fmtNum(errs.length)}));return;}
+  if(hasFileBlock()){resultHtml(out,false,t("botFileBlocked"));return;}
+  await withBusy(btn,t("sending"),async()=>{
+    try{
+      const built=buildSendFor(state,"bot");
+      const r=await botFetch("/channels/"+channelId+"/messages",botToken(),
+        {method:"POST",body:built.body.body});
+      if(!r.res.ok){resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"channel"));return;}
+      const msg=r.data;
+      let pinned=true;
+      try{
+        const p=await botFetch("/channels/"+channelId+"/pins/"+msg.id,botToken(),{method:"PUT"});
+        pinned=p.res.ok||p.res.status===204;
+      }catch(e){pinned=false;}
+      stickyList.unshift({id:"k"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+        name:($("#stickyName").value||"").trim()||compName||t("stickyDefaultName"),
+        channelId:channelId,messageId:msg.id,guildId:msg.guild_id||(srv.guild?srv.guild.id:""),
+        createdAt:new Date().toISOString()});
+      saveSticky();renderSticky();
+      resultHtml(out,pinned,t(pinned?"stickySent":"stickySentNoPin"));
+    }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+  });
+}
+async function stickyAction(act,id){
+  const it=stickyList.find(x=>x.id===id);if(!it)return;
+  const out=$("#stickyResult");
+  if(act==="forget"){
+    stickyList=stickyList.filter(x=>x.id!==id);saveSticky();renderSticky();return;
+  }
+  if(!botToken()){resultHtml(out,false,t("botTokenMissing"));return;}
+  if(act==="update"){
+    const errs=validate();
+    if(errs.length){resultHtml(out,false,t("sendFixValidation",{n:fmtNum(errs.length)}));return;}
+    if(hasFileBlock()){resultHtml(out,false,t("botFileBlocked"));return;}
+    try{
+      const built=buildSendFor(state,"bot");
+      const r=await botFetch("/channels/"+it.channelId+"/messages/"+it.messageId,botToken(),
+        {method:"PATCH",body:built.body.body});
+      if(r.res.ok)resultHtml(out,true,t("stickyUpdated"));
+      else resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"message"));
+    }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+  }
+  if(act==="delete"){
+    appDialog(t("msgDeleteTitle"),"<p>"+t("msgDeleteBody",{id:esc(it.messageId)})+"</p>",
+      [{label:t("cancel")},{label:t("stickyUnpinDelete"),cls:"danger",onClick:async()=>{
+        try{
+          await botFetch("/channels/"+it.channelId+"/pins/"+it.messageId,botToken(),{method:"DELETE"});
+          const r=await botFetch("/channels/"+it.channelId+"/messages/"+it.messageId,botToken(),{method:"DELETE"});
+          if(r.res.ok||r.res.status===204||r.res.status===404){
+            stickyList=stickyList.filter(x=>x.id!==id);saveSticky();renderSticky();
+            resultHtml(out,true,t("msgDeleted"));
+          }else resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"message"));
+        }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+      }}]);
+  }
+}
+function genStickyCode(fmt){
+  const fr=lang==="fr";
+  const chan=codeChannelId("#stickyChannel");
+  const comps=editorComponents();
+  if(fmt==="js"){
+    return "// npm install discord.js (v14+)\n"
+      +"const { Client, GatewayIntentBits, MessageFlags } = require(\"discord.js\");\n\n"
+      +"const TOKEN = \"VOTRE_TOKEN_BOT\"; // "+(fr?"ne jamais partager":"never share it")+"\n"
+      +"const CHANNEL_ID = \""+chan+"\";\n"
+      +"const COOLDOWN_MS = 3000; // "+(fr?"anti-spam entre deux reposts":"anti-spam between reposts")+"\n"
+      +"const COMPONENTS = "+JSON.stringify(comps,null,2)+";\n\n"
+      +"const client = new Client({\n"
+      +"  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],\n"
+      +"});\n\n"
+      +"let stickyId = null;\nlet lastPost = 0;\nlet posting = false;\n\n"
+      +"async function repost(channel) {\n"
+      +"  if (posting) return;\n"
+      +"  posting = true;\n"
+      +"  try {\n"
+      +"    if (stickyId) {\n"
+      +"      const old = await channel.messages.fetch(stickyId).catch(() => null);\n"
+      +"      if (old) await old.delete().catch(() => {});\n"
+      +"    }\n"
+      +"    const msg = await channel.send({ flags: MessageFlags.IsComponentsV2, components: COMPONENTS });\n"
+      +"    stickyId = msg.id;\n"
+      +"    lastPost = Date.now();\n"
+      +"  } finally {\n"
+      +"    posting = false;\n"
+      +"  }\n"
+      +"}\n\n"
+      +"client.once(\"ready\", async () => {\n"
+      +"  const channel = await client.channels.fetch(CHANNEL_ID).catch(() => null);\n"
+      +"  if (channel) await repost(channel);\n"
+      +"});\n\n"
+      +"client.on(\"messageCreate\", async (message) => {\n"
+      +"  if (message.channelId !== CHANNEL_ID) return;\n"
+      +"  if (message.author.id === client.user.id) return; // "+(fr?"ignore ses propres messages":"ignore its own messages")+"\n"
+      +"  if (Date.now() - lastPost < COOLDOWN_MS) return;\n"
+      +"  await repost(message.channel);\n"
+      +"});\n\nclient.login(TOKEN);\n";
+  }
+  return "# pip install -U discord.py  (Components V2 : 2.6+)\n"
+    +"import time\n\nimport discord\nfrom discord import ui\n\n"
+    +"TOKEN = \"VOTRE_TOKEN_BOT\"  # "+(fr?"ne jamais partager":"never share it")+"\n"
+    +"CHANNEL_ID = "+chan+"\n"
+    +"COOLDOWN = 3  # "+(fr?"secondes minimum entre deux reposts (anti-spam)":"minimum seconds between reposts (anti-spam)")+"\n\n"
+    +"COMPONENTS = "+pyLiteral(comps)+"\n\n"
+    +pyBuilderCode()+"\n"
+    +"intents = discord.Intents.default()\nclient = discord.Client(intents=intents)\n\n"
+    +"sticky_id = None\nlast_post = 0.0\nposting = False\n\n"
+    +"async def repost(channel):\n"
+    +"    global sticky_id, last_post, posting\n"
+    +"    if posting:\n        return\n"
+    +"    posting = True\n"
+    +"    try:\n"
+    +"        if sticky_id:\n"
+    +"            try:\n"
+    +"                old = await channel.fetch_message(sticky_id)\n"
+    +"                await old.delete()\n"
+    +"            except discord.NotFound:\n                pass\n"
+    +"        msg = await channel.send(view=MessageView())\n"
+    +"        sticky_id = msg.id\n"
+    +"        last_post = time.monotonic()\n"
+    +"    finally:\n"
+    +"        posting = False\n\n"
+    +"@client.event\nasync def on_ready():\n"
+    +"    channel = client.get_channel(CHANNEL_ID)\n"
+    +"    if channel:\n        await repost(channel)\n\n"
+    +"@client.event\nasync def on_message(message):\n"
+    +"    if message.channel.id != CHANNEL_ID:\n        return\n"
+    +"    if message.author.id == client.user.id:  # "+(fr?"ignore ses propres messages":"ignore its own messages")+"\n        return\n"
+    +"    if time.monotonic() - last_post < COOLDOWN:\n        return\n"
+    +"    await repost(message.channel)\n\n"
+    +"client.run(TOKEN)\n";
+}
+
+/* ---------- Formulaires (modal) : constructeur + code à héberger ---------- */
+let formDef=null;
+function defaultFormDef(){
+  const fr=lang==="fr";
+  return{title:fr?"Formulaire de candidature":"Application form",
+    cmd:fr?"candidature":"apply",
+    btnLabel:fr?"📝 Remplir le formulaire":"📝 Fill in the form",
+    btnStyle:1,logChannel:"",
+    fields:[
+      {label:fr?"Ton pseudo":"Your username",style:"short",required:true,placeholder:"",min:0,max:100},
+      {label:fr?"Pourquoi toi ?":"Why you?",style:"paragraph",required:true,placeholder:"",min:0,max:1000}
+    ]};
+}
+function slugOk(s){return /^[a-z0-9_-]{1,32}$/.test(s||"");}
+function validateForm(){
+  const errs=[];
+  if(!formDef.title.trim()||formDef.title.length>45)errs.push(t("formErrTitle"));
+  if(!slugOk(formDef.cmd))errs.push(t("formErrCmd"));
+  if(formDef.fields.length<1||formDef.fields.length>5)errs.push(t("formErrFields"));
+  formDef.fields.forEach((f,i)=>{
+    if(!f.label.trim()||f.label.length>45)errs.push(t("formErrLabel",{n:i+1}));
+    const mn=+f.min,mx=+f.max;
+    if(!(mn>=0&&mn<=4000&&mx>=1&&mx<=4000&&mn<=mx))errs.push(t("formErrLen",{n:i+1}));
+  });
+  if(!/^\d{17,20}$/.test(formDef.logChannel.trim()))errs.push(t("formErrLog"));
+  return errs;
+}
+function renderFormFields(){
+  const el=$("#formFields");if(!el)return;
+  el.innerHTML=formDef.fields.map((f,i)=>
+    '<div class="builder-field"><h4>'+esc(t("formFieldN",{n:i+1}))
+    +'<span class="tools"><button type="button" class="iconbtn" data-form-del="'+i+'" '
+    +(formDef.fields.length<=1?"disabled":"")+' aria-label="'+esc(t("deleteBtn"))+'">🗑</button></span></h4>'
+    +'<div class="ai-grid">'
+    +'<div class="field"><label>'+esc(t("formFieldLabel"))+'</label>'
+    +'<input type="text" maxlength="45" data-ff="'+i+':label" value="'+esc(f.label)+'"></div>'
+    +'<div class="field"><label>'+esc(t("formFieldStyle"))+'</label>'
+    +'<select data-ff="'+i+':style">'
+    +'<option value="short"'+(f.style==="short"?" selected":"")+">"+esc(t("formStyleShort"))+"</option>"
+    +'<option value="paragraph"'+(f.style==="paragraph"?" selected":"")+">"+esc(t("formStylePara"))+"</option>"
+    +"</select></div>"
+    +'<div class="field"><label>'+esc(t("formFieldPh"))+'</label>'
+    +'<input type="text" maxlength="100" data-ff="'+i+':placeholder" value="'+esc(f.placeholder)+'"></div>'
+    +'<div class="field"><label>'+esc(t("formFieldMin"))+" / "+esc(t("formFieldMax"))+'</label>'
+    +'<div class="row"><input type="number" min="0" max="4000" data-ff="'+i+':min" value="'+esc(f.min)+'">'
+    +'<input type="number" min="1" max="4000" data-ff="'+i+':max" value="'+esc(f.max)+'"></div></div>'
+    +"</div>"
+    +'<label class="check"><input type="checkbox" data-ff="'+i+':required"'
+    +(f.required?" checked":"")+"> "+esc(t("formFieldRequired"))+"</label>"
+    +"</div>").join("");
+  const add=$("#formAddField");
+  if(add)add.disabled=formDef.fields.length>=5;
+}
+function renderFormPreview(){
+  const el=$("#formPreview");if(!el)return;
+  const styleClass={1:"s1",2:"s2",3:"s3",4:"s4"}[formDef.btnStyle]||"s1";
+  el.innerHTML='<div style="text-align:center;margin-bottom:16px">'
+    +'<button type="button" class="dbtn '+styleClass+'" id="formPreviewBtn">'
+    +esc(formDef.btnLabel||"…")+"</button></div>"
+    +'<div class="modal-mock"><h4>'+esc(formDef.title||"…")+"</h4>"
+    +formDef.fields.map(f=>'<div class="mm-label">'+esc(f.label||"…")
+      +(f.required?' <span class="req">*</span>':"")
+      +'</div><div class="mm-input'+(f.style==="paragraph"?" paragraph":"")+'">'
+      +esc(f.placeholder||"")+"</div>").join("")
+    +'<div class="mm-foot"><button type="button" class="btn secondary small">'
+    +esc(t("formCancel"))+'</button><button type="button" class="btn small">'
+    +esc(t("formSubmit"))+"</button></div></div>";
+}
+function renderFormAll(){
+  if(!formDef)formDef=defaultFormDef();
+  $("#formTitle").value=formDef.title;
+  $("#formCmd").value=formDef.cmd;
+  $("#formBtnLabel").value=formDef.btnLabel;
+  const styleSel=$("#formBtnStyle");
+  styleSel.innerHTML=[[1,"Primary"],[2,"Secondary"],[3,"Success"],[4,"Danger"]]
+    .map(s=>'<option value="'+s[0]+'"'+(s[0]===formDef.btnStyle?" selected":"")+">"+s[1]+"</option>").join("");
+  $("#formLogChannel").value=formDef.logChannel;
+  renderFormFields();renderFormPreview();
+  $("#formErrors").innerHTML=validateForm().map(e=>"<li>"+esc(e)+"</li>").join("");
+  renderExport("form");
+}
+function formFieldId(i){return "field_"+(i+1);}
+function genFormCode(fmt){
+  const fr=lang==="fr";
+  const f=formDef||defaultFormDef();
+  const log=/^\d{17,20}$/.test(f.logChannel.trim())?f.logChannel.trim():"123456789012345678";
+  const cmd=slugOk(f.cmd)?f.cmd:"formulaire";
+  if(fmt==="js"){
+    const rows=f.fields.map((x,i)=>
+      "        new ActionRowBuilder().addComponents(\n"
+      +"          new TextInputBuilder()\n"
+      +"            .setCustomId(\""+formFieldId(i)+"\")\n"
+      +"            .setLabel("+JSON.stringify(x.label.slice(0,45)||("Champ "+(i+1)))+")\n"
+      +"            .setStyle(TextInputStyle."+(x.style==="paragraph"?"Paragraph":"Short")+")\n"
+      +"            .setRequired("+(x.required?"true":"false")+")\n"
+      +"            .setMinLength("+Math.max(0,Math.min(4000,+x.min||0))+")\n"
+      +"            .setMaxLength("+Math.max(1,Math.min(4000,+x.max||1000))+")"
+      +(x.placeholder?"\n            .setPlaceholder("+JSON.stringify(x.placeholder.slice(0,100))+")":"")
+      +"\n        )").join(",\n");
+    const embedFields=f.fields.map((x,i)=>
+      "        { name: "+JSON.stringify(x.label||("Champ "+(i+1)))
+      +", value: interaction.fields.getTextInputValue(\""+formFieldId(i)+"\") || \"—\" }").join(",\n");
+    return "// npm install discord.js (v14+)\n"
+      +"const {\n  Client, GatewayIntentBits, SlashCommandBuilder, ModalBuilder,\n"
+      +"  TextInputBuilder, TextInputStyle, ActionRowBuilder, ButtonBuilder,\n"
+      +"  ButtonStyle, EmbedBuilder, REST, Routes,\n} = require(\"discord.js\");\n\n"
+      +"const TOKEN = \"VOTRE_TOKEN_BOT\"; // "+(fr?"ne jamais partager":"never share it")+"\n"
+      +"const CLIENT_ID = \"VOTRE_CLIENT_ID\";\n"
+      +"const LOG_CHANNEL_ID = \""+log+"\"; // "+(fr?"salon qui reçoit les réponses":"channel receiving answers")+"\n\n"
+      +"const client = new Client({ intents: [GatewayIntentBits.Guilds] });\n\n"
+      +"const commands = [\n"
+      +"  new SlashCommandBuilder().setName(\""+cmd+"\")\n"
+      +"    .setDescription("+JSON.stringify(fr?"Ouvrir le formulaire":"Open the form")+"),\n"
+      +"  new SlashCommandBuilder().setName(\""+(cmd+"_button").slice(0,32)+"\")\n"
+      +"    .setDescription("+JSON.stringify(fr?"Poster le bouton du formulaire":"Post the form button")+"),\n"
+      +"];\n\n"
+      +"function buildModal() {\n"
+      +"  return new ModalBuilder()\n"
+      +"    .setCustomId(\"blocforge_form\")\n"
+      +"    .setTitle("+JSON.stringify(f.title.slice(0,45)||"Formulaire")+")\n"
+      +"    .addComponents(\n"+rows+"\n    );\n"
+      +"}\n\n"
+      +"client.once(\"ready\", async () => {\n"
+      +"  const rest = new REST().setToken(TOKEN);\n"
+      +"  await rest.put(Routes.applicationCommands(CLIENT_ID), {\n"
+      +"    body: commands.map((c) => c.toJSON()),\n"
+      +"  });\n"
+      +"  console.log(\""+(fr?"Bot prêt :":"Bot ready:")+"\", client.user.tag);\n"
+      +"});\n\n"
+      +"client.on(\"interactionCreate\", async (interaction) => {\n"
+      +"  if (interaction.isChatInputCommand() && interaction.commandName === \""+cmd+"\") {\n"
+      +"    await interaction.showModal(buildModal());\n"
+      +"  }\n"
+      +"  if (interaction.isChatInputCommand() && interaction.commandName === \""+(cmd+"_button").slice(0,32)+"\") {\n"
+      +"    const row = new ActionRowBuilder().addComponents(\n"
+      +"      new ButtonBuilder()\n"
+      +"        .setCustomId(\"blocforge_open_form\")\n"
+      +"        .setLabel("+JSON.stringify(f.btnLabel.slice(0,80)||"Formulaire")+")\n"
+      +"        .setStyle(ButtonStyle."+({1:"Primary",2:"Secondary",3:"Success",4:"Danger"}[f.btnStyle]||"Primary")+")\n"
+      +"    );\n"
+      +"    await interaction.reply({ content: "+JSON.stringify(f.title||"Formulaire")+", components: [row] });\n"
+      +"  }\n"
+      +"  if (interaction.isButton() && interaction.customId === \"blocforge_open_form\") {\n"
+      +"    await interaction.showModal(buildModal());\n"
+      +"  }\n"
+      +"  if (interaction.isModalSubmit() && interaction.customId === \"blocforge_form\") {\n"
+      +"    const embed = new EmbedBuilder()\n"
+      +"      .setTitle("+JSON.stringify((fr?"Réponse — ":"Answer — ")+(f.title||"Formulaire"))+")\n"
+      +"      .setAuthor({ name: interaction.user.tag, iconURL: interaction.user.displayAvatarURL() })\n"
+      +"      .addFields(\n"+embedFields+"\n      )\n"
+      +"      .setTimestamp();\n"
+      +"    const logChannel = await client.channels.fetch(LOG_CHANNEL_ID).catch(() => null);\n"
+      +"    if (logChannel) await logChannel.send({ embeds: [embed] });\n"
+      +"    await interaction.reply({\n"
+      +"      content: "+JSON.stringify(fr?"✅ Merci ! Ta réponse a bien été envoyée.":"✅ Thanks! Your answer was sent.")+",\n"
+      +"      ephemeral: true,\n"
+      +"    });\n"
+      +"  }\n"
+      +"});\n\nclient.login(TOKEN);\n";
+  }
+  const pyFields=f.fields.map((x,i)=>
+    "    "+formFieldId(i)+" = ui.TextInput(\n"
+    +"        label="+JSON.stringify(x.label.slice(0,45)||("Champ "+(i+1)))+",\n"
+    +"        style=discord.TextStyle."+(x.style==="paragraph"?"paragraph":"short")+",\n"
+    +"        required="+(x.required?"True":"False")+",\n"
+    +"        min_length="+Math.max(0,Math.min(4000,+x.min||0))+",\n"
+    +"        max_length="+Math.max(1,Math.min(4000,+x.max||1000))
+    +(x.placeholder?",\n        placeholder="+JSON.stringify(x.placeholder.slice(0,100)):"")
+    +",\n    )").join("\n");
+  const pyEmbed=f.fields.map((x,i)=>
+    "        embed.add_field(name="+JSON.stringify(x.label||("Champ "+(i+1)))
+    +", value=self."+formFieldId(i)+".value or \"—\", inline=False)").join("\n");
+  return "# pip install -U discord.py  (2.6+)\n"
+    +"import discord\nfrom discord import app_commands, ui\n\n"
+    +"TOKEN = \"VOTRE_TOKEN_BOT\"  # "+(fr?"ne jamais partager":"never share it")+"\n"
+    +"LOG_CHANNEL_ID = "+log+"  # "+(fr?"salon qui reçoit les réponses":"channel receiving answers")+"\n\n"
+    +"class Formulaire(ui.Modal, title="+JSON.stringify(f.title.slice(0,45)||"Formulaire")+""+"):\n"
+    +pyFields+"\n\n"
+    +"    async def on_submit(self, interaction: discord.Interaction):\n"
+    +"        embed = discord.Embed(\n"
+    +"            title="+JSON.stringify((fr?"Réponse — ":"Answer — ")+(f.title||"Formulaire"))+",\n"
+    +"            colour=discord.Colour.blurple(),\n"
+    +"            timestamp=discord.utils.utcnow(),\n"
+    +"        )\n"
+    +"        embed.set_author(name=str(interaction.user),\n"
+    +"                         icon_url=interaction.user.display_avatar.url)\n"
+    +pyEmbed+"\n"
+    +"        log_channel = interaction.client.get_channel(LOG_CHANNEL_ID)\n"
+    +"        if log_channel:\n            await log_channel.send(embed=embed)\n"
+    +"        await interaction.response.send_message(\n"
+    +"            "+JSON.stringify(fr?"✅ Merci ! Ta réponse a bien été envoyée.":"✅ Thanks! Your answer was sent.")
+    +", ephemeral=True)\n\n"
+    +"class BoutonFormulaire(ui.View):\n"
+    +"    def __init__(self):\n        super().__init__(timeout=None)\n\n"
+    +"    @ui.button(label="+JSON.stringify(f.btnLabel.slice(0,80)||"Formulaire")
+    +", style=discord.ButtonStyle("+f.btnStyle+"), custom_id=\"blocforge_open_form\")\n"
+    +"    async def ouvrir(self, interaction: discord.Interaction, button: ui.Button):\n"
+    +"        await interaction.response.send_modal(Formulaire())\n\n"
+    +"class Bot(discord.Client):\n"
+    +"    def __init__(self):\n"
+    +"        super().__init__(intents=discord.Intents.default())\n"
+    +"        self.tree = app_commands.CommandTree(self)\n\n"
+    +"    async def setup_hook(self):\n"
+    +"        self.add_view(BoutonFormulaire())\n"
+    +"        await self.tree.sync()\n\n"
+    +"bot = Bot()\n\n"
+    +"@bot.tree.command(name=\""+cmd+"\", description="
+    +JSON.stringify(fr?"Ouvrir le formulaire":"Open the form")+")\n"
+    +"async def ouvrir_formulaire(interaction: discord.Interaction):\n"
+    +"    await interaction.response.send_modal(Formulaire())\n\n"
+    +"@bot.tree.command(name=\""+(cmd+"_button").slice(0,32)+"\", description="
+    +JSON.stringify(fr?"Poster le bouton du formulaire":"Post the form button")+")\n"
+    +"async def poster_bouton(interaction: discord.Interaction):\n"
+    +"    await interaction.response.send_message(\n"
+    +"        "+JSON.stringify(f.title||"Formulaire")+", view=BoutonFormulaire())\n\n"
+    +"bot.run(TOKEN)\n";
+}
+
+/* ---------- Commandes slash : constructeur + exports ---------- */
+let cmdDef=null;
+const CMD_TYPES=[["string",3,"cmdTypeString"],["integer",4,"cmdTypeInt"],["number",10,"cmdTypeNumber"],
+  ["boolean",5,"cmdTypeBool"],["user",6,"cmdTypeUser"],["channel",7,"cmdTypeChannel"],["role",8,"cmdTypeRole"]];
+function defaultCmdDef(){
+  const fr=lang==="fr";
+  return{name:fr?"annonce":"announce",
+    description:fr?"Affiche le message composé dans BlocForge":"Shows the message composed in BlocForge",
+    ephemeral:false,options:[]};
+}
+function cmdChoices(opt){
+  return String(opt.choices||"").split(",").map(s=>s.trim()).filter(Boolean);
+}
+function validateCmd(){
+  const errs=[];
+  if(!slugOk(cmdDef.name))errs.push(t("cmdErrName"));
+  if(!cmdDef.description.trim()||cmdDef.description.length>100)errs.push(t("cmdErrDesc"));
+  let seenOptional=false;
+  cmdDef.options.forEach((o,i)=>{
+    if(!slugOk(o.name)||!o.description.trim()||o.description.length>100)
+      errs.push(t("cmdErrOpt",{n:i+1}));
+    if(o.required&&seenOptional)errs.push(t("cmdErrOptOrder"));
+    if(!o.required)seenOptional=true;
+    const ch=cmdChoices(o);
+    if(ch.length>25||ch.some(c=>c.length>100)
+      ||((o.type==="integer"||o.type==="number")&&ch.some(c=>isNaN(Number(c)))))
+      errs.push(t("cmdErrChoices",{n:i+1}));
+  });
+  return errs;
+}
+function cmdJsonObj(){
+  const typeCode=Object.fromEntries(CMD_TYPES.map(x=>[x[0],x[1]]));
+  const obj={name:cmdDef.name,description:cmdDef.description,type:1};
+  if(cmdDef.options.length){
+    obj.options=cmdDef.options.map(o=>{
+      const x={type:typeCode[o.type]||3,name:o.name,description:o.description,
+        required:!!o.required};
+      const ch=cmdChoices(o);
+      if(ch.length&&["string","integer","number"].indexOf(o.type)>=0){
+        x.choices=ch.map(c=>({name:c,value:o.type==="string"?c:Number(c)}));
+      }
+      return x;
+    });
+  }
+  return obj;
+}
+function renderCmdOptions(){
+  const el=$("#cmdOptions");if(!el)return;
+  el.innerHTML=cmdDef.options.map((o,i)=>
+    '<div class="builder-field"><h4>'+esc(t("cmdOptN",{n:i+1}))
+    +'<span class="tools"><button type="button" class="iconbtn" data-cmd-del="'+i
+    +'" aria-label="'+esc(t("deleteBtn"))+'">🗑</button></span></h4>'
+    +'<div class="ai-grid">'
+    +'<div class="field"><label>'+esc(t("cmdOptName"))+'</label>'
+    +'<input type="text" maxlength="32" spellcheck="false" data-co="'+i+':name" value="'+esc(o.name)+'"></div>'
+    +'<div class="field"><label>'+esc(t("cmdOptType"))+'</label><select data-co="'+i+':type">'
+    +CMD_TYPES.map(x=>'<option value="'+x[0]+'"'+(x[0]===o.type?" selected":"")+">"
+      +esc(t(x[2]))+"</option>").join("")+"</select></div>"
+    +'<div class="field"><label>'+esc(t("cmdOptDesc"))+'</label>'
+    +'<input type="text" maxlength="100" data-co="'+i+':description" value="'+esc(o.description)+'"></div>'
+    +'<div class="field"><label>'+esc(t("cmdOptChoices"))+'</label>'
+    +'<input type="text" data-co="'+i+':choices" value="'+esc(o.choices||"")+'"></div>'
+    +"</div>"
+    +'<label class="check"><input type="checkbox" data-co="'+i+':required"'
+    +(o.required?" checked":"")+"> "+esc(t("cmdOptRequired"))+"</label>"
+    +"</div>").join("");
+  const add=$("#cmdAddOpt");
+  if(add)add.disabled=cmdDef.options.length>=25;
+}
+function renderCmdScope(){
+  const sel=$("#cmdScope");if(!sel)return;
+  const cur=sel.value||"global";
+  sel.innerHTML='<option value="global">'+esc(t("cmdScopeGlobal"))+"</option>"
+    +(srv.guild?'<option value="guild">'+esc(t("cmdScopeGuild",{name:srv.guild.name}))+"</option>":"");
+  sel.value=(cur==="guild"&&srv.guild)?"guild":"global";
+}
+function renderCmdAll(){
+  if(!cmdDef)cmdDef=defaultCmdDef();
+  $("#cmdName").value=cmdDef.name;
+  $("#cmdDesc").value=cmdDef.description;
+  $("#cmdEphemeral").checked=!!cmdDef.ephemeral;
+  renderCmdOptions();renderCmdScope();
+  $("#cmdErrors").innerHTML=validateCmd().map(e=>"<li>"+esc(e)+"</li>").join("");
+  renderExport("cmd");
+}
+function genCmdCode(fmt){
+  const fr=lang==="fr";
+  const c=cmdDef||defaultCmdDef();
+  const name=slugOk(c.name)?c.name:"commande";
+  if(fmt==="json")return JSON.stringify(cmdJsonObj(),null,2);
+  const comps=editorComponents();
+  if(fmt==="js"){
+    const method={string:"addStringOption",integer:"addIntegerOption",number:"addNumberOption",
+      boolean:"addBooleanOption",user:"addUserOption",channel:"addChannelOption",role:"addRoleOption"};
+    const optCode=c.options.map(o=>{
+      const ch=cmdChoices(o);
+      let s="  ."+(method[o.type]||"addStringOption")+"((opt) => opt\n"
+        +"    .setName("+JSON.stringify(o.name||"option")+")\n"
+        +"    .setDescription("+JSON.stringify(o.description||"Option")+")\n"
+        +"    .setRequired("+(o.required?"true":"false")+")";
+      if(ch.length&&["string","integer","number"].indexOf(o.type)>=0){
+        s+="\n    .addChoices("+ch.map(x=>"{ name: "+JSON.stringify(x)+", value: "
+          +(o.type==="string"?JSON.stringify(x):String(Number(x)||0))+" }").join(", ")+")";
+      }
+      return s+")";
+    }).join("\n");
+    return "// npm install discord.js (v14+)\n"
+      +"const {\n  Client, GatewayIntentBits, SlashCommandBuilder, MessageFlags, REST, Routes,\n} = require(\"discord.js\");\n\n"
+      +"const TOKEN = \"VOTRE_TOKEN_BOT\"; // "+(fr?"ne jamais partager":"never share it")+"\n"
+      +"const CLIENT_ID = \"VOTRE_CLIENT_ID\";\n\n"
+      +"// "+(fr?"Réponse = message composé dans BlocForge (Components V2)":"Reply = message composed in BlocForge (Components V2)")+"\n"
+      +"const COMPONENTS = "+JSON.stringify(comps,null,2)+";\n\n"
+      +"const command = new SlashCommandBuilder()\n"
+      +"  .setName(\""+name+"\")\n"
+      +"  .setDescription("+JSON.stringify(c.description||"Commande")+")"
+      +(optCode?"\n"+optCode:"")+";\n\n"
+      +"const client = new Client({ intents: [GatewayIntentBits.Guilds] });\n\n"
+      +"client.once(\"ready\", async () => {\n"
+      +"  const rest = new REST().setToken(TOKEN);\n"
+      +"  await rest.put(Routes.applicationCommands(CLIENT_ID), { body: [command.toJSON()] });\n"
+      +"  console.log(\""+(fr?"Bot prêt, commande /":"Bot ready, command /")+name
+      +(fr?" enregistrée.":" registered.")+"\");\n"
+      +"});\n\n"
+      +"client.on(\"interactionCreate\", async (interaction) => {\n"
+      +"  if (!interaction.isChatInputCommand()) return;\n"
+      +"  if (interaction.commandName !== \""+name+"\") return;\n"
+      +"  await interaction.reply({\n"
+      +"    flags: MessageFlags.IsComponentsV2"+(c.ephemeral?" | MessageFlags.Ephemeral":"")+",\n"
+      +"    components: COMPONENTS,\n"
+      +"  });\n"
+      +"});\n\nclient.login(TOKEN);\n";
+  }
+  const pyType={string:"str",integer:"int",number:"float",boolean:"bool",
+    user:"discord.Member",channel:"discord.TextChannel",role:"discord.Role"};
+  const pyName=o=>(slugOk(o.name)?o.name:"option").replace(/-/g,"_");
+  const params=c.options.map(o=>{
+    const ch=cmdChoices(o);
+    let ann=pyType[o.type]||"str";
+    if(ch.length&&o.type==="string")
+      ann="app_commands.Choice[str]";
+    return "    "+pyName(o)+": "+ann+(o.required?"":" = None");
+  });
+  const describe=c.options.length
+    ?"@app_commands.describe(\n"+c.options.map(o=>"    "+pyName(o)
+      +"="+JSON.stringify(o.description||"Option")).join(",\n")+"\n)\n":"";
+  const choicesDec=c.options.filter(o=>cmdChoices(o).length
+      &&["string","integer","number"].indexOf(o.type)>=0)
+    .map(o=>"@app_commands.choices("+pyName(o)+"=[\n"
+      +cmdChoices(o).map(x=>"    app_commands.Choice(name="+JSON.stringify(x)+", value="
+        +(o.type==="string"?JSON.stringify(x):String(Number(x)||0))+")").join(",\n")
+      +"\n])\n").join("");
+  return "# pip install -U discord.py  (Components V2 : 2.6+)\n"
+    +"import discord\nfrom discord import app_commands, ui\n\n"
+    +"TOKEN = \"VOTRE_TOKEN_BOT\"  # "+(fr?"ne jamais partager":"never share it")+"\n\n"
+    +"# "+(fr?"Réponse = message composé dans BlocForge (Components V2)":"Reply = message composed in BlocForge (Components V2)")+"\n"
+    +"COMPONENTS = "+pyLiteral(comps)+"\n\n"
+    +pyBuilderCode()+"\n"
+    +"class Bot(discord.Client):\n"
+    +"    def __init__(self):\n"
+    +"        super().__init__(intents=discord.Intents.default())\n"
+    +"        self.tree = app_commands.CommandTree(self)\n\n"
+    +"    async def setup_hook(self):\n"
+    +"        await self.tree.sync()\n\n"
+    +"bot = Bot()\n\n"
+    +"@bot.tree.command(name=\""+name+"\", description="
+    +JSON.stringify(c.description||"Commande")+")\n"
+    +describe+choicesDec
+    +"async def "+name.replace(/-/g,"_")+"(interaction: discord.Interaction"
+    +(params.length?",\n"+params.join(",\n"):"")+""+"):\n"
+    +"    await interaction.response.send_message(\n"
+    +"        view=MessageView()"+(c.ephemeral?", ephemeral=True":"")+")\n\n"
+    +"bot.run(TOKEN)\n";
+}
+async function registerCommand(btn){
+  const out=$("#cmdResult");
+  const errs=validateCmd();
+  if(errs.length){resultHtml(out,false,esc(errs[0]));return;}
+  if(!botToken()){resultHtml(out,false,t("botTokenMissing"));return;}
+  const scope=$("#cmdScope").value;
+  const scopeTxt=scope==="guild"&&srv.guild
+    ?t("cmdRegisteredGuild",{name:srv.guild.name}):t("cmdRegisteredGlobal");
+  appDialog(t("cmdConfirmTitle",{name:cmdDef.name}),
+    "<p>"+t("cmdConfirmBody",{scope:esc(scopeTxt)})+"</p>",
+    [{label:t("cancel")},{label:t("cmdRegister"),cls:"",onClick:async()=>{
+      await withBusy(btn,t("srvLoading"),async()=>{
+        try{
+          const me=await botFetch("/users/@me",botToken());
+          if(!me.res.ok){resultHtml(out,false,discordErrorHtml(me.res.status,me.data,"me"));return;}
+          const appId=me.data.id;
+          const path="/applications/"+appId
+            +(scope==="guild"&&srv.guild?"/guilds/"+srv.guild.id:"")+"/commands";
+          const r=await botFetch(path,botToken(),
+            {method:"POST",body:JSON.stringify(cmdJsonObj())});
+          if(r.res.ok)resultHtml(out,true,t("cmdRegistered",{name:esc(cmdDef.name),scope:esc(scopeTxt)}));
+          else resultHtml(out,false,discordErrorHtml(r.res.status,r.data,"commands")
+            +(r.data&&r.data.errors?"<pre>"+esc(JSON.stringify(r.data.errors,null,2))+"</pre>":""));
+        }catch(e){resultHtml(out,false,t("errNetworkBot",{message:esc(e.message)}));}
+      });
+    }}]);
+}
+
+/* ---------- Tableau de bord : initialisation & événements ---------- */
+function renderDashDynamic(){
+  renderNavGuild();
+  renderMsgCard();
+  if(currentView==="tools")renderTools();
+  if(currentView==="scheduled"){renderSched();renderExport("sched");}
+  if(currentView==="sticky"){renderSticky();renderExport("sticky");}
+  if(currentView==="forms")renderFormAll();
+  if(currentView==="commands")renderCmdAll();
+  if(currentView==="server")renderServerAll();
+  schedBadge();
+}
+function syncSecretInputs(source){
+  if(source.classList.contains("bf-token")||source.id==="botToken"){
+    const v=source.value;
+    $("#botToken").value=v;
+    document.querySelectorAll(".bf-token").forEach(el=>{if(el!==source)el.value=v;});
+    syncTokenSession();
+  }
+  if(source.classList.contains("bf-webhook")||source.id==="webhookUrl"){
+    const v=source.value;
+    $("#webhookUrl").value=v;
+    document.querySelectorAll(".bf-webhook").forEach(el=>{if(el!==source)el.value=v;});
+    if($("#rememberWebhook").checked){
+      try{localStorage.setItem("discord-webhook-url",v);}catch(e){}
+    }
+  }
+}
+function initDashboard(){
+  formDef=defaultFormDef();
+  cmdDef=defaultCmdDef();
+  loadSched();loadSticky();
+  document.querySelectorAll(".bf-token").forEach(el=>el.value=botToken());
+  document.querySelectorAll(".bf-webhook").forEach(el=>el.value=$("#webhookUrl").value);
+  const schedWhen=$("#schedWhen");
+  if(schedWhen&&!schedWhen.value){
+    const d=new Date(Date.now()+3600000);
+    d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+    schedWhen.value=d.toISOString().slice(0,16);
+  }
+  /* navigation */
+  try{
+    if(localStorage.getItem("blocforge-side")==="collapsed")
+      document.body.classList.add("side-collapsed");
+  }catch(e){}
+  $("#sideCollapse").addEventListener("click",()=>{
+    if(window.innerWidth<=900){closeMobileSide();return;}
+    document.body.classList.toggle("side-collapsed");
+    try{localStorage.setItem("blocforge-side",
+      document.body.classList.contains("side-collapsed")?"collapsed":"open");}catch(e){}
+    measureChrome();
+  });
+  $("#menuBtn").addEventListener("click",()=>{
+    $("#sidebar").classList.add("open");
+    $("#sideBackdrop").classList.add("show");
+  });
+  $("#sideBackdrop").addEventListener("click",closeMobileSide);
+  $("#sideGuildBtn").addEventListener("click",()=>showView("server"));
+  document.querySelectorAll("#sideNav [data-view]").forEach(b=>
+    b.addEventListener("click",()=>showView(b.getAttribute("data-view"))));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape")closeMobileSide();
+  });
+  /* copie + exports */
+  document.addEventListener("click",e=>{
+    const cp=e.target.closest?e.target.closest("[data-copy]"):null;
+    if(cp){
+      const rich=cp.classList.contains("role-chip")||cp.classList.contains("emoji-btn");
+      copyText(cp.getAttribute("data-copy"),(!rich&&cp.tagName==="BUTTON")?cp:null);
+      return;
+    }
+    const tab=e.target.closest?e.target.closest("[data-export-tab]"):null;
+    if(tab){
+      const parts=tab.getAttribute("data-export-tab").split(":");
+      exportTab[parts[0]]=parts[1];renderExport(parts[0]);return;
+    }
+    const ec=e.target.closest?e.target.closest("[data-export-copy]"):null;
+    if(ec){
+      const d=exportDef(ec.getAttribute("data-export-copy"));
+      copyText(d.gen(exportTab[ec.getAttribute("data-export-copy")]),ec);return;
+    }
+    const ed=e.target.closest?e.target.closest("[data-export-dl]"):null;
+    if(ed){
+      const name=ed.getAttribute("data-export-dl"),d=exportDef(name);
+      downloadText(d.file[exportTab[name]],d.gen(exportTab[name]));return;
+    }
+    const sw=e.target.closest?e.target.closest("[data-swatch]"):null;
+    if(sw){
+      $("#colorPick").value=sw.getAttribute("data-swatch");
+      renderColors();copyText(sw.getAttribute("data-swatch").toUpperCase());return;
+    }
+  });
+  /* synchronisation token / webhook entre les vues */
+  document.addEventListener("input",e=>{
+    const el=e.target;
+    if(el.classList&&(el.classList.contains("bf-token")||el.classList.contains("bf-webhook")))
+      syncSecretInputs(el);
+    else if(el.id==="botToken"||el.id==="webhookUrl")syncSecretInputs(el);
+  });
+  const clearBtn=$("#clearTokenBtn");
+  if(clearBtn)clearBtn.addEventListener("click",()=>{
+    document.querySelectorAll(".bf-token").forEach(el=>el.value="");
+  });
+  /* message existant */
+  $("#msgFetchBtn").addEventListener("click",e=>fetchExistingMessage(e.currentTarget));
+  $("#msgUpdateBtn").addEventListener("click",e=>updateExistingMessage(e.currentTarget));
+  $("#msgDeleteBtn").addEventListener("click",deleteExistingMessage);
+  $("#msgPinBtn").addEventListener("click",e=>pinExistingMessage(e.currentTarget,true));
+  $("#msgUnpinBtn").addEventListener("click",e=>pinExistingMessage(e.currentTarget,false));
+  renderMsgCard();
+  /* messages enregistrés */
+  $("#savedList").addEventListener("click",libAction);
+  $("#savedSearch").addEventListener("input",renderLibrary);
+  $("#savedSaveBtn").addEventListener("click",saveToLibrary);
+  $("#savedImportBtn").addEventListener("click",()=>$("#fileInput").click());
+  $("#savedExportBtn").addEventListener("click",()=>{
+    compName=($("#compName").value||"").trim()||t("untitled");
+    exportDialog({name:compName,created:compCreated,state});
+  });
+  /* outils */
+  $("#tsInput").addEventListener("input",renderTs);
+  $("#tsNowBtn").addEventListener("click",()=>{
+    const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+    $("#tsInput").value=d.toISOString().slice(0,16);renderTs();
+  });
+  $("#snowInput").addEventListener("input",renderSnow);
+  $("#permClientId").addEventListener("input",renderPermOut);
+  $("#scopeBot").addEventListener("change",renderPermOut);
+  $("#scopeCmds").addEventListener("change",renderPermOut);
+  $("#permList").addEventListener("change",e=>{
+    const bit=+e.target.getAttribute("data-perm");
+    if(e.target.checked)permChecked.add(bit);else permChecked.delete(bit);
+    renderPermOut();
+  });
+  $("#colorPick").addEventListener("input",renderColors);
+  $("#colorHex").addEventListener("input",e=>{
+    const v=e.target.value.trim();
+    if(hexToInt(v)!==null){$("#colorPick").value=intToHex(hexToInt(v));renderColors();}
+  });
+  $("#counterText").addEventListener("input",renderCounter);
+  /* serveur */
+  $("#srvLoadBtn").addEventListener("click",e=>loadGuilds(e.currentTarget));
+  $("#srvGuilds").addEventListener("click",e=>{
+    const b=e.target.closest("[data-guild]");
+    if(b)selectGuild(b.getAttribute("data-guild"));
+  });
+  $("#srvChanSearch").addEventListener("input",renderChannels);
+  $("#srvChannels").addEventListener("click",e=>{
+    const edit=e.target.closest("[data-chan-edit]");
+    if(edit){editChannelDialog(edit.getAttribute("data-chan-edit"));return;}
+    const row=e.target.closest("[data-chan]");
+    if(row)pickChannel(row.getAttribute("data-chan"));
+  });
+  /* programmés */
+  document.querySelectorAll("[data-sched-mode]").forEach(b=>
+    b.addEventListener("click",()=>setSchedMode(b.getAttribute("data-sched-mode"))));
+  $("#schedAddBtn").addEventListener("click",addSched);
+  $("#schedWhen").addEventListener("input",()=>renderExport("sched"));
+  $("#schedChannel").addEventListener("input",()=>renderExport("sched"));
+  $("#schedList").addEventListener("click",e=>{
+    const b=e.target.closest("[data-sched-act]");if(!b)return;
+    const it=schedList.find(x=>x.id===b.getAttribute("data-id"));if(!it)return;
+    const act=b.getAttribute("data-sched-act");
+    if(act==="cancel"||act==="remove"){
+      schedList=schedList.filter(x=>x.id!==it.id);
+      delete schedCreds[it.id];saveSched();renderSched();
+      if(act==="cancel")toast(t("schedCancelled"));
+    }else if(act==="now"){
+      it.status="sending";renderSched();fireSched(it);
+    }else if(act==="open"){
+      confirmReplace(()=>{
+        applyComposition(it.name,compCreated,it.state,null);
+        showView("editor");
+      },t("schedOpenEditor"));
+    }
+  });
+  setInterval(schedTick,1000);
+  schedBadge();
+  /* sticky */
+  $("#stickySendBtn").addEventListener("click",e=>sendSticky(e.currentTarget));
+  $("#stickyChannel").addEventListener("input",()=>renderExport("sticky"));
+  $("#stickyList").addEventListener("click",e=>{
+    const b=e.target.closest("[data-sticky-act]");if(!b)return;
+    stickyAction(b.getAttribute("data-sticky-act"),b.getAttribute("data-id"));
+  });
+  /* formulaires */
+  const formView=$("#view-forms");
+  formView.addEventListener("input",e=>{
+    const id=e.target.id;
+    if(id==="formTitle")formDef.title=e.target.value;
+    else if(id==="formCmd")formDef.cmd=e.target.value.trim().toLowerCase();
+    else if(id==="formBtnLabel")formDef.btnLabel=e.target.value;
+    else if(id==="formLogChannel")formDef.logChannel=e.target.value.trim();
+    else{
+      const ff=e.target.getAttribute&&e.target.getAttribute("data-ff");
+      if(!ff)return;
+      const[i,key]=ff.split(":");
+      const f=formDef.fields[+i];if(!f)return;
+      f[key]=e.target.type==="checkbox"?e.target.checked
+        :(key==="min"||key==="max")?+e.target.value:e.target.value;
+    }
+    renderFormPreview();
+    $("#formErrors").innerHTML=validateForm().map(x=>"<li>"+esc(x)+"</li>").join("");
+    renderExport("form");
+  });
+  formView.addEventListener("change",e=>{
+    if(e.target.id==="formBtnStyle"){
+      formDef.btnStyle=+e.target.value;renderFormPreview();renderExport("form");
+    }
+    const ff=e.target.getAttribute&&e.target.getAttribute("data-ff");
+    if(ff&&ff.endsWith(":style")){renderFormPreview();renderExport("form");}
+  });
+  formView.addEventListener("click",e=>{
+    const del=e.target.closest("[data-form-del]");
+    if(del){
+      formDef.fields.splice(+del.getAttribute("data-form-del"),1);
+      renderFormAll();return;
+    }
+    if(e.target.id==="formAddField"&&formDef.fields.length<5){
+      formDef.fields.push({label:"",style:"short",required:false,placeholder:"",min:0,max:1000});
+      renderFormAll();
+    }
+  });
+  /* commandes */
+  const cmdView=$("#view-commands");
+  cmdView.addEventListener("input",e=>{
+    const id=e.target.id;
+    if(id==="cmdName")cmdDef.name=e.target.value.trim().toLowerCase();
+    else if(id==="cmdDesc")cmdDef.description=e.target.value;
+    else if(id==="cmdEphemeral")cmdDef.ephemeral=e.target.checked;
+    else{
+      const co=e.target.getAttribute&&e.target.getAttribute("data-co");
+      if(!co)return;
+      const[i,key]=co.split(":");
+      const o=cmdDef.options[+i];if(!o)return;
+      o[key]=e.target.type==="checkbox"?e.target.checked:e.target.value;
+      if(key==="name")o.name=o.name.trim().toLowerCase();
+    }
+    $("#cmdErrors").innerHTML=validateCmd().map(x=>"<li>"+esc(x)+"</li>").join("");
+    renderExport("cmd");
+  });
+  cmdView.addEventListener("change",e=>{
+    const co=e.target.getAttribute&&e.target.getAttribute("data-co");
+    if(co&&(co.endsWith(":type")||co.endsWith(":required"))){
+      $("#cmdErrors").innerHTML=validateCmd().map(x=>"<li>"+esc(x)+"</li>").join("");
+      renderExport("cmd");
+    }
+  });
+  cmdView.addEventListener("click",e=>{
+    const del=e.target.closest("[data-cmd-del]");
+    if(del){
+      cmdDef.options.splice(+del.getAttribute("data-cmd-del"),1);
+      renderCmdAll();return;
+    }
+    if(e.target.id==="cmdAddOpt"&&cmdDef.options.length<25){
+      cmdDef.options.push({name:"",description:"",type:"string",required:false,choices:""});
+      renderCmdAll();
+    }
+    if(e.target.id==="cmdRegisterBtn")registerCommand(e.target);
+  });
+  renderNavGuild();
+}
+
 /* ---------- Init ---------- */
 applyStaticI18n();
 try{
@@ -4564,6 +7006,7 @@ $("#compName").value=compName;
 refreshAll();
 renderLibrary();
 initAi();
+initDashboard();
 appReady=true;
 baselineSnapshot=snapshot();
 scheduleAutosave();
