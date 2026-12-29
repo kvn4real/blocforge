@@ -10,6 +10,8 @@ BlocForge est un éditeur visuel de messages Discord **Components V2** : compose
 - **Tout se modifie dans l'aperçu**, sans panneau éditeur latéral : clique sur un texte, une image, un bouton ou la couleur d'accent pour le modifier sur place (markdown Discord rendu en direct), déplace les blocs par leur poignée, et ouvre les réglages avancés de chaque bloc en popover (⚙)
 - **Images côte à côte** : Media Gallery de 2 à 10 images en grille
 - **Envoi via webhook Discord** : colle ton URL de webhook, BlocForge envoie avec `with_components=true` et affiche les erreurs Discord en détail
+- **Envoi via token de bot** : colle le token de ton bot et l'ID du salon visé, teste la connexion (bot/salon/serveur affichés) puis envoie précisément dans ce salon — les boutons à `custom_id` et les Selects partent aussi. Le token ne quitte jamais ton navigateur sauf vers Discord, n'est jamais stocké par défaut (option session explicite) et n'est inclus ni dans les sauvegardes ni dans le code exporté
+- **Interface FR / EN** : sélecteur de langue dans la barre supérieure, bascule instantanée, choix mémorisé ; ton contenu n'est jamais traduit
 - **Export en code** : JSON du payload, Python (requests + discord.py), JavaScript (fetch + discord.js) et cURL, avec bouton copier
 - **Sauvegarde locale** : brouillon automatique restauré au rechargement et bibliothèque « Mes embeds » dans le navigateur
 - **Fichiers `.blocforge`** : format propre à BlocForge pour exporter/importer et partager tes compositions (signature, version, somme de contrôle, mot de passe optionnel avec chiffrement AES-GCM). L'URL du webhook n'est jamais incluse dans les fichiers exportés
@@ -18,7 +20,7 @@ BlocForge est un éditeur visuel de messages Discord **Components V2** : compose
 
 ## Limites Discord à connaître
 
-Un webhook classique ne peut envoyer que des composants **non-interactifs**. Les boutons à `custom_id`, les menus Select et le bloc File exigent un bot/application : BlocForge les marque « Bot uniquement », propose de les retirer pour l'envoi webhook, et les inclut dans l'export code bot. Les boutons lien, eux, passent via webhook.
+Un webhook classique ne peut envoyer que des composants **non-interactifs**. Les boutons à `custom_id` et les menus Select exigent un bot/application : BlocForge les marque « Bot uniquement », propose de les retirer pour l'envoi webhook, et les envoie en mode bot ou via l'export code bot. Les boutons lien, eux, passent via webhook. Le bloc File exige l'upload du fichier par un bot : il ne peut pas partir depuis le navigateur, BlocForge le signale au lieu d'échouer.
 
 ## Lancer en local
 
