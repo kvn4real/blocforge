@@ -379,6 +379,59 @@ dialog .dlg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 dialog .dlg-actions .btn{flex:1;white-space:nowrap}
 dialog{background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:12px;padding:20px;width:min(560px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-family:var(--font-display);font-size:18px;font-weight:750;letter-spacing:-.015em}
+/* générateur IA */
+.chip.ai{background:linear-gradient(90deg,rgba(88,101,242,.32),rgba(168,85,247,.32));border-color:rgba(168,85,247,.65);color:#fff}
+.chip.ai:hover{border-color:#c084fc;background:linear-gradient(90deg,rgba(88,101,242,.5),rgba(168,85,247,.5))}
+.drawer.wide{width:min(740px,100vw)}
+.ai-progress{height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-bottom:8px}
+.ai-progress-bar{height:100%;width:25%;border-radius:3px;background:linear-gradient(90deg,var(--blurple),#a855f7);transition:width .25s ease}
+.ai-step-head{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:650;color:var(--muted);margin-bottom:6px}
+.ai-dots{display:flex;gap:6px}.ai-dots i{width:8px;height:8px;border-radius:50%;background:var(--border2)}
+.ai-dots i.on{background:#a855f7}
+.ai-q{font-family:var(--font-display);font-size:19px;font-weight:780;letter-spacing:-.015em;color:#fff;margin:8px 0 12px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ai-chips .chip[aria-pressed="true"]{background:var(--blurple);border-color:var(--blurple);color:#fff}
+.ai-chips .chip.style-chip{color:#fff;border-color:rgba(255,255,255,.25);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ai-chips .chip.style-chip[aria-pressed="true"]{outline:2px solid #fff;outline-offset:1px}
+.ai-examples{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+.ai-examples .chip{font-size:12.5px;min-height:30px;padding:4px 10px}
+.ai-detected{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.ai-detected .tag{background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.45);color:#e9d5ff;border-radius:999px;padding:2px 9px;font-weight:650}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.ai-checks{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:6px}
+.ai-quick,.ai-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ai-quick .btn,.ai-nav .btn{flex:1;white-space:nowrap;min-height:42px}
+.btn.generate{background:linear-gradient(90deg,var(--blurple),#9333ea)}
+.btn.generate:hover{background:linear-gradient(90deg,var(--blurple-h),#7e22ce)}
+.ai-quick .btn.generate,.ai-nav .btn.generate{flex:1.7}
+.ai-imgmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ai-imgmode{text-align:left;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;padding:11px 12px;color:var(--text)}
+.ai-imgmode b{display:block;font-size:14.5px;color:#fff;margin-bottom:2px}
+.ai-imgmode span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.ai-imgmode[aria-pressed="true"]{border-color:#a855f7;background:rgba(168,85,247,.13)}
+.ai-seedrow{display:flex;gap:8px}.ai-seedrow input{flex:1;font-family:var(--font-code);font-size:12.5px}
+.ai-results-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 4px}
+.ai-results-head h3{margin:0;font-family:var(--font-display);font-size:17px;font-weight:760;color:#fff;flex:1}
+.ai-results{display:flex;flex-direction:column;gap:16px;margin-top:12px}
+.ai-card{background:#232428;border:1px solid var(--border2);border-radius:12px;padding:14px}
+.ai-card-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ai-card-head h3{margin:0;font-family:var(--font-display);font-size:16px;font-weight:750;letter-spacing:-.012em;color:#fff}
+.ai-seed{margin-left:auto;display:flex;align-items:center;gap:6px;font-family:var(--font-code);font-size:11.5px;color:var(--muted);max-width:100%}
+.ai-seed code{background:var(--bg);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-mini{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;max-height:420px;overflow-y:auto;overscroll-behavior:contain;font-family:var(--font-discord);font-size:14px}
+.ai-mini .v2{margin-top:0;max-width:none}
+.ai-img-status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.ai-spinner{width:14px;height:14px;border-radius:50%;border:2px solid var(--border2);border-top-color:#a855f7;animation:aiSpin .8s linear infinite;flex:none}
+@keyframes aiSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ai-spinner{animation:none}.ai-progress-bar{transition:none}}
+.ai-card-actions,.ai-refine{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-card-actions .btn{flex:1;white-space:nowrap}
+.ai-refine{margin-top:8px}.ai-refine .chip{font-size:12.5px;min-height:32px}
+.ai-refine-label{font-size:12px;font-weight:650;color:var(--faint);align-self:center}
+.ai-empty{border:1.5px dashed var(--border2);border-radius:12px;padding:26px 18px;text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+.ai-undo{display:none;flex-wrap:wrap;gap:10px;align-items:center;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.5);border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13.5px}
+.ai-undo.show{display:flex}.ai-undo span{flex:1;min-width:200px}
+@media(max-width:560px){.ai-grid,.ai-imgmodes{grid-template-columns:1fr}.ai-seed{margin-left:0}.ai-mini{padding:10px}}
 @media(max-width:1120px){.toolbar .tpl span{display:none}}
 @media(max-width:760px){
   .toolbar{position:static;padding:9px 12px;gap:8px}
@@ -411,12 +464,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
     <svg viewBox="0 0 64 64" role="img" aria-label="Logo BlocForge"><defs><linearGradient id="bfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5865f2"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#1e1f22"/><rect x="10" y="10" width="44" height="44" rx="8" fill="#2b2d31" stroke="#3f4147" stroke-width="2"/><rect x="10" y="10" width="7" height="44" rx="3.5" fill="url(#bfg)"/><rect x="23" y="18" width="24" height="8" rx="3" fill="url(#bfg)"/><rect x="23" y="30" width="15" height="8" rx="3" fill="#dbdee1"/><rect x="41" y="30" width="6" height="8" rx="3" fill="#57f287"/><rect x="23" y="42" width="19" height="6" rx="3" fill="#949ba4"/></svg>
     <div><div class="bname">Bloc<em>Forge</em></div><div class="bslogan" data-i18n="slogan">Forge tes messages Discord en blocs</div></div>
   </div>
-  <div class="tpl"><span data-i18n="templates">Modèles</span>
-    <button class="chip" data-template="annonce" type="button" data-i18n="tplAnnounce">📢 Annonce</button>
-    <button class="chip" data-template="bienvenue" type="button" data-i18n="tplWelcome">👋 Bienvenue</button>
-    <button class="chip" data-template="regles" type="button" data-i18n="tplRules">📜 Règles</button>
-    <button class="chip" data-template="evenement" type="button" data-i18n="tplEvent">🎉 Événement</button>
-  </div>
+  <button class="chip ai" data-open-drawer="ai" type="button" data-i18n="aiBtn">✨ Templates IA</button>
   <div class="spacer"></div>
   <div class="lang-switch" role="group" data-i18n-aria="langLabel" aria-label="Langue">
     <button type="button" data-lang="fr" aria-pressed="true">FR</button>
@@ -431,6 +479,9 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
     <div class="preview-hint"><span aria-hidden="true">✏️</span><span data-i18n-html="previewHint"><b>Tout se modifie dans l'aperçu</b> : clique sur un texte, une image ou un bouton. Survole (ou touche) un bloc pour le déplacer, le dupliquer, ouvrir ses réglages ⚙ ou le supprimer. Glisse les blocs du dock en bas directement dans l'aperçu.</span></div>
     <div class="status-pill" id="canvasStatus" role="status"></div>
   </div>
+  <div class="ai-undo" id="aiUndoBar" role="status"><span data-i18n="aiUndoText">Template IA appliqué. Tu peux revenir à ta composition précédente.</span>
+    <button class="btn secondary small" id="aiUndoBtn" type="button" data-i18n="aiUndo">↩ Revenir au contenu précédent</button>
+    <button class="iconbtn" id="aiUndoDismiss" type="button" data-i18n-aria="aiDismiss" aria-label="Masquer">✕</button></div>
   <div class="discord-canvas"><div id="preview"></div></div>
   <div class="helpbox">
     <h3 data-i18n="helpTitle">🖼️ Deux images côte à côte ? Oui !</h3>
@@ -514,6 +565,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
   <div class="card">
     <h3 data-i18n="codeTitle">Code généré</h3>
     <div class="codetabs" id="codeTabs"></div>
+    <div id="codeAttNote"></div>
     <pre class="code" id="codeOut"></pre>
     <div class="row">
       <button class="btn small" id="copyBtn" type="button" data-i18n="copy">Copier</button>
@@ -521,6 +573,103 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
     </div>
     <button class="btn secondary small" id="importBtn" type="button" style="width:100%;margin-top:10px" data-i18n="importJsonBtn">Importer un payload JSON</button>
   </div>
+</aside>
+<aside class="drawer wide" id="aiDrawer" data-i18n-aria="aiPlain" aria-label="Templates IA" aria-hidden="true">
+  <div class="drawer-head"><h2 data-i18n="aiTitle">✨ Templates IA</h2>
+    <button class="iconbtn" data-close-drawer type="button" data-i18n-aria="closeAi" aria-label="Fermer les Templates IA">✕</button></div>
+  <div class="note" data-i18n-html="aiIntro">Réponds à <b>4 petites étapes</b> (toutes sautables) ou décris ton idée en une phrase : l'IA compose <b>3 templates Components V2</b> différents, <b>illimités</b> et gratuits. Les templates et la bannière générée sont <b>instantanés, dans ton navigateur</b> ; seul le mode <b>Image IA</b> envoie ta description au service Pollinations et peut prendre du temps (détails à l'étape 4).</div>
+  <div class="card">
+    <div class="ai-progress"><div class="ai-progress-bar" id="aiProgressBar"></div></div>
+    <div class="ai-step-head"><span id="aiStepLabel"></span><span class="ai-dots" id="aiDots" aria-hidden="true"></span></div>
+
+    <section class="ai-step" data-ai-step="1">
+      <h3 class="ai-q" data-i18n="aiQ1">C'est pour quoi ?</h3>
+      <div class="ai-chips" id="aiTypeChips"></div>
+      <div class="field" style="margin-top:14px"><label for="aiPrompt" data-i18n="aiPromptLabel">Décris ton sujet / ton serveur (une phrase suffit)</label>
+        <textarea id="aiPrompt" rows="2" maxlength="300" data-i18n-ph="aiPromptPh" placeholder="Ex. annonce de tournoi Valorant néon avec inscription"></textarea></div>
+      <div class="ai-examples" id="aiExamples">
+        <button class="chip" type="button" data-ai-example="aiEx1" data-i18n="aiEx1">Tournoi Valorant néon avec inscription</button>
+        <button class="chip" type="button" data-ai-example="aiEx2" data-i18n="aiEx2">Bienvenue serveur gaming</button>
+        <button class="chip" type="button" data-ai-example="aiEx3" data-i18n="aiEx3">Règles strictes mais fun</button>
+        <button class="chip" type="button" data-ai-example="aiEx4" data-i18n="aiEx4">Giveaway Nitro</button>
+        <button class="chip" type="button" data-ai-example="aiEx5" data-i18n="aiEx5">Maintenance ce soir</button>
+        <button class="chip" type="button" data-ai-example="aiEx6" data-i18n="aiEx6">Promo boutique -30%</button>
+      </div>
+      <div class="ai-detected" id="aiDetected" role="status"></div>
+      <div class="ai-quick">
+        <button class="btn generate" id="aiQuick" type="button" data-i18n="aiQuick">⚡ Générer tout de suite</button>
+        <button class="btn secondary" id="aiSurprise" type="button" data-i18n="aiSurprise">🎲 Surprends-moi</button>
+      </div>
+    </section>
+
+    <section class="ai-step" data-ai-step="2" hidden>
+      <h3 class="ai-q" data-i18n="aiQ2">Quelle ambiance ?</h3>
+      <div class="ai-chips" id="aiStyleChips"></div>
+      <div class="field" style="margin-top:14px"><label data-i18n="aiTone">Ton</label>
+        <div class="ai-chips" id="aiToneChips"></div></div>
+      <div class="field"><label data-i18n="aiAccent">Couleur d'accent</label>
+        <div class="row"><label class="check shrink" style="padding:0"><input type="checkbox" id="aiAccentAuto" checked> <span data-i18n="aiAccentAuto">Auto</span></label>
+        <input type="color" id="aiAccent" value="#a855f7" disabled></div></div>
+    </section>
+
+    <section class="ai-step" data-ai-step="3" hidden>
+      <h3 class="ai-q" data-i18n="aiQ3">Les infos à mettre</h3>
+      <div class="hint" style="margin-bottom:12px" data-i18n="aiQ3Hint">Tous ces champs sont optionnels : ce que tu laisses vide devient un placeholder facile à remplacer dans l'aperçu.</div>
+      <div class="ai-grid">
+        <div class="field"><label for="aiInfoTitle" data-i18n="aiInfoTitle">Titre (optionnel)</label>
+          <input id="aiInfoTitle" type="text" maxlength="120" data-i18n-ph="aiInfoTitlePh" placeholder="Ex. Grand tournoi du samedi"></div>
+        <div class="field"><label for="aiInfoServer" data-i18n="aiInfoServer">Nom du serveur</label>
+          <input id="aiInfoServer" type="text" maxlength="60" placeholder="Ex. La Forge"></div>
+        <div class="field" data-info-for="annonce evenement giveaway recrutement maintenance promotion sondage presentation"><label for="aiInfoDate" data-i18n="aiInfoDate">Date et heure</label>
+          <input id="aiInfoDate" type="datetime-local"></div>
+        <div class="field"><label for="aiInfoLink" data-i18n="aiInfoLink">Lien principal (inscription, boutique…)</label>
+          <input id="aiInfoLink" type="url" placeholder="https://…" spellcheck="false"></div>
+        <div class="field" data-info-for="evenement giveaway promotion"><label for="aiInfoReward" data-i18n="aiInfoReward">Récompense / lot</label>
+          <input id="aiInfoReward" type="text" maxlength="80" placeholder="Ex. 1 mois de Nitro"></div>
+        <div class="field" data-info-for="evenement recrutement"><label for="aiInfoPlaces" data-i18n="aiInfoPlaces">Nombre de places</label>
+          <input id="aiInfoPlaces" type="text" maxlength="30" placeholder="Ex. 32 joueurs"></div>
+        <div class="field"><label for="aiContentLang" data-i18n="aiContentLang">Langue du contenu</label><select id="aiContentLang"></select></div>
+        <div class="field"><label data-i18n="aiDensity">Densité</label><div class="ai-chips" id="aiDensityChips"></div></div>
+      </div>
+      <div class="field"><label data-i18n="aiElements">Éléments à inclure</label>
+        <div class="ai-checks">
+          <label class="check"><input type="checkbox" id="aiElGallery" checked> <span data-i18n="aiElGallery">Images côte à côte</span></label>
+          <label class="check"><input type="checkbox" id="aiElLink" checked> <span data-i18n="aiElLink">Boutons lien</span></label>
+          <label class="check"><input type="checkbox" id="aiElBot"> <span data-i18n="aiElBot">Boutons bot</span></label>
+          <label class="check"><input type="checkbox" id="aiElSelect"> <span data-i18n="aiElSelect">Menu Select</span></label>
+          <label class="check"><input type="checkbox" id="aiElSep" checked> <span data-i18n="aiElSep">Séparateurs</span></label>
+        </div></div>
+    </section>
+
+    <section class="ai-step" data-ai-step="4" hidden>
+      <h3 class="ai-q" data-i18n="aiQ4">Les images</h3>
+      <div class="ai-imgmodes" id="aiImageModes"></div>
+      <div id="aiImageDescWrap">
+        <div class="field" style="margin-top:14px"><label for="aiImagePrompt" data-i18n="aiImagePromptLabel">Description de l'image (pré-remplie pour toi, modifiable)</label>
+          <textarea id="aiImagePrompt" rows="2" maxlength="400"></textarea>
+          <div class="hint" data-i18n="aiImagePromptHint">En anglais = meilleurs résultats pour l'image IA. Pour la bannière, le titre et les couleurs sont utilisés.</div></div>
+      </div>
+      <div id="aiImageUrlsWrap" hidden>
+        <div class="field" style="margin-top:14px"><label for="aiImageUrl1" data-i18n="aiImageUrl1">URL de l'image 1</label>
+          <input id="aiImageUrl1" type="url" placeholder="https://…" spellcheck="false"></div>
+        <div class="field"><label for="aiImageUrl2" data-i18n="aiImageUrl2">URL de l'image 2 (côte à côte)</label>
+          <input id="aiImageUrl2" type="url" placeholder="https://…" spellcheck="false"></div>
+      </div>
+      <div class="note warn" id="aiPolliNote" style="margin-top:12px" data-i18n-html="aiPolliNote">Image IA via le service gratuit <b>Pollinations</b> : génération <b>lente</b> (environ 1 image toutes les 45 secondes en gratuit), <b>petit logo</b> du service sur l'image, qualité variable. Les templates s'affichent tout de suite, l'image arrive quand elle est prête, et tu peux basculer en un clic vers la bannière générée si ça traîne.</div>
+      <div class="note" id="aiBannerNote" style="margin-top:12px" data-i18n-html="aiBannerNote">La <b>bannière générée</b> est créée instantanément dans ton navigateur (dégradés, motifs, ton titre). À l'envoi, elle est <b>jointe en pièce jointe</b> pour que Discord l'affiche vraiment, et elle voyage dans les sauvegardes <b>.blocforge</b>.</div>
+    </section>
+
+    <div class="ai-nav">
+      <button class="btn secondary" id="aiBack" type="button" data-i18n="aiBack">← Retour</button>
+      <button class="btn secondary" id="aiSkip" type="button" data-i18n="aiSkip">Passer</button>
+      <button class="btn generate" id="aiNext" type="button" data-i18n="aiNext">Continuer →</button>
+    </div>
+    <div class="field" style="margin-top:16px"><label for="aiSeedInput" data-i18n="aiSeedLabel">Retrouver une génération (graine)</label>
+      <div class="ai-seedrow"><input id="aiSeedInput" type="text" spellcheck="false" autocomplete="off" data-i18n-ph="aiSeedPh" placeholder="Colle une graine copiée depuis une proposition…">
+      <button class="btn secondary small shrink" id="aiSeedRestore" type="button" data-i18n="aiSeedRestore">Retrouver</button></div>
+      <div class="hint" data-i18n="aiSeedHint">Chaque proposition affiche sa graine : copie-la pour régénérer exactement le même template plus tard.</div></div>
+  </div>
+  <div id="aiResults"></div>
 </aside>
 <div id="dropOverlay" aria-hidden="true"><div class="dz"><span data-i18n="dropTitle">📂 Dépose ton fichier .blocforge ici</span><small data-i18n="dropSmall">La composition qu'il contient sera ouverte dans l'aperçu.</small></div></div>
 <dialog id="appDlg"><h3 id="appDlgTitle"></h3><div id="appDlgBody"></div><div class="dlg-actions" id="appDlgActions"></div></dialog>
@@ -765,6 +914,60 @@ fr:{
   sendBotSuccess:"✅ Message envoyé via le bot !",
   viewMessage:"Voir le message sur Discord ↗",
   tokenCleared:"Token effacé.",
+  aiBtn:"✨ Templates IA",aiTitle:"✨ Templates IA",aiPlain:"Templates IA",closeAi:"Fermer les Templates IA",
+  aiIntro:"Réponds à <b>4 petites étapes</b> (toutes sautables) ou décris ton idée en une phrase : l'IA compose <b>3 templates Components V2</b> différents, <b>illimités</b> et gratuits. Les templates et la bannière générée sont <b>instantanés, dans ton navigateur</b> ; seul le mode <b>Image IA</b> envoie ta description au service Pollinations et peut prendre du temps (détails à l'étape 4).",
+  aiPromptLabel:"Décris ton sujet / ton serveur (une phrase suffit)",aiPromptPh:"Ex. annonce de tournoi Valorant néon avec inscription",
+  aiEx1:"Tournoi Valorant néon avec inscription",aiEx2:"Bienvenue serveur gaming",aiEx3:"Règles strictes mais fun",
+  aiEx4:"Giveaway Nitro",aiEx5:"Maintenance ce soir",aiEx6:"Promo boutique -30%",
+  aiDetected:"Compris :",aiDetectedNone:"Décris ton idée ou laisse tout en auto, puis génère.",
+  aiType:"Type",aiStyle:"Style visuel",aiTone:"Ton",aiDensity:"Densité",aiContentLang:"Langue du contenu",
+  aiAccent:"Couleur d'accent",aiAccentAuto:"Auto",aiElements:"Éléments à inclure",
+  aiElGallery:"Images côte à côte",aiElLink:"Boutons lien",aiElBot:"Boutons bot",aiElSelect:"Menu Select",aiElSep:"Séparateurs",
+  aiGenerate:"✨ Générer 3 propositions",aiAgain:"↻ Encore",aiSurprise:"🎲 Surprends-moi",
+  aiSeedLabel:"Retrouver une génération (graine)",aiSeedPh:"Colle une graine copiée depuis une proposition…",
+  aiSeedRestore:"Retrouver",aiSeedHint:"Chaque proposition affiche sa graine : copie-la pour régénérer exactement le même template plus tard.",
+  aiResultsEmpty:"Tes 3 propositions apparaîtront ici. Clique sur « Générer », puis « Encore » autant de fois que tu veux : c'est illimité.",
+  aiProposal:"Proposition {n}",aiUse:"Utiliser",aiSave:"Enregistrer",aiCopySeed:"Copier la graine",
+  aiSeedCopied:"Graine copiée ✓",aiUsed:"✨ Template appliqué dans l'aperçu : à toi de le personnaliser !",
+  aiSaved:"💾 « {name} » enregistré dans Mes embeds.",aiUndo:"↩ Revenir au contenu précédent",
+  aiUndoText:"Template IA appliqué. Tu peux revenir à ta composition précédente.",
+  aiUndoDone:"Composition précédente restaurée.",aiDismiss:"Masquer",
+  aiInvalidSeed:"Graine invalide : copie-la en entier depuis une proposition.",
+  aiRestored:"Génération retrouvée depuis la graine ✓",aiAuto:"Auto (déduit du texte)",
+  aiType_annonce:"Annonce",aiType_bienvenue:"Bienvenue",aiType_regles:"Règles",aiType_evenement:"Événement",
+  aiType_giveaway:"Giveaway",aiType_recrutement:"Recrutement",aiType_partenariat:"Partenariat",
+  aiType_maintenance:"Maintenance",aiType_promotion:"Promotion",aiType_sondage:"Sondage",
+  aiType_presentation:"Présentation",aiType_autre:"Autre / libre",
+  aiStyle_gaming:"Gaming",aiStyle_neon:"Néon",aiStyle_minimal:"Minimal",aiStyle_pro:"Pro",
+  aiStyle_gothic:"Sombre / gothique",aiStyle_pastel:"Pastel",aiStyle_retro:"Rétro",aiStyle_nature:"Nature",
+  aiTone_fun:"Fun",aiTone_serious:"Sérieux",aiTone_hype:"Hype",aiTone_classy:"Classe",aiTone_mysterious:"Mystérieux",
+  aiDensity_light:"Épuré",aiDensity_balanced:"Équilibré",aiDensity_rich:"Riche",
+  aiLangAuto:"Auto (celle de l'interface)",aiLangFr:"Français",aiLangEn:"English",
+  aiQ1:"C'est pour quoi ?",aiQ2:"Quelle ambiance ?",aiQ3:"Les infos à mettre",aiQ4:"Les images",
+  aiStepOf:"Étape {n} sur 4",aiBack:"← Retour",aiSkip:"Passer",aiNext:"Continuer →",
+  aiGenerateFinal:"✨ Générer mes 3 templates",aiQuick:"⚡ Générer tout de suite",
+  aiQ3Hint:"Tous ces champs sont optionnels : ce que tu laisses vide devient un placeholder facile à remplacer dans l'aperçu.",
+  aiInfoTitle:"Titre (optionnel)",aiInfoTitlePh:"Ex. Grand tournoi du samedi",aiInfoServer:"Nom du serveur",
+  aiInfoDate:"Date et heure",aiInfoLink:"Lien principal (inscription, boutique…)",
+  aiInfoReward:"Récompense / lot",aiInfoPlaces:"Nombre de places",
+  aiImgNone:"Aucune image",aiImgNoneDesc:"Texte et boutons seulement, épuré.",
+  aiImgBanner:"Bannière générée",aiImgBannerDesc:"Instantanée, aux couleurs de ton style, jointe à l'envoi.",
+  aiImgAi:"Image IA (décrite)",aiImgAiDesc:"Une vraie illustration générée depuis ta description. Plus lent.",
+  aiImgUrls:"Mes URLs",aiImgUrlsDesc:"Tes propres images, collées en URL.",
+  aiImagePromptLabel:"Description de l'image (pré-remplie pour toi, modifiable)",
+  aiImagePromptHint:"En anglais = meilleurs résultats pour l'image IA. Pour la bannière, le titre et les couleurs sont utilisés.",
+  aiImageUrl1:"URL de l'image 1",aiImageUrl2:"URL de l'image 2 (côte à côte)",
+  aiPolliNote:"Image IA via le service gratuit <b>Pollinations</b> : génération <b>lente</b> (environ 1 image toutes les 45 secondes en gratuit), <b>petit logo</b> du service sur l'image, qualité variable. Les templates s'affichent tout de suite, l'image arrive quand elle est prête, et tu peux basculer en un clic vers la bannière générée si ça traîne.",
+  aiBannerNote:"La <b>bannière générée</b> est créée instantanément dans ton navigateur (dégradés, motifs, ton titre). À l'envoi, elle est <b>jointe en pièce jointe</b> pour que Discord l'affiche vraiment, et elle voyage dans les sauvegardes <b>.blocforge</b>.",
+  aiResultsTitle:"Tes propositions",aiAgain3:"↻ Encore 3",aiRefine:"Affiner :",
+  aiRefineFun:"Plus fun",aiRefineClean:"Plus épuré",aiRefineColor:"Autre couleur",aiRefineImage:"Régénérer l'image",
+  aiDownloadImg:"Télécharger l'image",aiImgLoading:"Image IA en cours de génération… (ça peut prendre jusqu'à ~45 s)",
+  aiImgError:"L'image IA n'a pas pu se charger.",aiImgFallback:"Utiliser une bannière générée à la place",
+  aiImgReady:"Image IA prête ✓",
+  attMissing:"{n} : image générée introuvable (pièce jointe manquante). Régénère-la depuis Templates IA.",
+  codeAttNote:"⚠️ Ce message contient des images générées en pièces jointes ({files}). Elles sont jointes automatiquement à l'envoi depuis BlocForge ; avec le code exporté, fournis ces fichiers en pièces jointes (attachment://…) ou télécharge-les depuis la proposition IA.",
+  codeAttComment:"# ⚠️ Pièces jointes à fournir avec ce message : {files} (référencées en attachment://…). Télécharge-les depuis BlocForge.",
+  codeAttCommentJs:"// ⚠️ Pièces jointes à fournir avec ce message : {files} (référencées en attachment://…). Télécharge-les depuis BlocForge.",
   botFileBlocked:"❌ Envoi bloqué : le bloc <b>File</b> exige le fichier uploadé avec le message, ce que cet outil ne peut pas joindre depuis le navigateur. Retire le bloc File ou utilise l'export code bot."
 },
 en:{
@@ -982,6 +1185,60 @@ en:{
   sendBotSuccess:"✅ Message sent via the bot!",
   viewMessage:"View the message on Discord ↗",
   tokenCleared:"Token cleared.",
+  aiBtn:"✨ AI Templates",aiTitle:"✨ AI Templates",aiPlain:"AI Templates",closeAi:"Close AI Templates",
+  aiIntro:"Answer <b>4 short steps</b> (all skippable) or describe your idea in one sentence: the AI composes <b>3 different Components V2 templates</b>, <b>unlimited</b> and free. Templates and the generated banner are <b>instant, in your browser</b>; only <b>AI image</b> mode sends your description to the Pollinations service and can take a while (details in step 4).",
+  aiPromptLabel:"Describe your topic / your server (one sentence is enough)",aiPromptPh:"E.g. neon Valorant tournament announcement with sign-up",
+  aiEx1:"Neon Valorant tournament with sign-up",aiEx2:"Gaming server welcome",aiEx3:"Strict but fun rules",
+  aiEx4:"Nitro giveaway",aiEx5:"Maintenance tonight",aiEx6:"Shop promo -30%",
+  aiDetected:"Understood:",aiDetectedNone:"Describe your idea or leave everything on auto, then generate.",
+  aiType:"Type",aiStyle:"Visual style",aiTone:"Tone",aiDensity:"Density",aiContentLang:"Content language",
+  aiAccent:"Accent color",aiAccentAuto:"Auto",aiElements:"Elements to include",
+  aiElGallery:"Side-by-side images",aiElLink:"Link buttons",aiElBot:"Bot buttons",aiElSelect:"Select menu",aiElSep:"Separators",
+  aiGenerate:"✨ Generate 3 proposals",aiAgain:"↻ More",aiSurprise:"🎲 Surprise me",
+  aiSeedLabel:"Retrieve a generation (seed)",aiSeedPh:"Paste a seed copied from a proposal…",
+  aiSeedRestore:"Retrieve",aiSeedHint:"Each proposal shows its seed: copy it to regenerate the exact same template later.",
+  aiResultsEmpty:"Your 3 proposals will appear here. Click “Generate”, then “More” as many times as you like: it's unlimited.",
+  aiProposal:"Proposal {n}",aiUse:"Use",aiSave:"Save",aiCopySeed:"Copy seed",
+  aiSeedCopied:"Seed copied ✓",aiUsed:"✨ Template applied in the preview: make it yours!",
+  aiSaved:"💾 “{name}” saved to My embeds.",aiUndo:"↩ Back to previous content",
+  aiUndoText:"AI template applied. You can go back to your previous composition.",
+  aiUndoDone:"Previous composition restored.",aiDismiss:"Hide",
+  aiInvalidSeed:"Invalid seed: copy it in full from a proposal.",
+  aiRestored:"Generation retrieved from the seed ✓",aiAuto:"Auto (from your text)",
+  aiType_annonce:"Announcement",aiType_bienvenue:"Welcome",aiType_regles:"Rules",aiType_evenement:"Event",
+  aiType_giveaway:"Giveaway",aiType_recrutement:"Recruitment",aiType_partenariat:"Partnership",
+  aiType_maintenance:"Maintenance",aiType_promotion:"Promotion",aiType_sondage:"Poll",
+  aiType_presentation:"Showcase",aiType_autre:"Other / free",
+  aiStyle_gaming:"Gaming",aiStyle_neon:"Neon",aiStyle_minimal:"Minimal",aiStyle_pro:"Pro",
+  aiStyle_gothic:"Dark / gothic",aiStyle_pastel:"Pastel",aiStyle_retro:"Retro",aiStyle_nature:"Nature",
+  aiTone_fun:"Fun",aiTone_serious:"Serious",aiTone_hype:"Hype",aiTone_classy:"Classy",aiTone_mysterious:"Mysterious",
+  aiDensity_light:"Clean",aiDensity_balanced:"Balanced",aiDensity_rich:"Rich",
+  aiLangAuto:"Auto (interface language)",aiLangFr:"Français",aiLangEn:"English",
+  aiQ1:"What's it for?",aiQ2:"What vibe?",aiQ3:"The info to include",aiQ4:"The images",
+  aiStepOf:"Step {n} of 4",aiBack:"← Back",aiSkip:"Skip",aiNext:"Continue →",
+  aiGenerateFinal:"✨ Generate my 3 templates",aiQuick:"⚡ Generate right away",
+  aiQ3Hint:"All these fields are optional: anything you leave empty becomes an easy-to-replace placeholder in the preview.",
+  aiInfoTitle:"Title (optional)",aiInfoTitlePh:"E.g. Big Saturday tournament",aiInfoServer:"Server name",
+  aiInfoDate:"Date and time",aiInfoLink:"Main link (sign-up, shop…)",
+  aiInfoReward:"Reward / prize",aiInfoPlaces:"Number of spots",
+  aiImgNone:"No image",aiImgNoneDesc:"Text and buttons only, clean.",
+  aiImgBanner:"Generated banner",aiImgBannerDesc:"Instant, in your style's colors, attached when sending.",
+  aiImgAi:"AI image (described)",aiImgAiDesc:"A real illustration generated from your description. Slower.",
+  aiImgUrls:"My URLs",aiImgUrlsDesc:"Your own images, pasted as URLs.",
+  aiImagePromptLabel:"Image description (pre-filled for you, editable)",
+  aiImagePromptHint:"English works best for the AI image. For the banner, your title and colors are used.",
+  aiImageUrl1:"Image 1 URL",aiImageUrl2:"Image 2 URL (side by side)",
+  aiPolliNote:"AI image via the free <b>Pollinations</b> service: <b>slow</b> generation (about 1 image every 45 seconds on the free tier), a <b>small service logo</b> on the image, variable quality. Templates show up right away, the image arrives when ready, and you can switch to a generated banner in one click if it takes too long.",
+  aiBannerNote:"The <b>generated banner</b> is created instantly in your browser (gradients, patterns, your title). When sending, it is <b>attached as a file</b> so Discord really displays it, and it travels inside <b>.blocforge</b> saves.",
+  aiResultsTitle:"Your proposals",aiAgain3:"↻ 3 more",aiRefine:"Refine:",
+  aiRefineFun:"More fun",aiRefineClean:"Cleaner",aiRefineColor:"Another color",aiRefineImage:"Regenerate image",
+  aiDownloadImg:"Download image",aiImgLoading:"AI image generating… (can take up to ~45 s)",
+  aiImgError:"The AI image could not load.",aiImgFallback:"Use a generated banner instead",
+  aiImgReady:"AI image ready ✓",
+  attMissing:"{n}: generated image not found (missing attachment). Regenerate it from AI Templates.",
+  codeAttNote:"⚠️ This message contains generated images as attachments ({files}). They are attached automatically when sending from BlocForge; with exported code, provide these files as attachments (attachment://…) or download them from the AI proposal.",
+  codeAttComment:"# ⚠️ Attachments to provide with this message: {files} (referenced as attachment://…). Download them from BlocForge.",
+  codeAttCommentJs:"// ⚠️ Attachments to provide with this message: {files} (referenced as attachment://…). Download them from BlocForge.",
   botFileBlocked:"❌ Sending blocked: the <b>File</b> block requires the file to be uploaded with the message, which this tool cannot attach from the browser. Remove the File block or use the bot code export."
 }};
 function t(key,params){
@@ -1013,6 +1270,7 @@ function setLang(next){
   renderDock();
   refresh();
   renderLibrary();
+  if(typeof aiRenderDynamic==="function")aiRenderDynamic();
   if(typeof renderBotInfo==="function")renderBotInfo();
   measureChrome();
   if(desc)reopenPop(desc);
@@ -1035,7 +1293,7 @@ function blankBlock(type){
 function gallery2(a,b){return{type:"gallery",items:[
   {url:a||"",description:"",spoiler:false},{url:b||"",description:"",spoiler:false}]};}
 function defaultState(){return{
-  username:"",avatar_url:"",
+  username:"",avatar_url:"",attachments:[],
   blocks:[Object.assign(blankBlock("container"),{children:[
     {type:"text",content:t("defaultText")},
     gallery2("https://cdn.discordapp.com/embed/avatars/0.png","https://cdn.discordapp.com/embed/avatars/1.png"),
@@ -1222,7 +1480,14 @@ function checkButton(b,n,errs){
 }
 function validate(){
   const errs=[];
-  const urlCheck=(v,label)=>{if(v&&!isUrl(v))errs.push(t("vUrlInvalidHttp",{label}));};
+  const urlCheck=(v,label)=>{
+    if(!v)return;
+    if(typeof v==="string"&&v.indexOf("attachment://")===0){
+      if(!(state.attachments||[]).some(a=>a.filename===v.slice(13)))
+        errs.push(t("attMissing",{n:label}));
+      return;
+    }
+    if(!isUrl(v))errs.push(t("vUrlInvalidHttp",{label}));};
   if(state.username.length>80)errs.push(t("vUsernameLen"));
   urlCheck(state.avatar_url,t("imgAvatar"));
   if(!state.blocks.length)errs.push(t("vNoBlocks"));
@@ -1490,6 +1755,13 @@ function ghostRow(listPath){
     +'<button class="ghost-add" type="button" data-ghost="buttons" data-list="'+listPath+'">'+esc(t("ghostButtons"))+'</button>'
     +"</div>";
 }
+function resolveImgUrl(url){
+  if(typeof url==="string"&&url.indexOf("attachment://")===0){
+    const a=(state.attachments||[]).find(x=>x.filename===url.slice(13));
+    return a?a.dataUrl:"";
+  }
+  return isUrl(url)?url:"";
+}
 function blockPreview(b,p){return wrapBlock(b,p,blockInnerPreview(b,p));}
 function blockInnerPreview(b,p){
   switch(b.type){
@@ -1508,10 +1780,10 @@ function blockInnerPreview(b,p){
     case "section":{
       let acc;
       if(b.acc==="thumbnail"){
-        acc=isUrl(b.thumbUrl)
-          ?'<img class="v2thumb img-editable" tabindex="0" role="button" src="'+esc(b.thumbUrl)+'" alt="'+esc(b.thumbDesc)+'" data-img="'+p+'.thumbUrl" title="'+esc(t("imgChangeTitle"))+'" aria-label="'+esc(t("imgChangeTitle"))+'" onerror="this.outerHTML=\'<button class=&quot;img-ghost thumb-ghost&quot; type=&quot;button&quot; data-img=&quot;'+p+'.thumbUrl&quot;>+ Image</button>\'">'
+        acc=resolveImgUrl(b.thumbUrl)
+          ?'<img class="v2thumb img-editable" tabindex="0" role="button" src="'+esc(resolveImgUrl(b.thumbUrl))+'" alt="'+esc(b.thumbDesc)+'" data-img="'+p+'.thumbUrl" title="'+esc(t("imgChangeTitle"))+'" aria-label="'+esc(t("imgChangeTitle"))+'" onerror="this.outerHTML=\'<button class=&quot;img-ghost thumb-ghost&quot; type=&quot;button&quot; data-img=&quot;'+p+'.thumbUrl&quot;>+ Image</button>\'">'
           :'<button class="img-ghost thumb-ghost" type="button" data-img="'+p+'.thumbUrl">'+esc(t("imgAdd"))+'</button>';
-        if(b.thumbSpoiler&&isUrl(b.thumbUrl))
+        if(b.thumbSpoiler&&resolveImgUrl(b.thumbUrl))
           acc='<div class="spoilerwrap blurred">'+acc+'<div class="stag"><span>SPOILER</span></div></div>';
       }else acc=buttonPreview(b.button,p+".button");
       return '<div class="v2section"><div class="texts">'
@@ -1521,9 +1793,9 @@ function blockInnerPreview(b,p){
       const cls=n===1?"g1":n===2?"g2":n===3?"g3":n===4?"g4":"gx";
       const cells=b.items.map((it,j)=>{
         const ip=p+".items."+j+".url";
-        if(!isUrl(it.url))
+        if(!resolveImgUrl(it.url))
           return '<div class="cell"><button class="img-ghost" type="button" style="position:absolute;inset:0" data-img="'+ip+'">'+esc(t("imgAddN",{n:j+1}))+"<span>"+esc(t("imgClickUrl"))+"</span></button></div>";
-        const img='<img class="img-editable" tabindex="0" role="button" src="'+esc(it.url)+'" alt="'+esc(it.description)+'" data-img="'+ip+'" title="'+esc(t("imgChangeTitle"))+'" aria-label="'+esc(t("imgChangeTitle"))+'" onerror="this.style.display=\'none\'">';
+        const img='<img class="img-editable" tabindex="0" role="button" src="'+esc(resolveImgUrl(it.url))+'" alt="'+esc(it.description)+'" data-img="'+ip+'" title="'+esc(t("imgChangeTitle"))+'" aria-label="'+esc(t("imgChangeTitle"))+'" onerror="this.style.display=\'none\'">';
         return '<div class="cell">'+(it.spoiler
           ?'<div class="spoilerwrap blurred" style="position:absolute;inset:0">'+img+'<div class="stag"><span>SPOILER</span></div></div>'
           :img)+"</div>";
@@ -1544,8 +1816,8 @@ function blockInnerPreview(b,p){
 }
 function renderPreview(){
   const name=state.username||"Webhook";
-  const avatar=isUrl(state.avatar_url)
-    ?'<img src="'+esc(state.avatar_url)+'" alt="" onerror="this.remove()">'
+  const avatar=resolveImgUrl(state.avatar_url)
+    ?'<img src="'+esc(resolveImgUrl(state.avatar_url))+'" alt="" onerror="this.remove()">'
     :esc(name.slice(0,1).toUpperCase());
   let body='<div class="v2 droplist" data-drop-list="blocks">'
     +state.blocks.map((b,i)=>blockPreview(b,"blocks."+i)).join("")
@@ -1998,18 +2270,34 @@ function pyLiteral(o,indent){
   if(!ks.length)return "{}";
   return "{\n"+ks.map(k=>pad2+JSON.stringify(k)+": "+pyLiteral(o[k],indent+1)).join(",\n")+"\n"+pad+"}";
 }
+function payloadAttachmentNames(payload){
+  const names=[],re=/attachment:\/\/([A-Za-z0-9._-]+)/g;let m;
+  const str=JSON.stringify(payload);
+  while((m=re.exec(str))){if(names.indexOf(m[1])<0)names.push(m[1]);}
+  return names;
+}
 function genCode(fmt){
   const payload=buildPayload();
   const wh=webhookPayload();
+  const attNames=payloadAttachmentNames(payload);
+  const attPy=attNames.length?t("codeAttComment",{files:attNames.join(", ")})+"\n":"";
+  const attJs=attNames.length?t("codeAttCommentJs",{files:attNames.join(", ")})+"\n":"";
   if(fmt==="json")return JSON.stringify(payload,null,2);
   if(fmt==="curl"){
+    if(attNames.length){
+      return t("codeCurlComment")+"\n"+attPy
+        +"curl -X POST \"https://discord.com/api/webhooks/ID/TOKEN?wait=true&with_components=true\" \\\n"
+        +"  -F \"payload_json=@message.json\" \\\n"
+        +attNames.map((f,i)=>"  -F \"files["+i+"]=@"+f+"\"").join(" \\\n")
+        +"\n\n"+t("codeCurlJson")+"\n"+JSON.stringify(wh,null,2)+"\n";
+    }
     return t("codeCurlComment")+"\n"
       +"curl -X POST \"https://discord.com/api/webhooks/ID/TOKEN?wait=true&with_components=true\" \\\n"
       +"  -H \"Content-Type: application/json\" \\\n"
       +"  -d @message.json\n\n"+t("codeCurlJson")+"\n"+JSON.stringify(wh,null,2)+"\n";
   }
   if(fmt==="py-webhook"){
-    return "import requests\n\n"
+    return attPy+"import requests\n\n"
       +"WEBHOOK_URL = \"https://discord.com/api/webhooks/ID/TOKEN\"  "+t("codeSecret")+"\n\n"
       +"payload = "+pyLiteral(wh)+"\n\n"
       +"params = {\"wait\": \"true\", \"with_components\": \"true\"}\n"
@@ -2017,7 +2305,7 @@ function genCode(fmt){
       +"print(response.status_code, response.text)\n";
   }
   if(fmt==="js-webhook"){
-    return "const WEBHOOK_URL = \"https://discord.com/api/webhooks/ID/TOKEN\"; "+t("codeSecretJs")+"\n\n"
+    return attJs+"const WEBHOOK_URL = \"https://discord.com/api/webhooks/ID/TOKEN\"; "+t("codeSecretJs")+"\n\n"
       +"const payload = "+JSON.stringify(wh,null,2)+";\n\n"
       +"const url = new URL(WEBHOOK_URL);\n"
       +"url.searchParams.set(\"wait\", \"true\");\n"
@@ -2030,7 +2318,7 @@ function genCode(fmt){
       +"console.log(response.status, await response.text());\n";
   }
   if(fmt==="js-bot"){
-    return "// npm install discord.js (v14+)\n"
+    return attJs+"// npm install discord.js (v14+)\n"
       +"const { Client, GatewayIntentBits, MessageFlags } = require(\"discord.js\");\n\n"
       +"const client = new Client({ intents: [GatewayIntentBits.Guilds] });\n\n"
       +"client.once(\"ready\", async () => {\n"
@@ -2043,7 +2331,7 @@ function genCode(fmt){
       +t("codeJsBotComment");
   }
   if(fmt==="py-bot"){
-    return "# pip install -U discord.py  (Components V2 : 2.6+)\n"
+    return attPy+"# pip install -U discord.py  (Components V2 : 2.6+)\n"
       +"import discord\nfrom discord import ui\n\n"
       +"COMPONENTS = "+pyLiteral(payload.components)+"\n\n"
       +"def build(item):\n"
@@ -2086,6 +2374,10 @@ function genCode(fmt){
 }
 function renderCode(){
   $("#codeTabs").innerHTML=FORMATS.map(f=>'<button data-format="'+f[0]+'" class="'+(codeFormat===f[0]?"on":"")+'" type="button">'+f[1]+"</button>").join("");
+  const attNames=payloadAttachmentNames(buildPayload());
+  const note=$("#codeAttNote");
+  if(note)note.innerHTML=attNames.length
+    ?'<div class="note warn">'+esc(t("codeAttNote",{files:attNames.join(", ")}))+"</div>":"";
   $("#codeOut").textContent=genCode(codeFormat);
 }
 function renderValidation(){
@@ -2111,78 +2403,6 @@ function renderValidation(){
   if(bfw)bfw.innerHTML=hasFileBlock()
     ?'<div class="note warn" style="margin:0 0 10px">'+t("botFileWarning")+"</div>":"";
   return errs;
-}
-
-/* ---------- Modèles (Components V2) ---------- */
-function applyTemplate(name){
-  const s={username:"",avatar_url:"",blocks:[]};
-  const L={
-    fr:{
-      annonce1:"# 📢 Grande annonce\n@everyone Nous avons une **grande nouvelle** à vous annoncer !\n\nRestez connectés, plus de détails très bientôt.",
-      annonce2:"**📅 Quand ?** Ce week-end\n**📍 Où ?** Ici même\n-# L'équipe du serveur",
-      bienvenue1:"# 👋 Bienvenue !",bienvenue2:"Ravi de t'accueillir parmi nous. Prends deux minutes pour découvrir le serveur.",
-      bienvenue3:"**Pour bien commencer :**\n- Lis les règles du serveur\n- Présente-toi dans le salon dédié\n- Choisis tes rôles",
-      bienvenueBtn1:"Lire les règles",bienvenueBtn2:"Notre site",
-      regles1:"# 📜 Règles du serveur\nEn restant sur ce serveur, tu acceptes ces règles. Merci de les respecter pour garder une bonne ambiance !",
-      regles2:"**1. Respect**\nAucune insulte, harcèlement ou discrimination.\n\n**2. Pas de spam**\nÉvite les messages répétitifs et les majuscules abusives.\n\n**3. Contenu approprié**\nPas de contenu NSFW ou choquant.\n\n**4. Publicité**\nAucune pub sans autorisation du staff.",
-      regles3:"-# Toute infraction peut entraîner un avertissement ou un bannissement.",
-      evenement1:"# 🎉 Soirée événement\nRejoins-nous pour une soirée spéciale avec toute la communauté !",
-      evenement2:"**📅 Date :** samedi soir\n**🎮 Au programme :** jeux, discussions et surprises\n-# Pense à réagir pour confirmer ta présence !",
-      evenementBtn:"S'inscrire"
-    },
-    en:{
-      annonce1:"# 📢 Big announcement\n@everyone We have **big news** to share with you!\n\nStay tuned, more details very soon.",
-      annonce2:"**📅 When?** This weekend\n**📍 Where?** Right here\n-# The server team",
-      bienvenue1:"# 👋 Welcome!",bienvenue2:"Great to have you with us. Take two minutes to discover the server.",
-      bienvenue3:"**To get started:**\n- Read the server rules\n- Introduce yourself in the dedicated channel\n- Pick your roles",
-      bienvenueBtn1:"Read the rules",bienvenueBtn2:"Our website",
-      regles1:"# 📜 Server rules\nBy staying on this server, you agree to these rules. Please follow them to keep a friendly atmosphere!",
-      regles2:"**1. Respect**\nNo insults, harassment or discrimination.\n\n**2. No spam**\nAvoid repetitive messages and excessive caps.\n\n**3. Appropriate content**\nNo NSFW or shocking content.\n\n**4. Advertising**\nNo ads without staff permission.",
-      regles3:"-# Any violation may lead to a warning or a ban.",
-      evenement1:"# 🎉 Event night\nJoin us for a special evening with the whole community!",
-      evenement2:"**📅 Date:** Saturday evening\n**🎮 On the program:** games, chats and surprises\n-# React to confirm you're coming!",
-      evenementBtn:"Sign up"
-    }
-  }[lang];
-  if(name==="annonce"){
-    s.blocks=[Object.assign(blankBlock("container"),{accent:"#f0b232",children:[
-      {type:"text",content:L.annonce1},
-      gallery2("https://cdn.discordapp.com/embed/avatars/2.png","https://cdn.discordapp.com/embed/avatars/3.png"),
-      {type:"separator",divider:true,spacing:1},
-      {type:"text",content:L.annonce2}
-    ]})];
-  }
-  if(name==="bienvenue"){
-    s.blocks=[Object.assign(blankBlock("container"),{accent:"#57f287",children:[
-      {type:"section",texts:[L.bienvenue1,L.bienvenue2],
-        acc:"thumbnail",thumbUrl:"https://cdn.discordapp.com/embed/avatars/0.png",thumbDesc:"",thumbSpoiler:false,button:blankButton(5)},
-      {type:"separator",divider:true,spacing:1},
-      {type:"text",content:L.bienvenue3},
-      {type:"actionrow",kind:"buttons",buttons:[
-        {style:5,label:L.bienvenueBtn1,url:"https://discord.com",custom_id:"",emoji:"📜",disabled:false},
-        {style:5,label:L.bienvenueBtn2,url:"https://discord.com",custom_id:"",emoji:"🌐",disabled:false}],
-        select:blankSelect()}]})];
-  }
-  if(name==="regles"){
-    s.blocks=[Object.assign(blankBlock("container"),{accent:"#da373c",children:[
-      {type:"text",content:L.regles1},
-      {type:"separator",divider:true,spacing:1},
-      {type:"text",content:L.regles2},
-      {type:"separator",divider:true,spacing:1},
-      {type:"text",content:L.regles3}
-    ]})];
-  }
-  if(name==="evenement"){
-    s.blocks=[Object.assign(blankBlock("container"),{accent:"#eb459e",children:[
-      {type:"text",content:L.evenement1},
-      gallery2("https://cdn.discordapp.com/embed/avatars/1.png","https://cdn.discordapp.com/embed/avatars/4.png"),
-      {type:"separator",divider:true,spacing:2},
-      {type:"text",content:L.evenement2},
-      {type:"actionrow",kind:"buttons",buttons:[
-        {style:5,label:L.evenementBtn,url:"https://discord.com",custom_id:"",emoji:"✅",disabled:false}],
-        select:blankSelect()}]})];
-  }
-  state=s;compName={annonce:t("tplNameAnnonce"),bienvenue:t("tplNameBienvenue"),regles:t("tplNameRegles"),evenement:t("tplNameEvenement")}[name]||t("templateDefault");compCreated=new Date().toISOString();currentLibId=null;$("#compName").value=compName;refreshAll();baselineSnapshot=null;scheduleAutosave();
 }
 
 /* ---------- Import JSON ---------- */
@@ -2228,13 +2448,31 @@ function importPayload(obj){
     throw new Error(t("impNoComponents"));
   const blocks=obj.components.map(importBlock).filter(Boolean);
   if(!blocks.length)throw new Error(t("impNoRecognized"));
-  state={username:obj.username||"",avatar_url:obj.avatar_url||"",blocks};compName=t("importJsonName");compCreated=new Date().toISOString();currentLibId=null;$("#compName").value=compName;refreshAll();baselineSnapshot=null;scheduleAutosave();
+  state={username:obj.username||"",avatar_url:obj.avatar_url||"",blocks,attachments:[]};compName=t("importJsonName");compCreated=new Date().toISOString();currentLibId=null;$("#compName").value=compName;refreshAll();baselineSnapshot=null;scheduleAutosave();
 }
 
 /* ---------- Envoi webhook ---------- */
 const WEBHOOK_RE=/^https:\/\/(?:canary\.|ptb\.)?discord(?:app)?\.com\/api(?:\/v\d+)?\/webhooks\/\d+\/[\w-]+/;
 function showResult(ok,html){
   const r=$("#sendResult");r.className="result "+(ok?"ok":"err");r.innerHTML=html;
+}
+function dataUrlToBlob(dataUrl){
+  const parts=dataUrl.split(","),mime=(parts[0].match(/:(.*?);/)||[])[1]||"image/jpeg";
+  const bin=atob(parts[1]||""),arr=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime});
+}
+function buildSendBody(payload){
+  const names=payloadAttachmentNames(payload)
+    .filter(fn=>(state.attachments||[]).some(a=>a.filename===fn));
+  if(!names.length)return{body:JSON.stringify(payload),headers:{"Content-Type":"application/json"}};
+  const fd=new FormData();
+  fd.append("payload_json",JSON.stringify(payload));
+  names.forEach((fn,i)=>{
+    const att=state.attachments.find(a=>a.filename===fn);
+    fd.append("files["+i+"]",dataUrlToBlob(att.dataUrl),fn);
+  });
+  return{body:fd,headers:{}};
 }
 async function sendWebhook(){
   const url=$("#webhookUrl").value.trim();
@@ -2254,7 +2492,8 @@ async function sendWebhook(){
   u.searchParams.set("with_components","true");
   const btn=$("#sendBtn");btn.disabled=true;btn.textContent=t("sending");
   try{
-    const res=await fetch(u.toString(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    const sendBody=buildSendBody(payload);
+    const res=await fetch(u.toString(),{method:"POST",headers:sendBody.headers,body:sendBody.body});
     const text=await res.text();
     let data=null;try{data=JSON.parse(text);}catch(e){}
     if(res.ok){
@@ -2307,8 +2546,10 @@ function discordErrorHtml(status,data,context){
   return t("errDiscordGeneric",{status:fmtNum(status),detail});
 }
 async function botFetch(path,token,options){
+  const isForm=options&&typeof FormData!=="undefined"&&options.body instanceof FormData;
   const res=await fetch("https://discord.com/api/v10"+path,Object.assign({},options||{},{
-    headers:Object.assign({Authorization:"Bot "+token,"Content-Type":"application/json"},
+    headers:Object.assign({Authorization:"Bot "+token},
+      isForm?{}:{"Content-Type":"application/json"},
       (options&&options.headers)||{})}));
   const text=await res.text();
   let data=null;try{data=JSON.parse(text);}catch(e){}
@@ -2370,8 +2611,9 @@ async function sendViaBot(){
   delete payload.username;delete payload.avatar_url;
   const btn=$("#sendBotBtn");btn.disabled=true;btn.textContent=t("sending");
   try{
+    const sendBody=buildSendBody(payload);
     const{res,data}=await botFetch("/channels/"+channelIdValue()+"/messages",botToken(),
-      {method:"POST",body:JSON.stringify(payload)});
+      {method:"POST",body:sendBody.body});
     if(res.ok){
       const guildId=(data&&data.guild_id)||(botInfo&&botInfo.channelId===channelIdValue()?botInfo.guildId:"");
       let html=t("sendBotSuccess");
@@ -2654,18 +2896,16 @@ let openDrawerName=null;
 function setDrawer(name){
   if(name)closePop({restoreFocus:false});
   openDrawerName=name;
-  const lib=$("#libraryDrawer"),send=$("#sendDrawer");
-  lib.classList.toggle("open",name==="library");
-  send.classList.toggle("open",name==="send");
-  lib.setAttribute("aria-hidden",name==="library"?"false":"true");
-  send.setAttribute("aria-hidden",name==="send"?"false":"true");
+  const drawers={library:$("#libraryDrawer"),send:$("#sendDrawer"),ai:$("#aiDrawer")};
+  for(const k in drawers){if(!drawers[k])continue;
+    drawers[k].classList.toggle("open",name===k);
+    drawers[k].setAttribute("aria-hidden",name===k?"false":"true");}
   $("#drawerBackdrop").classList.toggle("show",!!name);
   document.body.classList.toggle("drawer-open",!!name);
   if(name==="library")renderLibrary();
   if(name==="send"){renderCode();renderValidation();}
-  if(name){
-    const drawer=name==="library"?lib:send;
-    const closeBtn=drawer.querySelector("[data-close-drawer]");
+  if(name&&drawers[name]){
+    const closeBtn=drawers[name].querySelector("[data-close-drawer]");
     if(closeBtn)setTimeout(()=>closeBtn.focus({preventScroll:true}),60);
   }
 }
@@ -2779,8 +3019,6 @@ document.addEventListener("click",e=>{
   }
   const fmt=e.target.closest("[data-format]");
   if(fmt){codeFormat=fmt.getAttribute("data-format");renderCode();return;}
-  const tpl=e.target.closest("[data-template]");
-  if(tpl){applyTemplate(tpl.getAttribute("data-template"));return;}
   const btn=e.target.closest("[data-act]");
   if(!btn)return;
   const act=btn.getAttribute("data-act"),path=btn.getAttribute("data-path");
@@ -2886,7 +3124,11 @@ let compName=t("untitled"), compCreated=new Date().toISOString();
 let currentLibId=null, baselineSnapshot=null, appReady=false, autosaveTimer=null;
 function cleanState(st){
   return{username:String(st.username||""),avatar_url:String(st.avatar_url||""),
-    blocks:(Array.isArray(st.blocks)?st.blocks:[]).map(normalizeBlock).filter(Boolean)};
+    blocks:(Array.isArray(st.blocks)?st.blocks:[]).map(normalizeBlock).filter(Boolean),
+    attachments:(Array.isArray(st.attachments)?st.attachments:[])
+      .filter(a=>a&&typeof a.filename==="string"&&/^[A-Za-z0-9._-]+$/.test(a.filename)
+        &&typeof a.dataUrl==="string"&&a.dataUrl.indexOf("data:image/")===0&&a.dataUrl.length<3000000)
+      .slice(0,10).map(a=>({filename:a.filename,dataUrl:a.dataUrl}))};
 }
 function normalizeBlock(b){
   if(!b||typeof b!=="object"||!blankBlock(b.type))return null;
@@ -3281,6 +3523,975 @@ window.addEventListener("drop",e=>{
   }
 });
 
+/* ---------- Générateur IA de templates (moteur intégré, illimité, 100 % navigateur) ---------- */
+const AI_TYPES=["annonce","bienvenue","regles","evenement","giveaway","recrutement","partenariat","maintenance","promotion","sondage","presentation","autre"];
+const AI_STYLES=["gaming","neon","minimal","pro","gothic","pastel","retro","nature"];
+const AI_TONES=["fun","serious","hype","classy","mysterious"];
+const AI_STYLE_DEF={
+  gaming:{colors:["#5865f2","#57f287","#eb459e","#f0b232"],emoji:"🎮",deco:""},
+  neon:{colors:["#00e5ff","#ff2ea6","#a855f7","#39ff88"],emoji:"⚡",deco:"⚡"},
+  minimal:{colors:["#dbdee1","#949ba4","#5865f2"],emoji:"",deco:""},
+  pro:{colors:["#5865f2","#2f6fed","#1f8a70","#4752c4"],emoji:"",deco:""},
+  gothic:{colors:["#7c3aed","#991b1b","#374151","#581c87"],emoji:"☾",deco:"☾"},
+  pastel:{colors:["#f9a8d4","#a5b4fc","#6ee7b7","#fcd34d"],emoji:"🌸",deco:"✿"},
+  retro:{colors:["#f59e0b","#ef4444","#06b6d4","#a3e635"],emoji:"🕹️",deco:"▸"},
+  nature:{colors:["#57f287","#2e7d32","#8bc34a","#26a69a"],emoji:"🌿",deco:"❦"}
+};
+const AI_TONE_DEF={
+  fr:{
+    fun:{open:["Préparez-vous, ça va être sympa !","On a un truc chouette à vous montrer.","Accrochez-vous, ça arrive !","Petit message, grande nouvelle !"],close:["On compte sur vous, comme toujours !","À très vite dans les salons !","Dites-nous ce que vous en pensez !"]},
+    serious:{open:["Merci de prendre un instant pour lire ce message.","Information importante pour toute la communauté.","Voici les informations à retenir."],close:["Merci de votre attention et de votre compréhension.","L'équipe reste disponible pour toute question."]},
+    hype:{open:["C'EST LE MOMENT QUE VOUS ATTENDIEZ !","Préparez-vous, ça va envoyer du lourd !","On ne tient plus en place, et vous ?"],close:["Ne ratez surtout pas ça !","Faites passer le mot, ça va être énorme !"]},
+    classy:{open:["Nous avons le plaisir de vous présenter ceci.","C'est avec soin que nous vous avons préparé ce message.","Une annonce que nous sommes fiers de partager."],close:["Au plaisir de vous y retrouver.","Avec toute notre considération, l'équipe."]},
+    mysterious:{open:["Quelque chose se prépare dans l'ombre…","Vous sentez ce frisson ? Ce n'est pas un hasard.","Certains secrets ne restent pas cachés éternellement…"],close:["La suite… très bientôt.","Restez vigilants. On vous observe (gentiment)."]}
+  },
+  en:{
+    fun:{open:["Get ready, this is going to be fun!","We've got something nice to show you.","Hold on tight, here it comes!","Small message, big news!"],close:["We're counting on you, as always!","See you very soon in the channels!","Tell us what you think!"]},
+    serious:{open:["Thank you for taking a moment to read this message.","Important information for the whole community.","Here is what you need to know."],close:["Thank you for your attention and understanding.","The team remains available for any question."]},
+    hype:{open:["THIS IS THE MOMENT YOU'VE BEEN WAITING FOR!","Get ready, this is going to be huge!","We can't sit still, can you?"],close:["Don't miss this!","Spread the word, it's going to be massive!"]},
+    classy:{open:["We are pleased to present this to you.","We prepared this message with great care.","An announcement we are proud to share."],close:["We look forward to seeing you there.","With our best regards, the team."]},
+    mysterious:{open:["Something is brewing in the shadows…","Feel that shiver? It's no coincidence.","Some secrets don't stay hidden forever…"],close:["More… very soon.","Stay alert. We're watching (kindly)."]}
+  }
+};
+function aiNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+const AI_TYPE_KW=[
+  ["giveaway",["giveaway","concours","gagner","cadeau","nitro","tirage","win","prize","gift"]],
+  ["maintenance",["maintenance","panne","indisponible","downtime","mise a jour technique","fermeture temporaire"]],
+  ["recrutement",["recrutement","recrute","staff","moderateur","moderation","candidature","hiring","apply","join the team","rejoindre l'equipe"]],
+  ["partenariat",["partenariat","partenaire","partner","collaboration","sponsor","affiliation"]],
+  ["promotion",["promo","promotion","solde","reduction","boutique","shop","discount","sale","-30","-20","-50","code promo"]],
+  ["sondage",["sondage","poll","vote","voter","avis","question","choisissez","survey"]],
+  ["regles",["regles","rules","reglement","interdit","strict","charte","guidelines"]],
+  ["bienvenue",["bienvenue","welcome","nouveaux membres","new members","accueil","arrivants"]],
+  ["evenement",["evenement","event","tournoi","tournament","soiree","match","competition","stream","live","fete","anniversaire","birthday"]],
+  ["presentation",["presentation","presenter","showcase","portfolio","decouvrir","notre projet","our project","vitrine"]],
+  ["annonce",["annonce","announcement","nouvelle","news","lancement","launch","sortie","release","update","nouveaute"]]
+];
+const AI_STYLE_KW=[
+  ["neon",["neon","cyberpunk","futuriste","electrique","glow"]],
+  ["gothic",["gothique","gothic","sombre","dark","metal","horreur","vampire","noir"]],
+  ["pastel",["pastel","kawaii","doux","mignon","cute","rose"]],
+  ["retro",["retro","vintage","arcade","pixel","annees 80","80s","old school"]],
+  ["nature",["nature","foret","forest","plante","jardin","eco","zen"]],
+  ["minimal",["minimal","epure","simple","clean","sobre"]],
+  ["pro",["pro","professionnel","entreprise","business","corporate","serieux","officiel"]],
+  ["gaming",["gaming","gamer","jeu","jeux","game","esport","fps","rpg"]]
+];
+const AI_TONE_KW=[
+  ["hype",["hype","enorme","incroyable","fou","dingue","epique","epic","amazing"]],
+  ["mysterious",["mystere","mysterieux","mystery","secret","ombre","shadow","enigme"]],
+  ["classy",["classe","elegant","chic","premium","luxe","classy"]],
+  ["serious",["serieux","strict","officiel","important","obligatoire","serious","strict"]],
+  ["fun",["fun","drole","marrant","funny","cool","chill","detente"]]
+];
+const AI_TOPICS=[
+  [["valorant"],"Valorant"],[["minecraft"],"Minecraft"],[["fortnite"],"Fortnite"],
+  [["rocket league"],"Rocket League"],[["league of legends","lol "],"League of Legends"],
+  [["gta","grand theft"],"GTA"],[["call of duty","cod ","warzone"],"Call of Duty"],
+  [["apex"],"Apex Legends"],[["overwatch"],"Overwatch"],[["cs2","counter-strike","counter strike"],"Counter-Strike 2"],
+  [["roblox"],"Roblox"],[["fifa","ea fc"],"EA FC"],[["pokemon"],"Pokémon"],[["zelda"],"Zelda"],
+  [["anime","manga"],"anime"],[["musique","music","concert"],"musique"],[["cinema","film","movie"],"cinéma"],
+  [["cuisine","recette","cooking"],"cuisine"],[["sport","foot","football"],"sport"],
+  [["photo","photographie"],"photographie"],[["dessin","art ","illustration"],"art"],
+  [["nitro"],"Nitro"],[["discord"],"Discord"]
+];
+function aiInfer(prompt){
+  const p=" "+aiNorm(prompt)+" ";
+  const find=table=>{for(const [k,kws] of table)if(kws.some(w=>p.includes(w)))return k;return null;};
+  let subject=null;
+  for(const [kws,label] of AI_TOPICS)if(kws.some(w=>p.includes(w))){subject=label;break;}
+  const pctM=/(\d{1,2})\s?%/.exec(prompt||"");
+  return{type:find(AI_TYPE_KW),style:find(AI_STYLE_KW),tone:find(AI_TONE_KW),
+    subject,pct:pctM?pctM[1]:null};
+}
+function aiDefaultTs(prompt){
+  const p=aiNorm(prompt);const d=new Date();
+  const at=(days,hour)=>{const x=new Date(d);x.setDate(x.getDate()+days);x.setHours(hour,0,0,0);return Math.floor(x.getTime()/1000);};
+  if(/ce soir|tonight/.test(p)){const t=at(0,21);return t>Math.floor(Date.now()/1000)?t:at(1,21);}
+  if(/demain|tomorrow/.test(p))return at(1,20);
+  if(/week-?end|weekend/.test(p)){const add=((6-d.getDay())+7)%7||7;return at(add,20);}
+  if(/semaine prochaine|next week/.test(p))return at(7,20);
+  return at(3,20);
+}
+function aiRng(seedInt){
+  let a=seedInt>>>0;
+  return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+}
+function aiPick(rng,arr){return arr[Math.floor(rng()*arr.length)];}
+function aiPickN(rng,arr,n){
+  const copy=arr.slice(),out=[];
+  while(copy.length&&out.length<n)out.push(copy.splice(Math.floor(rng()*copy.length),1)[0]);
+  return out;
+}
+const AI_BANK={fr:{
+annonce:{name:"Annonce IA",subject:"notre serveur",
+  titles:["# 📢 Grande annonce","# 📢 {S} : la nouvelle que vous attendiez","# ✨ Du nouveau sur {server}","# 📣 Annonce importante"],
+  intros:["@everyone Nous avons une **grande nouvelle** à partager avec toute la communauté.","@everyone Ça bouge sur {server}, et on avait hâte de vous le dire.","@everyone Une annonce qui va changer votre quotidien sur le serveur."],
+  head:"**Ce qu'il faut retenir**",
+  details:["**📅 Quand ?** {ts}","**📍 Où ?** Directement ici, sur {server}","**👥 Pour qui ?** Tous les membres, sans exception"],
+  bullets:["Un nouveau chapitre s'ouvre pour la communauté","Vos retours ont été écoutés, promis","Plus de détails dans le salon [salon-annonces]","N'hésitez pas à poser vos questions au staff"],
+  quotes:["> « Les meilleures communautés sont celles qui évoluent ensemble. »","> Restez connectés : la suite arrive très vite."],
+  footers:["-# L'équipe de {server} vous remercie pour votre fidélité.","-# Merci à toutes et tous de faire vivre {server}."],
+  links:[["Lire l'annonce complète","📖","annonce"],["Notre site","🌐","site"],["Rejoindre le serveur","💬","rejoindre"]],
+  bots:[["Je suis au courant","✅","annonce_lue"],["Me rappeler","🔔","annonce_rappel"]],
+  select:{ph:"Que veux-tu faire ensuite ?",opts:[["Lire les détails","Tout savoir sur l'annonce","📖"],["Poser une question","Le staff te répond","❓"],["Partager","Faire passer le mot","🔁"]]}},
+bienvenue:{name:"Bienvenue IA",subject:"le serveur",
+  titles:["# 👋 Bienvenue sur {server} !","# 👋 Bienvenue parmi nous !","# 🎉 Un nouveau membre nous rejoint !","# 👋 Salut et bienvenue !"],
+  intros:["Ravi de t'accueillir sur **{server}** ! Installe-toi, tu es chez toi ici.","Bienvenue dans la famille **{server}** : on est contents de te voir.","Tu viens d'arriver sur **{server}** ? Parfait, tu es au bon endroit."],
+  head:"**Pour bien commencer**",
+  details:["**📜 Étape 1 :** lis les règles dans [salon-règles]","**🙋 Étape 2 :** présente-toi dans [salon-présentations]","**🎭 Étape 3 :** choisis tes rôles dans [salon-rôles]"],
+  bullets:["Une communauté active tous les jours","Des événements réguliers pour tous les goûts","Un staff présent et à l'écoute","Des salons pour discuter de tout, sans prise de tête"],
+  quotes:["> Ici, tout le monde a sa place. Fais comme chez toi !","> Un doute, une question ? Le staff est là pour toi."],
+  footers:["-# Encore bienvenue sur {server} !","-# L'équipe de {server} te souhaite une belle arrivée."],
+  links:[["Lire les règles","📜","regles"],["Se présenter","🙋","presentations"],["Notre site","🌐","site"]],
+  bots:[["Choisir mes rôles","🎭","choisir_roles"],["Dire bonjour","👋","dire_bonjour"]],
+  select:{ph:"Par quoi veux-tu commencer ?",opts:[["Lire les règles","2 minutes chrono","📜"],["Me présenter","Dis-nous qui tu es","🙋"],["Choisir mes rôles","Personnalise ton expérience","🎭"]]}},
+regles:{name:"Règles IA",subject:"le serveur",
+  titles:["# 📜 Règles de {server}","# 📜 Le règlement, en toute simplicité","# ⚖️ Nos règles de vie commune","# 📜 Avant de commencer…"],
+  intros:["En restant sur **{server}**, tu acceptes ces règles. Elles existent pour que tout le monde passe un bon moment.","Quelques règles simples pour garder {server} agréable pour toutes et tous.","Pas de panique : c'est court, clair, et ça vaut pour tout le monde."],
+  head:"**Les règles essentielles**",
+  details:["**1. Respect avant tout** — aucune insulte, harcèlement ou discrimination.","**2. Pas de spam** — messages répétitifs et majuscules abusives interdits.","**3. Contenu approprié** — aucun contenu NSFW ou choquant.","**4. Publicité** — aucune pub sans autorisation du staff."],
+  bullets:["Utilise les bons salons pour chaque sujet","Évite de mentionner tout le monde sans raison","Les pseudos et avatars doivent rester corrects","En cas de conflit, contacte un modérateur"],
+  quotes:["> Le respect des autres, c'est la seule règle qui contient toutes les autres.","> Un serveur sain, c'est l'affaire de chacun."],
+  footers:["-# Toute infraction peut entraîner un avertissement, un mute ou un bannissement.","-# Le staff se réserve le droit d'intervenir en cas d'abus."],
+  links:[["Règlement complet","📖","reglement"],["Contacter le staff","🛡️","staff"]],
+  bots:[["J'accepte les règles","✅","accepter_regles"],["Signaler un problème","🚨","signaler"]],
+  select:{ph:"Une question sur les règles ?",opts:[["Signaler un membre","En toute discrétion","🚨"],["Contester une sanction","Ouvrir un ticket","⚖️"],["Question au staff","On te répond vite","❓"]]}},
+evenement:{name:"Événement IA",subject:"l'événement",
+  titles:["# 🎉 {S} : c'est officiel !","# 🏆 Grand événement {s}","# 🎉 Soirée {s} sur {server}","# 🔥 {S} arrive sur {server}"],
+  intros:["@everyone Préparez-vous : un événement **{s}** débarque sur {server}, et ça s'annonce mémorable.","@everyone On vous a préparé un moment **{s}** aux petits oignons. À vos agendas !","@everyone Le prochain grand rendez-vous de {server} est un événement **{s}**."],
+  head:"**Les infos pratiques**",
+  details:["**📅 Date :** {ts}","**📍 Lieu :** salon vocal [salon-événement] de {server}","**🎟️ Inscription :** via le bouton ci-dessous, places limitées","**🏆 À gagner :** [récompense à personnaliser]"],
+  bullets:["Ouvert à tous les niveaux, débutants bienvenus","Ambiance garantie, bonne humeur obligatoire","Pense à arriver 10 minutes en avance","Invite tes amis, plus on est de fous…"],
+  quotes:["> Que le meilleur gagne — et que tout le monde s'amuse.","> Les places partent vite, ne traîne pas !"],
+  footers:["-# Organisé avec amour par l'équipe de {server}.","-# Une question ? Direction [salon-questions]."],
+  links:[["S'inscrire","✅","inscription"],["Voir le programme","🗓️","programme"],["Règlement de l'événement","📜","reglement-evenement"]],
+  bots:[["Je participe","🎟️","participer"],["Me rappeler","🔔","rappel_evenement"]],
+  select:{ph:"Ton niveau ?",opts:[["Débutant","Je découvre","🌱"],["Intermédiaire","Je me débrouille","⭐"],["Expert","Je vise la victoire","🏆"]]}},
+giveaway:{name:"Giveaway IA",subject:"le cadeau",
+  titles:["# 🎁 GIVEAWAY : {s} à gagner !","# 🎉 Concours : remportez {s}","# 🎁 {S} offert à un membre de {server}","# 🍀 Tentez votre chance : {s}"],
+  intros:["@everyone Pour remercier la communauté, on vous offre **{s}** ! Un seul gagnant, mais tout le monde peut tenter sa chance.","@everyone C'est cadeau : **{s}** est en jeu sur {server}. Participer prend dix secondes.","@everyone Nouveau giveaway sur {server} : **{s}** cherche son futur propriétaire."],
+  head:"**Comment participer**",
+  details:["**1.** Clique sur le bouton de participation ci-dessous","**2.** Reste membre de {server} jusqu'au tirage","**⏰ Fin du concours :** {ts}","**🏆 Gain :** {s}"],
+  bullets:["Un seul gagnant tiré au sort parmi les participants","Le gagnant sera annoncé dans [salon-giveaway]","48 h pour réclamer ton prix après l'annonce","Les comptes créés uniquement pour le concours sont exclus"],
+  quotes:["> Bonne chance à toutes et tous — que la fortune vous sourie !","> Qui ne tente rien n'a rien."],
+  footers:["-# Concours organisé par {server}, sans obligation d'achat.","-# Discord n'est ni sponsor ni organisateur de ce concours."],
+  links:[["Règlement du concours","📜","reglement-giveaway"],["Nos autres concours","🎁","giveaways"]],
+  bots:[["Participer au giveaway","🎉","participer_giveaway"],["Voir les participants","👥","participants"]],
+  select:{ph:"Que veux-tu gagner ensuite ?",opts:[["Nitro","Le classique","💎"],["Rôle exclusif","Briller sur le serveur","✨"],["Carte cadeau","À dépenser librement","🎫"]]}},
+recrutement:{name:"Recrutement IA",subject:"l'équipe",
+  titles:["# 🛡️ {server} recrute !","# 📣 On cherche de nouveaux talents","# 🤝 Rejoins l'équipe de {server}","# 🛡️ Recrutement staff ouvert"],
+  intros:["{server} grandit, et on cherche des personnes motivées pour rejoindre **{s}**. C'est peut-être toi ?","Envie de t'investir dans {server} ? Les candidatures pour **{s}** sont ouvertes.","On renforce **{s}** : si tu aimes cette communauté, c'est le moment de postuler."],
+  head:"**Le profil recherché**",
+  details:["**🕐 Disponibilité :** quelques heures par semaine","**💬 Qualités :** patience, respect et sens de l'écoute","**📅 Date limite :** {ts}","**📝 Candidature :** via le formulaire ci-dessous"],
+  bullets:["Être membre actif de {server} depuis au moins un mois","Avoir 16 ans minimum [à ajuster]","Savoir garder son calme en toute situation","Aucune expérience requise : on te forme"],
+  quotes:["> Le staff, ce sont des membres comme les autres, avec un peu plus de responsabilités.","> Ta motivation compte plus que ton CV."],
+  footers:["-# Réponse garantie à chaque candidature, positive ou non.","-# Merci à toutes les personnes qui postuleront."],
+  links:[["Postuler maintenant","📝","candidature"],["Découvrir les rôles","🛡️","roles-staff"]],
+  bots:[["Ouvrir ma candidature","📝","candidature"],["Poser une question","❓","question_recrutement"]],
+  select:{ph:"Quel poste t'intéresse ?",opts:[["Modérateur","Veiller sur les salons","🛡️"],["Animateur","Faire vivre la communauté","🎉"],["Support","Aider les membres","💬"]]}},
+partenariat:{name:"Partenariat IA",subject:"notre partenaire",
+  titles:["# 🤝 Nouveau partenariat !","# 🤝 {server} × [Nom du partenaire]","# ✨ On s'associe avec {s}","# 🤝 Bienvenue à notre partenaire"],
+  intros:["Nous sommes fiers d'annoncer notre partenariat avec **[Nom du partenaire]** ! Deux communautés, une même passion.","{server} s'associe à **[Nom du partenaire]** pour vous proposer encore plus de contenu et d'événements.","Grande nouvelle : **[Nom du partenaire]** devient le partenaire officiel de {server}."],
+  head:"**Ce que ça change pour vous**",
+  details:["**🎁 Avantages membres :** [offre exclusive à personnaliser]","**📅 Lancement :** {ts}","**🔗 Leur serveur :** [lien d'invitation]"],
+  bullets:["Des événements croisés entre nos deux communautés","Des avantages exclusifs pour les membres des deux serveurs","Un échange de visibilité dans le respect de chacun","Allez leur dire bonjour de notre part !"],
+  quotes:["> Ensemble, on va plus loin.","> Deux communautés, deux fois plus de bons moments."],
+  footers:["-# Partenariat conclu dans le respect des règles des deux serveurs.","-# Merci à [Nom du partenaire] pour sa confiance."],
+  links:[["Rejoindre le partenaire","🤝","partenaire"],["Leur site","🌐","site-partenaire"]],
+  bots:[["Je vais voir","👀","voir_partenaire"],["Merci !","❤️","merci_partenariat"]],
+  select:{ph:"Découvrir le partenaire",opts:[["Leur serveur Discord","Rejoindre la communauté","💬"],["Leurs réseaux","Suivre leur actu","📱"],["Nos offres croisées","Les avantages membres","🎁"]]}},
+maintenance:{name:"Maintenance IA",subject:"le serveur",
+  titles:["# 🔧 Maintenance programmée","# 🛠️ Petite pause technique","# 🔧 {server} passe en maintenance","# ⚠️ Indisponibilité temporaire"],
+  intros:["@everyone Une maintenance est prévue sur **{server}** : certains services seront temporairement indisponibles.","@everyone On fait un peu de ménage technique sur {server}. Voici ce qu'il faut savoir.","@everyone Afin d'améliorer votre expérience, {server} entre en maintenance."],
+  head:"**Le planning**",
+  details:["**🕐 Début :** {ts}","**⏱️ Durée estimée :** [durée, ex. 2 heures]","**🚫 Impact :** [salons / bot / services concernés]","**✅ Retour prévu :** dès la fin des opérations"],
+  bullets:["Aucune donnée ne sera perdue","Le bot peut être hors ligne pendant l'opération","On vous tient au courant en temps réel dans [salon-statut]","Merci de ne pas relancer le staff pendant la maintenance"],
+  quotes:["> On revient très vite, en meilleure forme.","> Merci pour votre patience !"],
+  footers:["-# L'équipe technique de {server}.","-# En cas de souci après la maintenance, ouvrez un ticket."],
+  links:[["Suivre le statut","📡","statut"],["Ouvrir un ticket","🎫","ticket"]],
+  bots:[["Me prévenir au retour","🔔","prevenir_retour"],["Voir le statut","📡","statut_bot"]],
+  select:{ph:"Que veux-tu savoir ?",opts:[["Durée estimée","Combien de temps ça dure","⏱️"],["Services impactés","Ce qui sera indisponible","🚫"],["Être prévenu","Notification au retour","🔔"]]}},
+promotion:{name:"Promotion IA",subject:"la boutique",
+  titles:["# 🏷️ -{pct}% sur {s} !","# 🔥 Promo exceptionnelle : -{pct}%","# 🛍️ {S} en promotion","# 💸 -{pct}% pendant une durée limitée"],
+  intros:["C'est le moment ou jamais : **-{pct}%** sur {s}, uniquement pour la communauté {server}.","Notre boutique casse les prix : **-{pct}%** sur une sélection, jusqu'à épuisement des stocks.","Envie de te faire plaisir ? Profite de **-{pct}%** sur {s} dès maintenant."],
+  head:"**Les détails de l'offre**",
+  details:["**🏷️ Réduction :** -{pct}% avec le code `[CODE-PROMO]`","**⏰ Fin de l'offre :** {ts}","**🛍️ Où :** [lien de la boutique]","**📦 Stock :** limité, premiers arrivés premiers servis"],
+  bullets:["Code valable sur toute la sélection concernée","Non cumulable avec d'autres offres","Livraison soignée et retours simplifiés","Une question ? Le support répond dans [salon-boutique]"],
+  quotes:["> Les bonnes affaires n'attendent pas.","> Fais-toi plaisir, tu l'as bien mérité."],
+  footers:["-# Offre réservée aux membres de {server}.","-# Conditions complètes sur la boutique."],
+  links:[["Voir la boutique","🛍️","boutique"],["Utiliser le code promo","🏷️","promo"]],
+  bots:[["Copier le code","📋","copier_code"],["Me rappeler avant la fin","⏰","rappel_promo"]],
+  select:{ph:"Qu'est-ce qui t'intéresse ?",opts:[["Nouveautés","Les derniers arrivages","✨"],["Best-sellers","Les préférés de la communauté","🔥"],["Petits prix","Les bonnes affaires","💸"]]}},
+sondage:{name:"Sondage IA",subject:"le serveur",
+  titles:["# 📊 Sondage : votre avis compte !","# 🗳️ À vous de décider","# 📊 Question à la communauté","# 💬 On veut votre avis"],
+  intros:["{server}, on a besoin de vous : répondez à ce sondage pour nous aider à améliorer le serveur.","Votre avis façonne l'avenir de {server}. Deux clics, et c'est fait !","Petite question, grande importance : dites-nous ce que vous préférez."],
+  head:"**Comment ça marche**",
+  details:["**🗳️ Vote :** choisis ton option ci-dessous","**⏰ Clôture :** {ts}","**📢 Résultats :** annoncés dans [salon-annonces]"],
+  bullets:["Un seul vote par personne","Tu peux changer d'avis jusqu'à la clôture","Les résultats guideront nos prochaines décisions","Merci pour ta participation !"],
+  quotes:["> La communauté décide, on s'exécute.","> Chaque voix compte, vraiment."],
+  footers:["-# Sondage organisé par l'équipe de {server}.","-# Merci à toutes les personnes qui voteront."],
+  links:[["Voir les résultats en direct","📊","resultats"],["Proposer une idée","💡","idees"]],
+  bots:[["Voter","🗳️","voter"],["Voir les résultats","📊","resultats_bot"]],
+  select:{ph:"Fais ton choix…",opts:[["Option A","[description de l'option A]","🅰️"],["Option B","[description de l'option B]","🅱️"],["Option C","[description de l'option C]","©️"],["Sans avis","Je passe mon tour","🤷"]]}},
+presentation:{name:"Présentation IA",subject:"notre projet",
+  titles:["# ✨ Découvrez {s}","# 🌟 Présentation : {s}","# ✨ {S}, en quelques mots","# 👋 Bienvenue dans l'univers de {s}"],
+  intros:["Nous sommes fiers de vous présenter **{s}** : un projet né d'une passion, pensé pour la communauté.","{S}, c'est quoi ? Une idée simple, beaucoup de travail, et une envie : partager.","Laissez-nous vous présenter **{s}** et tout ce qu'il peut vous apporter."],
+  head:"**En résumé**",
+  details:["**🎯 Objectif :** [votre objectif en une phrase]","**👥 Pour qui :** [votre public]","**📅 Lancement :** {ts}"],
+  bullets:["Une expérience pensée pour être simple et agréable","Une communauté bienveillante et active","Des nouveautés régulières, annoncées ici même","Vos retours font évoluer le projet"],
+  quotes:["> « Le meilleur moment pour commencer, c'était hier. Le deuxième, c'est maintenant. »","> Rejoignez l'aventure dès aujourd'hui."],
+  footers:["-# Merci de votre soutien, il compte énormément.","-# L'équipe derrière {s}."],
+  links:[["Découvrir le projet","✨","projet"],["Notre site","🌐","site"],["Nous suivre","📱","reseaux"]],
+  bots:[["Je veux en savoir plus","👀","savoir_plus"],["Soutenir le projet","❤️","soutenir"]],
+  select:{ph:"Explorer le projet",opts:[["Le concept","L'idée de départ","💡"],["Les fonctionnalités","Ce que ça fait","⚙️"],["La communauté","Rejoindre les membres","👥"]]}},
+autre:{name:"Template IA",subject:"le serveur",
+  titles:["# ✨ {S}","# 📣 Message de {server}","# ✨ Quelque chose pour vous","# 💬 À lire, membres de {server}"],
+  intros:["Un message pour toute la communauté **{server}**, à lire jusqu'au bout.","On avait quelque chose à vous dire, alors le voici, simplement.","Petit point avec la communauté : voici l'essentiel."],
+  head:"**L'essentiel**",
+  details:["**📅 Date :** {ts}","**📍 Où :** sur {server}","**👥 Pour qui :** tous les membres"],
+  bullets:["Premier point à retenir : [à personnaliser]","Deuxième point : [à personnaliser]","Vos questions sont les bienvenues","Merci de faire partie de la communauté"],
+  quotes:["> Merci d'être là, tout simplement.","> La suite s'écrit avec vous."],
+  footers:["-# L'équipe de {server}.","-# À très vite dans les salons !"],
+  links:[["En savoir plus","📖","infos"],["Notre site","🌐","site"]],
+  bots:[["C'est noté","✅","note"],["Poser une question","❓","question"]],
+  select:{ph:"Que veux-tu faire ?",opts:[["En savoir plus","Les détails","📖"],["Poser une question","Le staff répond","❓"],["Partager","Faire passer le mot","🔁"]]}}
+}};
+
+AI_BANK.en={
+annonce:{name:"AI Announcement",subject:"our server",
+  titles:["# 📢 Big announcement","# 📢 {S}: the news you've been waiting for","# ✨ Something new on {server}","# 📣 Important announcement"],
+  intros:["@everyone We have **big news** to share with the whole community.","@everyone Things are moving on {server}, and we couldn't wait to tell you.","@everyone An announcement that will change your daily life on the server."],
+  head:"**What you need to know**",
+  details:["**📅 When?** {ts}","**📍 Where?** Right here, on {server}","**👥 For whom?** Every member, no exceptions"],
+  bullets:["A new chapter opens for the community","Your feedback was heard, promise","More details in the [announcements-channel]","Feel free to ask the staff your questions"],
+  quotes:["> “The best communities are the ones that evolve together.”","> Stay tuned: more is coming very soon."],
+  footers:["-# The {server} team thanks you for your loyalty.","-# Thanks to everyone who makes {server} alive."],
+  links:[["Read the full announcement","📖","announcement"],["Our website","🌐","site"],["Join the server","💬","join"]],
+  bots:[["Got it","✅","announcement_read"],["Remind me","🔔","announcement_reminder"]],
+  select:{ph:"What do you want to do next?",opts:[["Read the details","Everything about the announcement","📖"],["Ask a question","Staff will reply","❓"],["Share","Spread the word","🔁"]]}},
+bienvenue:{name:"AI Welcome",subject:"the server",
+  titles:["# 👋 Welcome to {server}!","# 👋 Welcome aboard!","# 🎉 A new member joins us!","# 👋 Hello and welcome!"],
+  intros:["Great to have you on **{server}**! Make yourself at home.","Welcome to the **{server}** family: we're glad to see you.","Just arrived on **{server}**? Perfect, you're in the right place."],
+  head:"**To get started**",
+  details:["**📜 Step 1:** read the rules in [rules-channel]","**🙋 Step 2:** introduce yourself in [introductions-channel]","**🎭 Step 3:** pick your roles in [roles-channel]"],
+  bullets:["An active community every single day","Regular events for every taste","Present and caring staff","Channels to chat about anything, no pressure"],
+  quotes:["> Everyone has a place here. Make yourself at home!","> A doubt, a question? Staff is here for you."],
+  footers:["-# Welcome again to {server}!","-# The {server} team wishes you a great start."],
+  links:[["Read the rules","📜","rules"],["Introduce yourself","🙋","introductions"],["Our website","🌐","site"]],
+  bots:[["Pick my roles","🎭","pick_roles"],["Say hello","👋","say_hello"]],
+  select:{ph:"Where do you want to start?",opts:[["Read the rules","2 minutes flat","📜"],["Introduce myself","Tell us who you are","🙋"],["Pick my roles","Customize your experience","🎭"]]}},
+regles:{name:"AI Rules",subject:"the server",
+  titles:["# 📜 {server} rules","# 📜 The rules, made simple","# ⚖️ Our community guidelines","# 📜 Before you start…"],
+  intros:["By staying on **{server}**, you agree to these rules. They exist so everyone has a good time.","A few simple rules to keep {server} pleasant for everyone.","Don't panic: it's short, clear, and applies to everyone."],
+  head:"**The essential rules**",
+  details:["**1. Respect first** — no insults, harassment or discrimination.","**2. No spam** — repetitive messages and excessive caps are forbidden.","**3. Appropriate content** — no NSFW or shocking content.","**4. Advertising** — no ads without staff permission."],
+  bullets:["Use the right channels for each topic","Avoid pinging everyone without a reason","Usernames and avatars must stay appropriate","In case of conflict, contact a moderator"],
+  quotes:["> Respecting others is the one rule that contains all the others.","> A healthy server is everyone's business."],
+  footers:["-# Any violation may lead to a warning, a mute or a ban.","-# Staff reserves the right to step in when needed."],
+  links:[["Full rulebook","📖","rulebook"],["Contact staff","🛡️","staff"]],
+  bots:[["I accept the rules","✅","accept_rules"],["Report a problem","🚨","report"]],
+  select:{ph:"A question about the rules?",opts:[["Report a member","Discreetly","🚨"],["Appeal a sanction","Open a ticket","⚖️"],["Ask staff","We reply fast","❓"]]}},
+evenement:{name:"AI Event",subject:"the event",
+  titles:["# 🎉 {S}: it's official!","# 🏆 Big {s} event","# 🎉 {S} night on {server}","# 🔥 {S} is coming to {server}"],
+  intros:["@everyone Get ready: a **{s}** event is landing on {server}, and it's going to be memorable.","@everyone We've prepared a **{s}** moment with great care. Save the date!","@everyone The next big rendezvous on {server} is a **{s}** event."],
+  head:"**Practical info**",
+  details:["**📅 Date:** {ts}","**📍 Where:** voice channel [event-channel] on {server}","**🎟️ Sign-up:** via the button below, limited spots","**🏆 Prize:** [reward to customize]"],
+  bullets:["Open to all levels, beginners welcome","Great vibes guaranteed, good mood required","Try to arrive 10 minutes early","Invite your friends, the more the merrier…"],
+  quotes:["> May the best win — and may everyone have fun.","> Spots go fast, don't wait!"],
+  footers:["-# Organized with love by the {server} team.","-# A question? Head to [questions-channel]."],
+  links:[["Sign up","✅","signup"],["See the schedule","🗓️","schedule"],["Event rules","📜","event-rules"]],
+  bots:[["I'm in","🎟️","join_event"],["Remind me","🔔","event_reminder"]],
+  select:{ph:"Your level?",opts:[["Beginner","Just discovering","🌱"],["Intermediate","I get by","⭐"],["Expert","Going for the win","🏆"]]}},
+giveaway:{name:"AI Giveaway",subject:"the prize",
+  titles:["# 🎁 GIVEAWAY: win {s}!","# 🎉 Contest: win {s}","# 🎁 {S} for one {server} member","# 🍀 Try your luck: {s}"],
+  intros:["@everyone To thank the community, we're giving away **{s}**! One winner, but everyone can try.","@everyone It's a gift: **{s}** is up for grabs on {server}. Entering takes ten seconds.","@everyone New giveaway on {server}: **{s}** is looking for its future owner."],
+  head:"**How to enter**",
+  details:["**1.** Click the enter button below","**2.** Stay a member of {server} until the draw","**⏰ Ends:** {ts}","**🏆 Prize:** {s}"],
+  bullets:["One winner drawn at random among entrants","The winner will be announced in [giveaway-channel]","48 hours to claim your prize after the announcement","Accounts created only for the contest are excluded"],
+  quotes:["> Good luck everyone — may fortune smile on you!","> Nothing ventured, nothing gained."],
+  footers:["-# Contest organized by {server}, no purchase necessary.","-# Discord neither sponsors nor organizes this contest."],
+  links:[["Contest rules","📜","giveaway-rules"],["Our other contests","🎁","giveaways"]],
+  bots:[["Enter the giveaway","🎉","enter_giveaway"],["See entrants","👥","entrants"]],
+  select:{ph:"What should we give away next?",opts:[["Nitro","The classic","💎"],["Exclusive role","Shine on the server","✨"],["Gift card","Spend it freely","🎫"]]}},
+recrutement:{name:"AI Recruitment",subject:"the team",
+  titles:["# 🛡️ {server} is recruiting!","# 📣 We're looking for new talent","# 🤝 Join the {server} team","# 🛡️ Staff recruitment open"],
+  intros:["{server} is growing, and we're looking for motivated people to join **{s}**. Could that be you?","Want to get involved in {server}? Applications for **{s}** are open.","We're strengthening **{s}**: if you love this community, now is the time to apply."],
+  head:"**Who we're looking for**",
+  details:["**🕐 Availability:** a few hours per week","**💬 Qualities:** patience, respect and listening skills","**📅 Deadline:** {ts}","**📝 Application:** via the form below"],
+  bullets:["Active member of {server} for at least a month","16 years old minimum [adjust as needed]","Able to stay calm in any situation","No experience required: we'll train you"],
+  quotes:["> Staff are members like everyone else, with a bit more responsibility.","> Your motivation matters more than your résumé."],
+  footers:["-# Every application gets an answer, positive or not.","-# Thanks to everyone who applies."],
+  links:[["Apply now","📝","application"],["Discover the roles","🛡️","staff-roles"]],
+  bots:[["Start my application","📝","application"],["Ask a question","❓","recruitment_question"]],
+  select:{ph:"Which role interests you?",opts:[["Moderator","Watch over the channels","🛡️"],["Event host","Bring the community to life","🎉"],["Support","Help the members","💬"]]}},
+partenariat:{name:"AI Partnership",subject:"our partner",
+  titles:["# 🤝 New partnership!","# 🤝 {server} × [Partner name]","# ✨ Teaming up with {s}","# 🤝 Welcome to our partner"],
+  intros:["We're proud to announce our partnership with **[Partner name]**! Two communities, one passion.","{server} joins forces with **[Partner name]** to bring you even more content and events.","Big news: **[Partner name]** becomes the official partner of {server}."],
+  head:"**What it means for you**",
+  details:["**🎁 Member perks:** [exclusive offer to customize]","**📅 Launch:** {ts}","**🔗 Their server:** [invite link]"],
+  bullets:["Cross-events between our two communities","Exclusive perks for members of both servers","Mutual visibility, with respect on both sides","Go say hello from us!"],
+  quotes:["> Together, we go further.","> Two communities, twice the good times."],
+  footers:["-# Partnership made in respect of both servers' rules.","-# Thanks to [Partner name] for their trust."],
+  links:[["Join our partner","🤝","partner"],["Their website","🌐","partner-site"]],
+  bots:[["Take me there","👀","see_partner"],["Thank you!","❤️","thanks_partnership"]],
+  select:{ph:"Discover our partner",opts:[["Their Discord server","Join the community","💬"],["Their socials","Follow their news","📱"],["Cross offers","Member perks","🎁"]]}},
+maintenance:{name:"AI Maintenance",subject:"the server",
+  titles:["# 🔧 Scheduled maintenance","# 🛠️ Short technical break","# 🔧 {server} goes into maintenance","# ⚠️ Temporary downtime"],
+  intros:["@everyone Maintenance is planned on **{server}**: some services will be temporarily unavailable.","@everyone We're doing some technical housekeeping on {server}. Here's what to know.","@everyone To improve your experience, {server} is entering maintenance."],
+  head:"**The schedule**",
+  details:["**🕐 Starts:** {ts}","**⏱️ Estimated duration:** [duration, e.g. 2 hours]","**🚫 Impact:** [channels / bot / services affected]","**✅ Back:** as soon as operations finish"],
+  bullets:["No data will be lost","The bot may be offline during the operation","Live updates in [status-channel]","Please don't ping staff during maintenance"],
+  quotes:["> We'll be back very soon, in better shape.","> Thanks for your patience!"],
+  footers:["-# The {server} technical team.","-# Any issue after maintenance? Open a ticket."],
+  links:[["Follow the status","📡","status"],["Open a ticket","🎫","ticket"]],
+  bots:[["Notify me when back","🔔","notify_back"],["See status","📡","status_bot"]],
+  select:{ph:"What do you want to know?",opts:[["Estimated duration","How long it takes","⏱️"],["Affected services","What will be unavailable","🚫"],["Get notified","Ping when it's back","🔔"]]}},
+promotion:{name:"AI Promotion",subject:"the shop",
+  titles:["# 🏷️ -{pct}% on {s}!","# 🔥 Special offer: -{pct}%","# 🛍️ {S} on sale","# 💸 -{pct}% for a limited time"],
+  intros:["Now or never: **-{pct}%** on {s}, exclusively for the {server} community.","Our shop is slashing prices: **-{pct}%** on a selection, while stocks last.","Want to treat yourself? Enjoy **-{pct}%** on {s} right now."],
+  head:"**Offer details**",
+  details:["**🏷️ Discount:** -{pct}% with code `[PROMO-CODE]`","**⏰ Offer ends:** {ts}","**🛍️ Where:** [shop link]","**📦 Stock:** limited, first come first served"],
+  bullets:["Code valid on the whole selection","Cannot be combined with other offers","Careful delivery and easy returns","A question? Support replies in [shop-channel]"],
+  quotes:["> Good deals don't wait.","> Treat yourself, you've earned it."],
+  footers:["-# Offer reserved for {server} members.","-# Full terms on the shop."],
+  links:[["Visit the shop","🛍️","shop"],["Use the promo code","🏷️","promo"]],
+  bots:[["Copy the code","📋","copy_code"],["Remind me before it ends","⏰","promo_reminder"]],
+  select:{ph:"What are you into?",opts:[["New arrivals","The latest drops","✨"],["Best sellers","Community favorites","🔥"],["Budget picks","The best deals","💸"]]}},
+sondage:{name:"AI Poll",subject:"the server",
+  titles:["# 📊 Poll: your opinion matters!","# 🗳️ You decide","# 📊 Question for the community","# 💬 We want your opinion"],
+  intros:["{server}, we need you: answer this poll to help us improve the server.","Your opinion shapes the future of {server}. Two clicks and you're done!","Small question, big importance: tell us what you prefer."],
+  head:"**How it works**",
+  details:["**🗳️ Vote:** pick your option below","**⏰ Closes:** {ts}","**📢 Results:** announced in [announcements-channel]"],
+  bullets:["One vote per person","You can change your mind until closing","Results will guide our next decisions","Thanks for taking part!"],
+  quotes:["> The community decides, we deliver.","> Every voice counts, truly."],
+  footers:["-# Poll organized by the {server} team.","-# Thanks to everyone who votes."],
+  links:[["Live results","📊","results"],["Suggest an idea","💡","ideas"]],
+  bots:[["Vote","🗳️","vote"],["See results","📊","results_bot"]],
+  select:{ph:"Make your choice…",opts:[["Option A","[option A description]","🅰️"],["Option B","[option B description]","🅱️"],["Option C","[option C description]","©️"],["No opinion","I'll pass","🤷"]]}},
+presentation:{name:"AI Showcase",subject:"our project",
+  titles:["# ✨ Discover {s}","# 🌟 Introducing: {s}","# ✨ {S}, in a few words","# 👋 Welcome to the world of {s}"],
+  intros:["We're proud to present **{s}**: a project born from passion, made for the community.","What is {s}? A simple idea, a lot of work, and one desire: to share.","Let us introduce **{s}** and everything it can bring you."],
+  head:"**In short**",
+  details:["**🎯 Goal:** [your goal in one sentence]","**👥 For whom:** [your audience]","**📅 Launch:** {ts}"],
+  bullets:["An experience designed to be simple and pleasant","A kind and active community","Regular updates, announced right here","Your feedback shapes the project"],
+  quotes:["> “The best time to start was yesterday. The second best is now.”","> Join the adventure today."],
+  footers:["-# Thanks for your support, it means a lot.","-# The team behind {s}."],
+  links:[["Discover the project","✨","project"],["Our website","🌐","site"],["Follow us","📱","socials"]],
+  bots:[["Tell me more","👀","tell_more"],["Support the project","❤️","support"]],
+  select:{ph:"Explore the project",opts:[["The concept","The original idea","💡"],["Features","What it does","⚙️"],["Community","Join the members","👥"]]}},
+autre:{name:"AI Template",subject:"the server",
+  titles:["# ✨ {S}","# 📣 A message from {server}","# ✨ Something for you","# 💬 Please read, {server} members"],
+  intros:["A message for the whole **{server}** community, worth reading to the end.","We had something to tell you, so here it is, simply.","A quick update with the community: here's the essential."],
+  head:"**The essential**",
+  details:["**📅 Date:** {ts}","**📍 Where:** on {server}","**👥 For whom:** all members"],
+  bullets:["First takeaway: [to customize]","Second point: [to customize]","Your questions are welcome","Thanks for being part of the community"],
+  quotes:["> Thanks for being here, simply.","> The rest is written with you."],
+  footers:["-# The {server} team.","-# See you soon in the channels!"],
+  links:[["Learn more","📖","info"],["Our website","🌐","site"]],
+  bots:[["Noted","✅","noted"],["Ask a question","❓","question"]],
+  select:{ph:"What do you want to do?",opts:[["Learn more","The details","📖"],["Ask a question","Staff replies","❓"],["Share","Spread the word","🔁"]]}}
+};
+
+function aiFill(str,ctx){
+  let s=String(str);
+  s=s.replace(/\{S\}/g,ctx.subjectCap).replace(/\{s\}/g,ctx.subject)
+     .replace(/\{server\}/g,ctx.server).replace(/\{pct\}/g,ctx.pct)
+     .replace(/\{ts\}/g,"<t:"+ctx.ts+":F> (<t:"+ctx.ts+":R>)");
+  if(ctx.reward)s=s.replace(/\[(?:récompense|reward)[^\]]*\]/gi,ctx.reward);
+  if(ctx.link)s=s.replace(/\[(?:lien|link)[^\]]*\]/gi,ctx.link);
+  return s;
+}
+function aiStripMd(s){return String(s||"").replace(/^#+\s*/,"").replace(/[*_`>]/g,"")
+  .replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/\s+/g," ").trim();}
+function aiBannerDataUrl(o){
+  const cv=document.createElement("canvas");cv.width=o.w;cv.height=o.h;
+  const x=cv.getContext("2d"),rng=aiRng(o.seed);
+  const dark=o.style==="gothic"?"#0b0714":o.style==="minimal"?"#232428":o.style==="pastel"?"#3b2f4a":"#141428";
+  const g=x.createLinearGradient(0,0,o.w,o.h);
+  g.addColorStop(0,dark);g.addColorStop(.55,o.accent);g.addColorStop(1,dark);
+  x.fillStyle=g;x.fillRect(0,0,o.w,o.h);
+  const variant=Math.floor(rng()*4);
+  x.save();
+  if(variant===0){ /* halos */
+    for(let i=0;i<7;i++){const r=o.w*(.12+rng()*.3),cx=rng()*o.w,cy=rng()*o.h;
+      const rg=x.createRadialGradient(cx,cy,0,cx,cy,r);
+      rg.addColorStop(0,"rgba(255,255,255,"+(.10+rng()*.16)+")");rg.addColorStop(1,"rgba(255,255,255,0)");
+      x.fillStyle=rg;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();}
+  }else if(variant===1){ /* anneaux */
+    x.lineWidth=Math.max(3,o.w*.006);
+    for(let i=0;i<6;i++){x.strokeStyle="rgba(255,255,255,"+(.08+rng()*.2)+")";
+      x.beginPath();x.arc(rng()*o.w,rng()*o.h,o.w*(.08+rng()*.28),0,7);x.stroke();}
+  }else if(variant===2){ /* diagonales */
+    x.translate(o.w/2,o.h/2);x.rotate(-.5);
+    for(let i=-8;i<9;i++){x.fillStyle="rgba(255,255,255,"+(i%2?.05:.11)+")";
+      x.fillRect(i*o.w*.09,-o.h,o.w*.045,o.h*2);}
+  }else{ /* grille de points */
+    const step=o.w/22;x.fillStyle="rgba(255,255,255,.20)";
+    for(let i=1;i<22;i++)for(let j=1;j<Math.round(22*o.h/o.w);j++){
+      x.beginPath();x.arc(i*step,j*step,Math.max(2,o.w*.0035),0,7);x.fill();}
+  }
+  x.restore();
+  const shade=x.createLinearGradient(0,o.h*.35,0,o.h);
+  shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(1,"rgba(0,0,0,.55)");
+  x.fillStyle=shade;x.fillRect(0,0,o.w,o.h);
+  x.fillStyle=o.accent;x.fillRect(0,o.h-Math.max(6,o.h*.016),o.w,Math.max(6,o.h*.016));
+  const pad=o.w*.07,maxW=o.w-pad*2;
+  x.textAlign="left";x.textBaseline="alphabetic";
+  if(o.deco){x.font="700 "+Math.round(o.h*.11)+"px sans-serif";x.fillStyle="rgba(255,255,255,.85)";
+    x.fillText(o.deco,pad,o.h*.24);}
+  const title=aiStripMd(o.title)||"Discord";
+  let size=o.h*(o.w>o.h?.16:.13);
+  const wrap=fs=>{x.font="800 "+fs+"px 'Bricolage Grotesque','Segoe UI',sans-serif";
+    const words=title.split(" "),lines=[];let cur="";
+    for(const w of words){const test=cur?cur+" "+w:w;
+      if(x.measureText(test).width>maxW&&cur){lines.push(cur);cur=w;}else cur=test;}
+    if(cur)lines.push(cur);return lines;};
+  let lines=wrap(size);
+  while(lines.length>3&&size>o.h*.06){size*=.88;lines=wrap(size);}
+  lines=lines.slice(0,3);
+  x.font="800 "+size+"px 'Bricolage Grotesque','Segoe UI',sans-serif";
+  x.fillStyle="#ffffff";x.shadowColor="rgba(0,0,0,.45)";x.shadowBlur=o.h*.02;x.shadowOffsetY=3;
+  const lh=size*1.12;let y=o.h*.88-(lines.length-1)*lh-(o.server?o.h*.09:0);
+  for(const ln of lines){x.fillText(ln,pad,y);y+=lh;}
+  x.shadowBlur=0;x.shadowOffsetY=0;
+  if(o.server){x.font="600 "+Math.round(o.h*.055)+"px 'Instrument Sans','Segoe UI',sans-serif";
+    x.fillStyle="rgba(255,255,255,.88)";x.fillText(aiStripMd(o.server),pad,o.h*.93);}
+  return cv.toDataURL("image/jpeg",.87);
+}
+function aiPollinationsUrl(prompt,w,h,seed){
+  return "https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt)
+    +"?width="+w+"&height="+h+"&seed="+seed;
+}
+function aiImagePrompt(opts,subject){
+  const styleWords={gaming:"gaming esports",neon:"neon cyberpunk glow",minimal:"minimal clean",
+    pro:"professional corporate",gothic:"dark gothic moody",pastel:"soft pastel kawaii",
+    retro:"retro arcade pixel art",nature:"lush nature forest"};
+  const toneWords={fun:"playful fun",serious:"serious trustworthy",hype:"epic hype energetic",
+    classy:"elegant classy premium",mysterious:"mysterious shadowy"};
+  return (subject||"Discord community")+" Discord server banner illustration, "
+    +(styleWords[opts.style]||"gaming")+" style, "+(toneWords[opts.tone]||"fun")+" mood, "
+    +"accent color "+opts.accent+", vibrant digital art, wide composition, no text, no letters";
+}
+/* Compose un template complet. opts résolu (type/style/tone concrets). */
+function aiCompose(opts,seedInt,variant,imageSeed){
+  const rng=aiRng(seedInt);
+  const bank=(AI_BANK[opts.contentLang]||AI_BANK.fr)[opts.type]||AI_BANK[opts.contentLang].autre;
+  const inf=opts.infos||{};
+  const subject=(opts.type==="giveaway"&&inf.reward)?inf.reward:(opts.subject||bank.subject);
+  const ctx={subject,subjectCap:subject.charAt(0).toUpperCase()+subject.slice(1),
+    server:inf.server||(opts.contentLang==="fr"?"[Nom du serveur]":"[Server name]"),
+    pct:opts.pct||"30",ts:opts.ts,reward:inf.reward||"",link:inf.link||""};
+  const F=s=>aiFill(s,ctx);
+  const styleDef=AI_STYLE_DEF[opts.style]||AI_STYLE_DEF.gaming;
+  const accent=opts.accent;
+  const toneDef=(AI_TONE_DEF[opts.contentLang]||AI_TONE_DEF.fr)[opts.tone]||AI_TONE_DEF.fr.fun;
+  let title=inf.title?("# "+inf.title.replace(/^#+\s*/,"")):F(aiPick(rng,bank.titles));
+  if(styleDef.deco&&opts.style!=="minimal"&&opts.style!=="pro"&&rng()<.6&&!inf.title)
+    title=title.replace(/^#\s*/,"# "+styleDef.deco+" ");
+  const intro=F(aiPick(rng,bank.intros));
+  const opener=opts.density!=="light"&&rng()<.75?aiPick(rng,toneDef.open):"";
+  const details=bank.details.map(F);
+  if(inf.places)details.push(opts.contentLang==="fr"
+    ?"**🎟️ Places :** "+inf.places:"**🎟️ Spots:** "+inf.places);
+  const bulletCount=opts.density==="light"?0:opts.density==="rich"?4:3;
+  const bullets=aiPickN(rng,bank.bullets,bulletCount).map(F);
+  const quote=opts.density==="rich"||(opts.density==="balanced"&&rng()<.5)?F(aiPick(rng,bank.quotes)):"";
+  const footer=F(aiPick(rng,bank.footers));
+  const closer=opts.density==="rich"&&rng()<.6?aiPick(rng,toneDef.close):"";
+  /* images */
+  const attachments=[];let galleryItems=[],thumbUrl="";
+  const imgTitle=aiStripMd(title),imgServer=inf.server||"";
+  const mkBanner=(w,h,i,suffix)=>{
+    const fn="blocforge-"+suffix+"-"+(seedInt>>>0).toString(36)+"-"+imageSeed+"-"+i+".jpg";
+    attachments.push({filename:fn,dataUrl:aiBannerDataUrl({w,h,seed:seedInt+imageSeed*7919+i*104729,
+      style:opts.style,accent,title:imgTitle,server:imgServer,deco:styleDef.deco})});
+    return "attachment://"+fn;
+  };
+  if(opts.imageMode==="banner"){
+    galleryItems=[mkBanner(1200,675,0,"banner"),mkBanner(1200,675,1,"banner")]
+      .map(u=>({url:u,description:imgTitle,spoiler:false}));
+    thumbUrl=mkBanner(600,600,2,"thumb");
+  }else if(opts.imageMode==="ai"){
+    const p=opts.imagePrompt||aiImagePrompt(opts,subject);
+    const base=(seedInt%100000)+imageSeed*1000;
+    galleryItems=[0,1].map(i=>({url:aiPollinationsUrl(p,1200,675,base+i),description:imgTitle,spoiler:false}));
+    thumbUrl=aiPollinationsUrl(p,600,600,base+2);
+  }else if(opts.imageMode==="urls"){
+    const urls=(opts.imageUrls||[]).filter(u=>isUrl(u));
+    galleryItems=urls.slice(0,2).map(u=>({url:u,description:imgTitle,spoiler:false}));
+    thumbUrl=urls[0]||"";
+  }
+  const hasGallery=opts.elements.gallery&&galleryItems.length>0;
+  const hasThumb=!!thumbUrl;
+  /* boutons */
+  const linkBtns=opts.elements.link?aiPickN(rng,bank.links,opts.density==="light"?1:2)
+    .map((b,i)=>({style:5,label:b[0],emoji:b[1],custom_id:"",
+      url:(i===0&&inf.link&&isUrl(inf.link))?inf.link:"https://example.com/"+b[2],disabled:false})):[];
+  const botBtns=opts.elements.bot?aiPickN(rng,bank.bots,opts.density==="rich"?2:1)
+    .map(b=>({style:aiPick(rng,[1,3,2]),label:b[0],emoji:b[1],custom_id:b[2],url:"",disabled:false})):[];
+  const buttons=linkBtns.concat(botBtns).slice(0,5);
+  const sep=(large)=>({type:"separator",divider:true,spacing:large?2:1});
+  const txt=c=>({type:"text",content:c});
+  const children=[];
+  const layout=variant%3;
+  if(layout===0&&hasThumb){
+    children.push({type:"section",texts:[title,(opener?opener+"\n":"")+intro],
+      acc:"thumbnail",thumbUrl,thumbDesc:imgTitle,thumbSpoiler:false,button:blankButton(5)});
+  }else{
+    children.push(txt(title+"\n"+(opener?opener+"\n":"")+intro));
+  }
+  if(opts.elements.sep)children.push(sep(layout===2));
+  if(layout===1&&hasGallery)children.push({type:"gallery",items:galleryItems});
+  let detailText=bank.head+"\n"+details.join("\n");
+  if(bullets.length)detailText+="\n\n"+bullets.map(b=>"- "+b).join("\n");
+  if(layout===2&&hasThumb&&opts.density!=="light"){
+    children.push({type:"section",texts:[detailText],acc:"thumbnail",thumbUrl,
+      thumbDesc:imgTitle,thumbSpoiler:false,button:blankButton(5)});
+  }else children.push(txt(detailText));
+  if(layout!==1&&hasGallery)children.push({type:"gallery",items:galleryItems});
+  if(quote)children.push(txt(quote));
+  if(opts.elements.sep&&(buttons.length||opts.elements.select))children.push(sep(false));
+  if(buttons.length)children.push({type:"actionrow",kind:"buttons",buttons,select:blankSelect()});
+  if(opts.elements.select){
+    children.push({type:"actionrow",kind:"select",buttons:[blankButton(5)],
+      select:{type:3,custom_id:"ai_"+opts.type+"_choix",placeholder:bank.select.ph,min:1,max:1,
+        options:bank.select.opts.map((o,i)=>({label:o[0],value:"option_"+(i+1),
+          description:o[1],emoji:o[2],isDefault:false}))}});
+  }
+  children.push(txt((closer?closer+"\n":"")+footer));
+  const blocks=[{type:"container",accent,accentOn:true,spoiler:false,children}];
+  if(opts.density==="rich"&&rng()<.45){
+    blocks.push({type:"container",accent,accentOn:true,spoiler:false,
+      children:[txt(F(aiPick(rng,bank.quotes))+"\n"+footer)]});
+    children.pop();
+  }
+  const compState={username:inf.server||"",avatar_url:"",blocks,attachments};
+  /* garde-fou limites Discord */
+  while(countComponents(blocks)>40&&children.length>3)children.splice(children.length-2,1);
+  return{name:bank.name+(subject&&opts.subject?" — "+subject:""),state:compState};
+}
+function aiEncodeSeed(payload){
+  const bytes=te.encode(JSON.stringify(payload));
+  return "BF1."+bytesToB64(bytes).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function aiDecodeSeed(str){
+  const m=/^BF1\.([A-Za-z0-9_-]+)$/.exec(String(str||"").trim());
+  if(!m)throw new Error("seed");
+  let b64=m[1].replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4)b64+="=";
+  const obj=JSON.parse(td.decode(b64ToBytes(b64)));
+  if(!obj||obj.v!==1||!obj.opts)throw new Error("seed");
+  return obj;
+}
+
+/* ---------- Parcours guidé Templates IA ---------- */
+const AI_SETTINGS_KEY="blocforge-ai-settings";
+let aiWiz={step:1,prompt:"",type:"auto",style:"auto",tone:"auto",density:"balanced",
+  contentLang:"auto",accentAuto:true,accent:"#a855f7",
+  elements:{gallery:true,link:true,bot:false,select:false,sep:true},
+  infos:{title:"",server:"",date:"",link:"",reward:"",places:""},
+  imageMode:"banner",imagePrompt:"",imagePromptDirty:false,imageUrls:["",""]};
+let aiProposals=[],aiLastBase=null,aiUndoState=null;
+const AI_STYLE_GRAD={gaming:"linear-gradient(120deg,#5865f2,#eb459e)",neon:"linear-gradient(120deg,#00e5ff,#ff2ea6)",
+  minimal:"linear-gradient(120deg,#4e5058,#949ba4)",pro:"linear-gradient(120deg,#2f6fed,#1f8a70)",
+  gothic:"linear-gradient(120deg,#1a0b2e,#7c3aed)",pastel:"linear-gradient(120deg,#f9a8d4,#a5b4fc)",
+  retro:"linear-gradient(120deg,#f59e0b,#ef4444)",nature:"linear-gradient(120deg,#2e7d32,#57f287)"};
+function aiSaveSettings(){try{localStorage.setItem(AI_SETTINGS_KEY,JSON.stringify(aiWiz));}catch(e){}}
+function aiLoadSettings(){
+  try{const s=JSON.parse(localStorage.getItem(AI_SETTINGS_KEY)||"null");
+    if(s&&typeof s==="object"){aiWiz=Object.assign(aiWiz,s);
+      aiWiz.elements=Object.assign({gallery:true,link:true,bot:false,select:false,sep:true},s.elements||{});
+      aiWiz.infos=Object.assign({title:"",server:"",date:"",link:"",reward:"",places:""},s.infos||{});
+      aiWiz.step=1;}
+  }catch(e){}
+}
+function aiResolvedType(){return aiWiz.type!=="auto"?aiWiz.type:(aiInfer(aiWiz.prompt).type||"annonce");}
+function aiBaseOpts(){
+  const inf=aiInfer(aiWiz.prompt);
+  const type=aiWiz.type!=="auto"?aiWiz.type:(inf.type||"annonce");
+  const style=aiWiz.style!=="auto"?aiWiz.style:(inf.style||"gaming");
+  const tone=aiWiz.tone!=="auto"?aiWiz.tone:(inf.tone||"fun");
+  const infos=Object.assign({},aiWiz.infos);
+  let ts=aiDefaultTs(aiWiz.prompt);
+  if(infos.date){const d=new Date(infos.date);if(!isNaN(d))ts=Math.floor(d.getTime()/1000);}
+  const opts={type,style,tone,density:aiWiz.density,
+    contentLang:aiWiz.contentLang==="auto"?lang:aiWiz.contentLang,
+    accent:aiWiz.accent,accentAuto:aiWiz.accentAuto,
+    elements:Object.assign({},aiWiz.elements),infos,
+    imageMode:aiWiz.imageMode,imagePrompt:aiWiz.imagePrompt,
+    imageUrls:aiWiz.imageUrls.slice(),subject:inf.subject,pct:inf.pct,ts,
+    prompt:aiWiz.prompt};
+  if(opts.imageMode==="ai"&&!opts.imagePrompt)
+    opts.imagePrompt=aiImagePrompt(Object.assign({},opts,{accent:aiWiz.accent}),inf.subject);
+  return opts;
+}
+function aiMakeProposal(base,seedInt,variant,imageSeed){
+  const opts=clone(base);
+  if(opts.accentAuto){
+    const pal=(AI_STYLE_DEF[opts.style]||AI_STYLE_DEF.gaming).colors;
+    opts.accent=pal[Math.abs(seedInt+variant*2)%pal.length];
+  }
+  const made=aiCompose(opts,seedInt,variant,imageSeed||0);
+  return{name:made.name,state:made.state,opts,seedInt,variant,imageSeed:imageSeed||0};
+}
+function aiGenerate3(){
+  const base=aiBaseOpts();aiLastBase=base;
+  const seeds=new Set();aiProposals=[];
+  for(let i=0;i<3;i++){
+    let s;do{s=Math.floor(Math.random()*2147483647);}while(seeds.has(s));
+    seeds.add(s);aiProposals.push(aiMakeProposal(base,s,i,0));
+  }
+  aiRenderResults();
+  const r=$("#aiResults");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),60);
+}
+function aiResolveImg(url,atts){
+  if(typeof url==="string"&&url.indexOf("attachment://")===0){
+    const fn=url.slice(13);const a=(atts||[]).find(x=>x.filename===fn);
+    return a?a.dataUrl:"";
+  }
+  return isUrl(url)?url:"";
+}
+function aiMiniBlock(b,atts){
+  switch(b.type){
+    case "text":return md(b.content);
+    case "separator":return '<hr class="sep'+(b.divider?"":" invisible")+(+b.spacing===2?" large":"")+'">';
+    case "container":{
+      const style=b.accentOn&&/^#[0-9a-fA-F]{6}$/.test(b.accent)?' style="border-left-color:'+b.accent+'"':"";
+      return '<div class="v2container"'+style+'><div class="pv-list">'
+        +b.children.map(ch=>aiMiniBlock(ch,atts)).join("")+"</div></div>";}
+    case "section":{
+      let acc="";
+      if(b.acc==="thumbnail"){const src=aiResolveImg(b.thumbUrl,atts);
+        acc=src?'<img class="v2thumb" src="'+esc(src)+'" alt="'+esc(b.thumbDesc||"")+'" data-ai-img loading="lazy">':"";}
+      else acc=aiMiniButton(b.button);
+      return '<div class="v2section"><div class="texts">'+b.texts.map(tx=>md(tx)).join("")+"</div>"+acc+"</div>";}
+    case "gallery":{
+      const n=b.items.length,cls=n===1?"g1":n===2?"g2":n===3?"g3":n===4?"g4":"gx";
+      return '<div class="gallery '+cls+'">'+b.items.map(it=>{
+        const src=aiResolveImg(it.url,atts);
+        return '<div class="cell">'+(src?'<img src="'+esc(src)+'" alt="'+esc(it.description||"")+'" data-ai-img loading="lazy">':"")+"</div>";
+      }).join("")+"</div>";}
+    case "actionrow":{
+      if(b.kind==="select")return '<div class="selectfake"><span>'+esc(b.select.placeholder||"")+'</span><span aria-hidden="true">▾</span></div>';
+      return '<div class="btnrow">'+b.buttons.map(aiMiniButton).join("")+"</div>";}
+    case "file":return '<div class="filechip"><span class="fic">📄</span><div>'+esc(b.filename)+"</div></div>";
+  }
+  return "";
+}
+function aiMiniButton(b){
+  const emoji=(b.emoji&&!/^</.test(b.emoji)?esc(b.emoji)+" ":"");
+  return '<span class="dbtn s'+b.style+'">'+emoji+esc(b.label||"")
+    +(+b.style===5?' <span aria-hidden="true">↗</span>':"")
+    +(+b.style!==5?' <span class="badge bot">'+esc(t("botOnly"))+"</span>":"")+"</span>";
+}
+function aiProposalSeed(p){
+  return aiEncodeSeed({v:1,opts:p.opts,seedInt:p.seedInt,variant:p.variant,imageSeed:p.imageSeed});
+}
+function aiRenderResults(){
+  const el=$("#aiResults");if(!el)return;
+  if(!aiProposals.length){
+    el.innerHTML='<div class="ai-empty">'+esc(t("aiResultsEmpty"))+"</div>";return;
+  }
+  el.innerHTML='<div class="ai-results-head"><h3>'+esc(t("aiResultsTitle"))+"</h3>"
+    +'<button class="btn secondary small" type="button" data-ai-again>'+esc(t("aiAgain3"))+"</button></div>"
+    +'<div class="ai-results">'
+    +aiProposals.map((p,i)=>{
+      const seed=aiProposalSeed(p);
+      const isAi=p.opts.imageMode==="ai",isBanner=p.opts.imageMode==="banner";
+      return '<article class="ai-card" data-ai-card="'+i+'">'
+        +'<div class="ai-card-head"><h3>'+esc(t("aiProposal",{n:i+1}))+" · "+esc(p.name)+"</h3>"
+        +'<span class="ai-seed"><code title="'+esc(seed)+'">'+esc(seed)+"</code>"
+        +'<button class="iconbtn" type="button" data-ai-copy="'+i+'" title="'+esc(t("aiCopySeed"))+'" aria-label="'+esc(t("aiCopySeed"))+'">⧉</button></span></div>'
+        +'<div class="ai-mini"><div class="v2">'
+        +p.state.blocks.map(b=>aiMiniBlock(b,p.state.attachments)).join("")+"</div></div>"
+        +(isAi?'<div class="ai-img-status" data-ai-status><span class="ai-spinner" aria-hidden="true"></span><span>'+esc(t("aiImgLoading"))+'</span>'
+          +'<button class="chip" type="button" data-ai-fallback="'+i+'">'+esc(t("aiImgFallback"))+"</button></div>":"")
+        +'<div class="ai-card-actions">'
+        +'<button class="btn" type="button" data-ai-use="'+i+'">'+esc(t("aiUse"))+"</button>"
+        +'<button class="btn secondary" type="button" data-ai-save="'+i+'">'+esc(t("aiSave"))+"</button>"
+        +((isBanner||isAi)?'<button class="btn secondary" type="button" data-ai-download="'+i+'">'+esc(t("aiDownloadImg"))+"</button>":"")
+        +"</div>"
+        +'<div class="ai-refine"><span class="ai-refine-label">'+esc(t("aiRefine"))+"</span>"
+        +'<button class="chip" type="button" data-ai-refine="fun" data-i="'+i+'">'+esc(t("aiRefineFun"))+"</button>"
+        +'<button class="chip" type="button" data-ai-refine="clean" data-i="'+i+'">'+esc(t("aiRefineClean"))+"</button>"
+        +'<button class="chip" type="button" data-ai-refine="color" data-i="'+i+'">'+esc(t("aiRefineColor"))+"</button>"
+        +((isBanner||isAi)?'<button class="chip" type="button" data-ai-refine="image" data-i="'+i+'">'+esc(t("aiRefineImage"))+"</button>":"")
+        +"</div></article>";
+    }).join("")+"</div>";
+  /* état de chargement des images IA (sans bloquer l'affichage) */
+  el.querySelectorAll("[data-ai-card]").forEach(card=>{
+    const p=aiProposals[+card.getAttribute("data-ai-card")];
+    if(!p||p.opts.imageMode!=="ai")return;
+    const imgs=card.querySelectorAll("img[data-ai-img]");
+    const status=card.querySelector("[data-ai-status]");
+    if(!imgs.length||!status)return;
+    let done=0,failed=false;
+    const update=()=>{
+      if(failed){status.innerHTML="<span>⚠️ "+esc(t("aiImgError"))+"</span>"
+        +'<button class="chip" type="button" data-ai-fallback="'+card.getAttribute("data-ai-card")+'">'+esc(t("aiImgFallback"))+"</button>";}
+      else if(done>=imgs.length){status.innerHTML="<span>✓ "+esc(t("aiImgReady"))+"</span>";}
+    };
+    imgs.forEach(img=>{
+      if(img.complete&&img.naturalWidth){done++;update();}
+      else{
+        img.addEventListener("load",()=>{done++;update();});
+        img.addEventListener("error",()=>{failed=true;update();});
+      }
+    });
+  });
+}
+function aiUseProposal(i){
+  const p=aiProposals[i];if(!p)return;
+  aiUndoState={name:compName,created:compCreated,state:cleanState(state),
+    libId:currentLibId,baseline:baselineSnapshot};
+  applyComposition(p.name,new Date().toISOString(),clone(p.state),null);
+  baselineSnapshot=null;scheduleAutosave();
+  setDrawer(null);
+  const bar=$("#aiUndoBar");if(bar)bar.classList.add("show");
+  toast(t("aiUsed"));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function aiSaveProposal(i){
+  const p=aiProposals[i];if(!p)return;
+  const lib=loadLibrary(),now=new Date().toISOString();
+  lib.push({id:"e"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+    name:p.name,created:now,modified:now,state:cleanState(clone(p.state))});
+  if(saveLibrary(lib)){renderLibrary();toast(t("aiSaved",{name:p.name}));}
+}
+function aiRefine(i,kind){
+  const p=aiProposals[i];if(!p)return;
+  const base=clone(p.opts);let imageSeed=p.imageSeed;
+  if(kind==="fun"){base.tone="fun";}
+  if(kind==="clean"){base.density="light";}
+  if(kind==="color"){
+    const pal=(AI_STYLE_DEF[base.style]||AI_STYLE_DEF.gaming).colors;
+    const others=pal.filter(c=>c!==p.opts.accent);
+    base.accentAuto=false;base.accent=others[Math.floor(Math.random()*others.length)]||base.accent;
+  }
+  if(kind==="image"){imageSeed=p.imageSeed+1;}
+  const seedInt=(kind==="image")?p.seedInt:Math.floor(Math.random()*2147483647);
+  aiProposals[i]=aiMakeProposal(base,seedInt,p.variant,imageSeed);
+  aiRenderResults();
+}
+function aiFallbackBanner(i){
+  const p=aiProposals[i];if(!p)return;
+  const base=clone(p.opts);base.imageMode="banner";
+  aiProposals[i]=aiMakeProposal(base,p.seedInt,p.variant,p.imageSeed+1);
+  aiRenderResults();
+}
+function aiDownloadImage(i){
+  const p=aiProposals[i];if(!p)return;
+  const att=(p.state.attachments||[])[0];
+  const a=document.createElement("a");
+  if(att){a.href=att.dataUrl;a.download=att.filename;}
+  else{
+    const gal=JSON.stringify(p.state.blocks).match(/https:\/\/image\.pollinations\.ai\/[^"]+/);
+    if(!gal)return;a.href=gal[0];a.target="_blank";a.rel="noopener";
+  }
+  document.body.appendChild(a);a.click();a.remove();
+}
+/* ----- rendu du parcours ----- */
+function aiChipGroup(el,items,current,attr,styleFn){
+  if(!el)return;
+  el.innerHTML=items.map(it=>'<button class="chip'+(styleFn?" style-chip":"")+'" type="button" '
+    +attr+'="'+it[0]+'" aria-pressed="'+(current===it[0]?"true":"false")+'"'
+    +(styleFn?' style="background:'+styleFn(it[0])+'"':"")+">"+esc(it[1])+"</button>").join("");
+}
+function aiRenderChips(){
+  aiChipGroup($("#aiTypeChips"),
+    [["auto",t("aiAuto")]].concat(AI_TYPES.map(k=>[k,t("aiType_"+k)])),aiWiz.type,"data-ai-type");
+  aiChipGroup($("#aiStyleChips"),
+    [["auto",t("aiAuto")]].concat(AI_STYLES.map(k=>[k,t("aiStyle_"+k)])),aiWiz.style,"data-ai-style",
+    k=>AI_STYLE_GRAD[k]||"var(--bg4)");
+  aiChipGroup($("#aiToneChips"),
+    [["auto",t("aiAuto")]].concat(AI_TONES.map(k=>[k,t("aiTone_"+k)])),aiWiz.tone,"data-ai-tone");
+  aiChipGroup($("#aiDensityChips"),
+    [["light",t("aiDensity_light")],["balanced",t("aiDensity_balanced")],["rich",t("aiDensity_rich")]],
+    aiWiz.density,"data-ai-density");
+  const modes=[["none","aiImgNone","aiImgNoneDesc"],["banner","aiImgBanner","aiImgBannerDesc"],
+    ["ai","aiImgAi","aiImgAiDesc"],["urls","aiImgUrls","aiImgUrlsDesc"]];
+  const mm=$("#aiImageModes");
+  if(mm)mm.innerHTML=modes.map(m=>'<button class="ai-imgmode" type="button" data-ai-imgmode="'+m[0]
+    +'" aria-pressed="'+(aiWiz.imageMode===m[0]?"true":"false")+'"><b>'+esc(t(m[1]))+"</b><span>"
+    +esc(t(m[2]))+"</span></button>").join("");
+  const cl=$("#aiContentLang");
+  if(cl){const cur=aiWiz.contentLang;
+    cl.innerHTML=[["auto",t("aiLangAuto")],["fr",t("aiLangFr")],["en",t("aiLangEn")]]
+      .map(o=>'<option value="'+o[0]+'"'+(cur===o[0]?" selected":"")+">"+esc(o[1])+"</option>").join("");}
+  aiUpdateImageStep();aiUpdateInfoVisibility();
+}
+function aiUpdateImageStep(){
+  const desc=$("#aiImageDescWrap"),urls=$("#aiImageUrlsWrap");
+  if(desc)desc.hidden=!(aiWiz.imageMode==="ai"||aiWiz.imageMode==="banner");
+  if(urls)urls.hidden=aiWiz.imageMode!=="urls";
+  const pn=$("#aiPolliNote");if(pn)pn.hidden=aiWiz.imageMode!=="ai";
+  const bn=$("#aiBannerNote");if(bn)bn.hidden=aiWiz.imageMode!=="banner";
+}
+function aiUpdateInfoVisibility(){
+  const type=aiResolvedType();
+  document.querySelectorAll("[data-info-for]").forEach(el=>{
+    el.hidden=el.getAttribute("data-info-for").split(" ").indexOf(type)<0;
+  });
+}
+function aiUpdateDetected(){
+  const el=$("#aiDetected");if(!el)return;
+  const inf=aiInfer(aiWiz.prompt);
+  const tags=[];
+  if(inf.type)tags.push(t("aiType_"+inf.type));
+  if(inf.style)tags.push(t("aiStyle_"+inf.style));
+  if(inf.tone)tags.push(t("aiTone_"+inf.tone));
+  if(inf.subject)tags.push(inf.subject);
+  if(inf.pct)tags.push("-"+inf.pct+"%");
+  el.innerHTML=tags.length
+    ?"<span>"+esc(t("aiDetected"))+"</span>"+tags.map(x=>'<span class="tag">'+esc(x)+"</span>").join("")
+    :"<span>"+esc(t("aiDetectedNone"))+"</span>";
+}
+function aiPrefillImagePrompt(){
+  if(aiWiz.imagePromptDirty)return;
+  const base=aiBaseOpts();
+  aiWiz.imagePrompt=aiImagePrompt(Object.assign({},base,{accent:aiWiz.accent}),base.subject);
+  const f=$("#aiImagePrompt");if(f)f.value=aiWiz.imagePrompt;
+}
+function aiShowStep(n){
+  aiWiz.step=Math.min(4,Math.max(1,n));
+  document.querySelectorAll("[data-ai-step]").forEach(s=>{
+    s.hidden=+s.getAttribute("data-ai-step")!==aiWiz.step;});
+  const bar=$("#aiProgressBar");if(bar)bar.style.width=(aiWiz.step*25)+"%";
+  const lbl=$("#aiStepLabel");if(lbl)lbl.textContent=t("aiStepOf",{n:aiWiz.step});
+  const dots=$("#aiDots");
+  if(dots)dots.innerHTML=[1,2,3,4].map(i=>'<i class="'+(i<=aiWiz.step?"on":"")+'"></i>').join("");
+  const back=$("#aiBack");if(back)back.hidden=aiWiz.step===1;
+  const next=$("#aiNext");
+  if(next)next.textContent=aiWiz.step===4?t("aiGenerateFinal"):t("aiNext");
+  if(aiWiz.step===4)aiPrefillImagePrompt();
+  aiUpdateInfoVisibility();
+}
+function aiSyncInputs(){
+  const set=(id,v)=>{const e=$(id);if(e)e.value=v||"";};
+  set("#aiPrompt",aiWiz.prompt);set("#aiInfoTitle",aiWiz.infos.title);
+  set("#aiInfoServer",aiWiz.infos.server);set("#aiInfoDate",aiWiz.infos.date);
+  set("#aiInfoLink",aiWiz.infos.link);set("#aiInfoReward",aiWiz.infos.reward);
+  set("#aiInfoPlaces",aiWiz.infos.places);set("#aiImagePrompt",aiWiz.imagePrompt);
+  set("#aiImageUrl1",aiWiz.imageUrls[0]);set("#aiImageUrl2",aiWiz.imageUrls[1]);
+  const aa=$("#aiAccentAuto");if(aa)aa.checked=aiWiz.accentAuto;
+  const ac=$("#aiAccent");if(ac){ac.value=aiWiz.accent;ac.disabled=aiWiz.accentAuto;}
+  const chk=(id,v)=>{const e=$(id);if(e)e.checked=!!v;};
+  chk("#aiElGallery",aiWiz.elements.gallery);chk("#aiElLink",aiWiz.elements.link);
+  chk("#aiElBot",aiWiz.elements.bot);chk("#aiElSelect",aiWiz.elements.select);
+  chk("#aiElSep",aiWiz.elements.sep);
+}
+function aiRenderDynamic(){
+  aiRenderChips();aiUpdateDetected();aiShowStep(aiWiz.step);aiRenderResults();
+}
+const AI_SURPRISE={
+  fr:["tournoi Minecraft rétro avec inscription","bienvenue serveur anime pastel","règles strictes mais fun","giveaway Nitro ce week-end","maintenance ce soir","recrutement staff gaming","promo boutique -30%","sondage : quel jeu pour la prochaine soirée ?","présentation de notre projet photo","annonce mystérieuse sombre et gothique","soirée cinéma nature et chill","partenariat avec un serveur gaming"],
+  en:["retro Minecraft tournament with sign-up","pastel anime server welcome","strict but fun rules","Nitro giveaway this weekend","maintenance tonight","gaming staff recruitment","shop promo -30%","poll: which game for the next game night?","showcase of our photography project","mysterious dark gothic announcement","chill nature movie night","partnership with a gaming server"]
+};
+function aiSurprise(){
+  const pool=AI_SURPRISE[lang]||AI_SURPRISE.fr;
+  aiWiz.prompt=pool[Math.floor(Math.random()*pool.length)];
+  aiWiz.type="auto";aiWiz.style="auto";aiWiz.tone="auto";
+  aiWiz.density=["light","balanced","balanced","rich"][Math.floor(Math.random()*4)];
+  aiWiz.elements={gallery:true,link:true,bot:Math.random()<.4,select:Math.random()<.35,sep:true};
+  aiWiz.imageMode=["banner","banner","ai","none"][Math.floor(Math.random()*4)];
+  aiWiz.accentAuto=true;aiWiz.imagePromptDirty=false;
+  aiWiz.infos={title:"",server:aiWiz.infos.server,date:"",link:"",reward:"",places:""};
+  aiSyncInputs();aiRenderChips();aiUpdateDetected();aiPrefillImagePrompt();aiSaveSettings();
+  aiGenerate3();
+}
+function initAi(){
+  aiLoadSettings();aiSyncInputs();aiRenderDynamic();
+  const drawer=$("#aiDrawer");if(!drawer)return;
+  drawer.addEventListener("click",e=>{
+    const q=s=>e.target.closest(s);
+    let b;
+    if(b=q("[data-ai-example]")){aiWiz.prompt=t(b.getAttribute("data-ai-example"));
+      $("#aiPrompt").value=aiWiz.prompt;aiUpdateDetected();aiUpdateInfoVisibility();
+      aiPrefillImagePrompt();aiSaveSettings();return;}
+    if(b=q("[data-ai-type]")){aiWiz.type=b.getAttribute("data-ai-type");}
+    else if(b=q("[data-ai-style]")){aiWiz.style=b.getAttribute("data-ai-style");}
+    else if(b=q("[data-ai-tone]")){aiWiz.tone=b.getAttribute("data-ai-tone");}
+    else if(b=q("[data-ai-density]")){aiWiz.density=b.getAttribute("data-ai-density");}
+    else if(b=q("[data-ai-imgmode]")){aiWiz.imageMode=b.getAttribute("data-ai-imgmode");}
+    else if(b=q("[data-ai-again]")){aiGenerate3();return;}
+    else if(b=q("[data-ai-use]")){aiUseProposal(+b.getAttribute("data-ai-use"));return;}
+    else if(b=q("[data-ai-save]")){aiSaveProposal(+b.getAttribute("data-ai-save"));return;}
+    else if(b=q("[data-ai-download]")){aiDownloadImage(+b.getAttribute("data-ai-download"));return;}
+    else if(b=q("[data-ai-fallback]")){aiFallbackBanner(+b.getAttribute("data-ai-fallback"));return;}
+    else if(b=q("[data-ai-refine]")){aiRefine(+b.getAttribute("data-i"),b.getAttribute("data-ai-refine"));return;}
+    else if(b=q("[data-ai-copy]")){
+      const seed=aiProposalSeed(aiProposals[+b.getAttribute("data-ai-copy")]);
+      const done=()=>toast(t("aiSeedCopied"));
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(seed).then(done).catch(()=>toast(t("copyFail")));
+      else toast(t("copyFail"));
+      return;
+    }
+    else return;
+    aiRenderChips();aiPrefillImagePrompt();aiSaveSettings();
+  });
+  drawer.addEventListener("input",e=>{
+    const id=e.target.id;
+    if(id==="aiPrompt"){aiWiz.prompt=e.target.value;aiUpdateDetected();aiUpdateInfoVisibility();aiPrefillImagePrompt();}
+    else if(id==="aiInfoTitle")aiWiz.infos.title=e.target.value;
+    else if(id==="aiInfoServer")aiWiz.infos.server=e.target.value;
+    else if(id==="aiInfoDate")aiWiz.infos.date=e.target.value;
+    else if(id==="aiInfoLink")aiWiz.infos.link=e.target.value.trim();
+    else if(id==="aiInfoReward")aiWiz.infos.reward=e.target.value;
+    else if(id==="aiInfoPlaces")aiWiz.infos.places=e.target.value;
+    else if(id==="aiImagePrompt"){aiWiz.imagePrompt=e.target.value;aiWiz.imagePromptDirty=true;}
+    else if(id==="aiImageUrl1")aiWiz.imageUrls[0]=e.target.value.trim();
+    else if(id==="aiImageUrl2")aiWiz.imageUrls[1]=e.target.value.trim();
+    else if(id==="aiAccent"){aiWiz.accent=e.target.value;aiPrefillImagePrompt();}
+    else return;
+    aiSaveSettings();
+  });
+  drawer.addEventListener("change",e=>{
+    const id=e.target.id;
+    if(id==="aiAccentAuto"){aiWiz.accentAuto=e.target.checked;
+      $("#aiAccent").disabled=aiWiz.accentAuto;}
+    else if(id==="aiContentLang")aiWiz.contentLang=e.target.value;
+    else if(id==="aiElGallery")aiWiz.elements.gallery=e.target.checked;
+    else if(id==="aiElLink")aiWiz.elements.link=e.target.checked;
+    else if(id==="aiElBot")aiWiz.elements.bot=e.target.checked;
+    else if(id==="aiElSelect")aiWiz.elements.select=e.target.checked;
+    else if(id==="aiElSep")aiWiz.elements.sep=e.target.checked;
+    else return;
+    aiSaveSettings();
+  });
+  $("#aiNext").addEventListener("click",()=>{
+    if(aiWiz.step<4)aiShowStep(aiWiz.step+1);else aiGenerate3();
+  });
+  $("#aiSkip").addEventListener("click",()=>{
+    if(aiWiz.step<4)aiShowStep(aiWiz.step+1);else aiGenerate3();
+  });
+  $("#aiBack").addEventListener("click",()=>aiShowStep(aiWiz.step-1));
+  $("#aiQuick").addEventListener("click",aiGenerate3);
+  $("#aiSurprise").addEventListener("click",aiSurprise);
+  $("#aiSeedRestore").addEventListener("click",()=>{
+    try{
+      const payload=aiDecodeSeed($("#aiSeedInput").value);
+      aiLastBase=payload.opts;
+      aiProposals=[aiMakeProposal(payload.opts,payload.seedInt,payload.variant,payload.imageSeed||0)];
+      aiRenderResults();toast(t("aiRestored"));
+      const r=$("#aiResults");if(r)r.scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(err){toast(t("aiInvalidSeed"));}
+  });
+  const undoBtn=$("#aiUndoBtn"),dismissBtn=$("#aiUndoDismiss");
+  if(undoBtn)undoBtn.addEventListener("click",()=>{
+    if(!aiUndoState)return;
+    const u=aiUndoState;aiUndoState=null;
+    applyComposition(u.name,u.created,u.state,u.libId);
+    baselineSnapshot=u.baseline;scheduleAutosave();
+    $("#aiUndoBar").classList.remove("show");
+    toast(t("aiUndoDone"));
+  });
+  if(dismissBtn)dismissBtn.addEventListener("click",()=>{
+    aiUndoState=null;$("#aiUndoBar").classList.remove("show");});
+}
+
 /* ---------- Init ---------- */
 applyStaticI18n();
 try{
@@ -3305,6 +4516,7 @@ try{
 $("#compName").value=compName;
 refreshAll();
 renderLibrary();
+initAi();
 appReady=true;
 baselineSnapshot=snapshot();
 scheduleAutosave();

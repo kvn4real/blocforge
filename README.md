@@ -15,7 +15,8 @@ BlocForge est un éditeur visuel de messages Discord **Components V2** : compose
 - **Export en code** : JSON du payload, Python (requests + discord.py), JavaScript (fetch + discord.js) et cURL, avec bouton copier
 - **Sauvegarde locale** : brouillon automatique restauré au rechargement et bibliothèque « Mes embeds » dans le navigateur
 - **Fichiers `.blocforge`** : format propre à BlocForge pour exporter/importer et partager tes compositions (signature, version, somme de contrôle, mot de passe optionnel avec chiffrement AES-GCM). L'URL du webhook n'est jamais incluse dans les fichiers exportés
-- **Modèles prêts à l'emploi**, import JSON, validation des limites Discord (40 composants, 4 000 caractères de texte…)
+- **Templates IA illimités** : parcours guidé en 4 étapes sautables (type + phrase libre, ambiance, infos, images) ou mode rapide en une phrase, 3 propositions variées à chaque génération (12 types, 8 styles, 5 tons, FR/EN), raffinements en un tap, graine reproductible. Images au choix : bannière générée instantanément dans le navigateur (jointe en pièce jointe à l'envoi, téléchargeable) ou image IA décrite via Pollinations (gratuit, lent, limites affichées dans l'outil)
+- Import JSON, validation des limites Discord (40 composants, 4 000 caractères de texte…)
 - **Responsive** : utilisable sur mobile, palette de blocs en dock tactile
 
 ## Limites Discord à connaître
