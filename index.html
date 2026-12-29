@@ -405,6 +405,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
 .btn.generate:hover{background:linear-gradient(90deg,var(--blurple-h),#7e22ce)}
 .ai-quick .btn.generate,.ai-nav .btn.generate{flex:1.7}
 .ai-imgmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:561px){.ai-imgmode:last-child{grid-column:span 2}}
 .ai-imgmode{text-align:left;background:var(--bg3);border:1.5px solid var(--border2);border-radius:10px;padding:11px 12px;color:var(--text)}
 .ai-imgmode b{display:block;font-size:14.5px;color:#fff;margin-bottom:2px}
 .ai-imgmode span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
@@ -633,7 +634,6 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
       </div>
       <div class="field"><label data-i18n="aiElements">Éléments à inclure</label>
         <div class="ai-checks">
-          <label class="check"><input type="checkbox" id="aiElGallery" checked> <span data-i18n="aiElGallery">Images côte à côte</span></label>
           <label class="check"><input type="checkbox" id="aiElLink" checked> <span data-i18n="aiElLink">Boutons lien</span></label>
           <label class="check"><input type="checkbox" id="aiElBot"> <span data-i18n="aiElBot">Boutons bot</span></label>
           <label class="check"><input type="checkbox" id="aiElSelect"> <span data-i18n="aiElSelect">Menu Select</span></label>
@@ -652,7 +652,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}dialog h3{margin:0 0 12px;font-famil
       <div id="aiImageUrlsWrap" hidden>
         <div class="field" style="margin-top:14px"><label for="aiImageUrl1" data-i18n="aiImageUrl1">URL de l'image 1</label>
           <input id="aiImageUrl1" type="url" placeholder="https://…" spellcheck="false"></div>
-        <div class="field"><label for="aiImageUrl2" data-i18n="aiImageUrl2">URL de l'image 2 (côte à côte)</label>
+        <div class="field"><label for="aiImageUrl2" data-i18n="aiImageUrl2">URL de l'image 2 (optionnel — côte à côte)</label>
           <input id="aiImageUrl2" type="url" placeholder="https://…" spellcheck="false"></div>
       </div>
       <div class="note warn" id="aiPolliNote" style="margin-top:12px" data-i18n-html="aiPolliNote">Image IA via le service gratuit <b>Pollinations</b> : génération <b>lente</b> (environ 1 image toutes les 45 secondes en gratuit), <b>petit logo</b> du service sur l'image, qualité variable. Les templates s'affichent tout de suite, l'image arrive quand elle est prête, et tu peux basculer en un clic vers la bannière générée si ça traîne.</div>
@@ -920,9 +920,10 @@ fr:{
   aiEx1:"Tournoi Valorant néon avec inscription",aiEx2:"Bienvenue serveur gaming",aiEx3:"Règles strictes mais fun",
   aiEx4:"Giveaway Nitro",aiEx5:"Maintenance ce soir",aiEx6:"Promo boutique -30%",
   aiDetected:"Compris :",aiDetectedNone:"Décris ton idée ou laisse tout en auto, puis génère.",
+  aiDetectedGallery:"Galerie (plusieurs images)",aiDetectedNoImage:"Sans image",
   aiType:"Type",aiStyle:"Style visuel",aiTone:"Ton",aiDensity:"Densité",aiContentLang:"Langue du contenu",
   aiAccent:"Couleur d'accent",aiAccentAuto:"Auto",aiElements:"Éléments à inclure",
-  aiElGallery:"Images côte à côte",aiElLink:"Boutons lien",aiElBot:"Boutons bot",aiElSelect:"Menu Select",aiElSep:"Séparateurs",
+  aiElLink:"Boutons lien",aiElBot:"Boutons bot",aiElSelect:"Menu Select",aiElSep:"Séparateurs",
   aiGenerate:"✨ Générer 3 propositions",aiAgain:"↻ Encore",aiSurprise:"🎲 Surprends-moi",
   aiSeedLabel:"Retrouver une génération (graine)",aiSeedPh:"Colle une graine copiée depuis une proposition…",
   aiSeedRestore:"Retrouver",aiSeedHint:"Chaque proposition affiche sa graine : copie-la pour régénérer exactement le même template plus tard.",
@@ -951,12 +952,13 @@ fr:{
   aiInfoDate:"Date et heure",aiInfoLink:"Lien principal (inscription, boutique…)",
   aiInfoReward:"Récompense / lot",aiInfoPlaces:"Nombre de places",
   aiImgNone:"Aucune image",aiImgNoneDesc:"Texte et boutons seulement, épuré.",
-  aiImgBanner:"Bannière générée",aiImgBannerDesc:"Instantanée, aux couleurs de ton style, jointe à l'envoi.",
-  aiImgAi:"Image IA (décrite)",aiImgAiDesc:"Une vraie illustration générée depuis ta description. Plus lent.",
-  aiImgUrls:"Mes URLs",aiImgUrlsDesc:"Tes propres images, collées en URL.",
+  aiImgBanner:"1 bannière générée",aiImgBannerDesc:"Une seule image, instantanée, aux couleurs de ton style, jointe à l'envoi.",
+  aiImgAi:"1 image IA (décrite)",aiImgAiDesc:"Une seule illustration générée depuis ta description. Plus lent.",
+  aiImgGallery:"Galerie : plusieurs images côte à côte",aiImgGalleryDesc:"2 bannières générées côte à côte. Uniquement si tu le demandes.",
+  aiImgUrls:"Mes URLs",aiImgUrlsDesc:"Tes propres images en URL : 1 seule, ou 2 côte à côte si tu remplis les deux champs.",
   aiImagePromptLabel:"Description de l'image (pré-remplie pour toi, modifiable)",
   aiImagePromptHint:"En anglais = meilleurs résultats pour l'image IA. Pour la bannière, le titre et les couleurs sont utilisés.",
-  aiImageUrl1:"URL de l'image 1",aiImageUrl2:"URL de l'image 2 (côte à côte)",
+  aiImageUrl1:"URL de l'image 1",aiImageUrl2:"URL de l'image 2 (optionnel — côte à côte)",
   aiPolliNote:"Image IA via le service gratuit <b>Pollinations</b> : génération <b>lente</b> (environ 1 image toutes les 45 secondes en gratuit), <b>petit logo</b> du service sur l'image, qualité variable. Les templates s'affichent tout de suite, l'image arrive quand elle est prête, et tu peux basculer en un clic vers la bannière générée si ça traîne.",
   aiBannerNote:"La <b>bannière générée</b> est créée instantanément dans ton navigateur (dégradés, motifs, ton titre). À l'envoi, elle est <b>jointe en pièce jointe</b> pour que Discord l'affiche vraiment, et elle voyage dans les sauvegardes <b>.blocforge</b>.",
   aiResultsTitle:"Tes propositions",aiAgain3:"↻ Encore 3",aiRefine:"Affiner :",
@@ -1191,9 +1193,10 @@ en:{
   aiEx1:"Neon Valorant tournament with sign-up",aiEx2:"Gaming server welcome",aiEx3:"Strict but fun rules",
   aiEx4:"Nitro giveaway",aiEx5:"Maintenance tonight",aiEx6:"Shop promo -30%",
   aiDetected:"Understood:",aiDetectedNone:"Describe your idea or leave everything on auto, then generate.",
+  aiDetectedGallery:"Gallery (several images)",aiDetectedNoImage:"No image",
   aiType:"Type",aiStyle:"Visual style",aiTone:"Tone",aiDensity:"Density",aiContentLang:"Content language",
   aiAccent:"Accent color",aiAccentAuto:"Auto",aiElements:"Elements to include",
-  aiElGallery:"Side-by-side images",aiElLink:"Link buttons",aiElBot:"Bot buttons",aiElSelect:"Select menu",aiElSep:"Separators",
+  aiElLink:"Link buttons",aiElBot:"Bot buttons",aiElSelect:"Select menu",aiElSep:"Separators",
   aiGenerate:"✨ Generate 3 proposals",aiAgain:"↻ More",aiSurprise:"🎲 Surprise me",
   aiSeedLabel:"Retrieve a generation (seed)",aiSeedPh:"Paste a seed copied from a proposal…",
   aiSeedRestore:"Retrieve",aiSeedHint:"Each proposal shows its seed: copy it to regenerate the exact same template later.",
@@ -1222,12 +1225,13 @@ en:{
   aiInfoDate:"Date and time",aiInfoLink:"Main link (sign-up, shop…)",
   aiInfoReward:"Reward / prize",aiInfoPlaces:"Number of spots",
   aiImgNone:"No image",aiImgNoneDesc:"Text and buttons only, clean.",
-  aiImgBanner:"Generated banner",aiImgBannerDesc:"Instant, in your style's colors, attached when sending.",
-  aiImgAi:"AI image (described)",aiImgAiDesc:"A real illustration generated from your description. Slower.",
-  aiImgUrls:"My URLs",aiImgUrlsDesc:"Your own images, pasted as URLs.",
+  aiImgBanner:"1 generated banner",aiImgBannerDesc:"A single image, instant, in your style's colors, attached when sending.",
+  aiImgAi:"1 AI image (described)",aiImgAiDesc:"A single illustration generated from your description. Slower.",
+  aiImgGallery:"Gallery: several images side by side",aiImgGalleryDesc:"2 generated banners side by side. Only if you ask for it.",
+  aiImgUrls:"My URLs",aiImgUrlsDesc:"Your own images as URLs: just 1, or 2 side by side if you fill both fields.",
   aiImagePromptLabel:"Image description (pre-filled for you, editable)",
   aiImagePromptHint:"English works best for the AI image. For the banner, your title and colors are used.",
-  aiImageUrl1:"Image 1 URL",aiImageUrl2:"Image 2 URL (side by side)",
+  aiImageUrl1:"Image 1 URL",aiImageUrl2:"Image 2 URL (optional — side by side)",
   aiPolliNote:"AI image via the free <b>Pollinations</b> service: <b>slow</b> generation (about 1 image every 45 seconds on the free tier), a <b>small service logo</b> on the image, variable quality. Templates show up right away, the image arrives when ready, and you can switch to a generated banner in one click if it takes too long.",
   aiBannerNote:"The <b>generated banner</b> is created instantly in your browser (gradients, patterns, your title). When sending, it is <b>attached as a file</b> so Discord really displays it, and it travels inside <b>.blocforge</b> saves.",
   aiResultsTitle:"Your proposals",aiAgain3:"↻ 3 more",aiRefine:"Refine:",
@@ -3601,8 +3605,16 @@ function aiInfer(prompt){
   let subject=null;
   for(const [kws,label] of AI_TOPICS)if(kws.some(w=>p.includes(w))){subject=label;break;}
   const pctM=/(\d{1,2})\s?%/.exec(prompt||"");
+  /* images : plusieurs côte à côte seulement si demandé explicitement */
+  const galleryKw=["galerie","gallery","plusieurs images","images cote a cote","cote a cote",
+    "side by side","multiple images","several images","2 images","deux images","two images",
+    "3 images","trois images","three images","grille d'images","image grid"];
+  const noImgKw=["sans image","aucune image","pas d'image","no image","no images",
+    "without image","without images","texte seulement","text only"];
+  const images=noImgKw.some(w=>p.includes(w))?"none"
+    :galleryKw.some(w=>p.includes(w))?"gallery":null;
   return{type:find(AI_TYPE_KW),style:find(AI_STYLE_KW),tone:find(AI_TONE_KW),
-    subject,pct:pctM?pctM[1]:null};
+    subject,pct:pctM?pctM[1]:null,images};
 }
 function aiDefaultTs(prompt){
   const p=aiNorm(prompt);const d=new Date();
@@ -4000,7 +4012,9 @@ function aiCompose(opts,seedInt,variant,imageSeed){
   const quote=opts.density==="rich"||(opts.density==="balanced"&&rng()<.5)?F(aiPick(rng,bank.quotes)):"";
   const footer=F(aiPick(rng,bank.footers));
   const closer=opts.density==="rich"&&rng()<.6?aiPick(rng,toneDef.close):"";
-  /* images */
+  /* images : une seule par défaut (ou aucune selon densité/type).
+     Plusieurs images côte à côte uniquement si demandé explicitement
+     (mode galerie, mots-clés dans la phrase, ou 2 URLs fournies). */
   const attachments=[];let galleryItems=[],thumbUrl="";
   const imgTitle=aiStripMd(title),imgServer=inf.server||"";
   const mkBanner=(w,h,i,suffix)=>{
@@ -4009,21 +4023,37 @@ function aiCompose(opts,seedInt,variant,imageSeed){
       style:opts.style,accent,title:imgTitle,server:imgServer,deco:styleDef.deco})});
     return "attachment://"+fn;
   };
-  if(opts.imageMode==="banner"){
-    galleryItems=[mkBanner(1200,675,0,"banner"),mkBanner(1200,675,1,"banner")]
-      .map(u=>({url:u,description:imgTitle,spoiler:false}));
-    thumbUrl=mkBanner(600,600,2,"thumb");
-  }else if(opts.imageMode==="ai"){
-    const p=opts.imagePrompt||aiImagePrompt(opts,subject);
-    const base=(seedInt%100000)+imageSeed*1000;
-    galleryItems=[0,1].map(i=>({url:aiPollinationsUrl(p,1200,675,base+i),description:imgTitle,spoiler:false}));
-    thumbUrl=aiPollinationsUrl(p,600,600,base+2);
-  }else if(opts.imageMode==="urls"){
-    const urls=(opts.imageUrls||[]).filter(u=>isUrl(u));
-    galleryItems=urls.slice(0,2).map(u=>({url:u,description:imgTitle,spoiler:false}));
-    thumbUrl=urls[0]||"";
+  const layout=variant%3;
+  const imgMode=opts.imageMode||"banner";
+  const userUrls=imgMode==="urls"?(opts.imageUrls||[]).filter(u=>isUrl(u)).slice(0,2):[];
+  const multi=imgMode==="gallery"||userUrls.length>1;
+  /* plan image unique : vignette de section ou pleine largeur, parfois aucune */
+  let imgPlan="none";
+  if(multi)imgPlan="gallery";
+  else if(imgMode!=="none"&&(imgMode!=="urls"||userUrls.length===1)){
+    imgPlan=layout===1?"wide":"thumb";
+    if(imgPlan==="thumb"&&layout===2&&opts.density==="light")imgPlan="wide";
+    const texty=["regles","maintenance","sondage"].indexOf(opts.type)>=0;
+    const noneVariant=((opts.imgSalt||0)+2)%3;
+    if(!opts.imgForce&&variant===noneVariant
+      &&(opts.density==="light"||texty||(opts.density==="balanced"&&rng()<.5)))
+      imgPlan="none";
   }
-  const hasGallery=opts.elements.gallery&&galleryItems.length>0;
+  const singleItem=u=>({url:u,description:imgTitle,spoiler:false});
+  if(imgPlan==="gallery"){
+    galleryItems=imgMode==="urls"?userUrls.map(singleItem)
+      :[mkBanner(1200,675,0,"banner"),mkBanner(1200,675,1,"banner")].map(singleItem);
+  }else if(imgPlan==="wide"||imgPlan==="thumb"){
+    const wide=imgPlan==="wide";
+    let u="";
+    if(imgMode==="banner")u=wide?mkBanner(1200,675,0,"banner"):mkBanner(600,600,0,"thumb");
+    else if(imgMode==="ai"){
+      const pr=opts.imagePrompt||aiImagePrompt(opts,subject);
+      u=aiPollinationsUrl(pr,wide?1200:600,wide?675:600,(seedInt%100000)+imageSeed*1000);
+    }else if(imgMode==="urls")u=userUrls[0];
+    if(wide)galleryItems=[singleItem(u)];else thumbUrl=u;
+  }
+  const hasGallery=galleryItems.length>0;
   const hasThumb=!!thumbUrl;
   /* boutons */
   const linkBtns=opts.elements.link?aiPickN(rng,bank.links,opts.density==="light"?1:2)
@@ -4035,7 +4065,6 @@ function aiCompose(opts,seedInt,variant,imageSeed){
   const sep=(large)=>({type:"separator",divider:true,spacing:large?2:1});
   const txt=c=>({type:"text",content:c});
   const children=[];
-  const layout=variant%3;
   if(layout===0&&hasThumb){
     children.push({type:"section",texts:[title,(opener?opener+"\n":"")+intro],
       acc:"thumbnail",thumbUrl,thumbDesc:imgTitle,thumbSpoiler:false,button:blankButton(5)});
@@ -4090,7 +4119,7 @@ function aiDecodeSeed(str){
 const AI_SETTINGS_KEY="blocforge-ai-settings";
 let aiWiz={step:1,prompt:"",type:"auto",style:"auto",tone:"auto",density:"balanced",
   contentLang:"auto",accentAuto:true,accent:"#a855f7",
-  elements:{gallery:true,link:true,bot:false,select:false,sep:true},
+  elements:{link:true,bot:false,select:false,sep:true},
   infos:{title:"",server:"",date:"",link:"",reward:"",places:""},
   imageMode:"banner",imagePrompt:"",imagePromptDirty:false,imageUrls:["",""]};
 let aiProposals=[],aiLastBase=null,aiUndoState=null;
@@ -4102,7 +4131,7 @@ function aiSaveSettings(){try{localStorage.setItem(AI_SETTINGS_KEY,JSON.stringif
 function aiLoadSettings(){
   try{const s=JSON.parse(localStorage.getItem(AI_SETTINGS_KEY)||"null");
     if(s&&typeof s==="object"){aiWiz=Object.assign(aiWiz,s);
-      aiWiz.elements=Object.assign({gallery:true,link:true,bot:false,select:false,sep:true},s.elements||{});
+      aiWiz.elements=Object.assign({link:true,bot:false,select:false,sep:true},s.elements||{});
       aiWiz.infos=Object.assign({title:"",server:"",date:"",link:"",reward:"",places:""},s.infos||{});
       aiWiz.step=1;}
   }catch(e){}
@@ -4137,7 +4166,7 @@ function aiMakeProposal(base,seedInt,variant,imageSeed){
   return{name:made.name,state:made.state,opts,seedInt,variant,imageSeed:imageSeed||0};
 }
 function aiGenerate3(){
-  const base=aiBaseOpts();aiLastBase=base;
+  const base=aiBaseOpts();base.imgSalt=Math.floor(Math.random()*3);aiLastBase=base;
   const seeds=new Set();aiProposals=[];
   for(let i=0;i<3;i++){
     let s;do{s=Math.floor(Math.random()*2147483647);}while(seeds.has(s));
@@ -4189,6 +4218,14 @@ function aiMiniButton(b){
 function aiProposalSeed(p){
   return aiEncodeSeed({v:1,opts:p.opts,seedInt:p.seedInt,variant:p.variant,imageSeed:p.imageSeed});
 }
+function aiProposalHasImage(p){
+  let found=false;
+  const walk=bs=>{for(const b of bs||[]){
+    if(b.type==="gallery"&&b.items&&b.items.some(it=>it.url))found=true;
+    if(b.type==="section"&&b.thumbUrl)found=true;
+    if(b.children)walk(b.children);}};
+  walk(p.state.blocks);return found;
+}
 function aiRenderResults(){
   const el=$("#aiResults");if(!el)return;
   if(!aiProposals.length){
@@ -4199,25 +4236,25 @@ function aiRenderResults(){
     +'<div class="ai-results">'
     +aiProposals.map((p,i)=>{
       const seed=aiProposalSeed(p);
-      const isAi=p.opts.imageMode==="ai",isBanner=p.opts.imageMode==="banner";
+      const isAi=p.opts.imageMode==="ai",isBanner=p.opts.imageMode==="banner"||p.opts.imageMode==="gallery",hasImg=aiProposalHasImage(p);
       return '<article class="ai-card" data-ai-card="'+i+'">'
         +'<div class="ai-card-head"><h3>'+esc(t("aiProposal",{n:i+1}))+" · "+esc(p.name)+"</h3>"
         +'<span class="ai-seed"><code title="'+esc(seed)+'">'+esc(seed)+"</code>"
         +'<button class="iconbtn" type="button" data-ai-copy="'+i+'" title="'+esc(t("aiCopySeed"))+'" aria-label="'+esc(t("aiCopySeed"))+'">⧉</button></span></div>'
         +'<div class="ai-mini"><div class="v2">'
         +p.state.blocks.map(b=>aiMiniBlock(b,p.state.attachments)).join("")+"</div></div>"
-        +(isAi?'<div class="ai-img-status" data-ai-status><span class="ai-spinner" aria-hidden="true"></span><span>'+esc(t("aiImgLoading"))+'</span>'
+        +(isAi&&hasImg?'<div class="ai-img-status" data-ai-status><span class="ai-spinner" aria-hidden="true"></span><span>'+esc(t("aiImgLoading"))+'</span>'
           +'<button class="chip" type="button" data-ai-fallback="'+i+'">'+esc(t("aiImgFallback"))+"</button></div>":"")
         +'<div class="ai-card-actions">'
         +'<button class="btn" type="button" data-ai-use="'+i+'">'+esc(t("aiUse"))+"</button>"
         +'<button class="btn secondary" type="button" data-ai-save="'+i+'">'+esc(t("aiSave"))+"</button>"
-        +((isBanner||isAi)?'<button class="btn secondary" type="button" data-ai-download="'+i+'">'+esc(t("aiDownloadImg"))+"</button>":"")
+        +((isBanner||isAi)&&hasImg?'<button class="btn secondary" type="button" data-ai-download="'+i+'">'+esc(t("aiDownloadImg"))+"</button>":"")
         +"</div>"
         +'<div class="ai-refine"><span class="ai-refine-label">'+esc(t("aiRefine"))+"</span>"
         +'<button class="chip" type="button" data-ai-refine="fun" data-i="'+i+'">'+esc(t("aiRefineFun"))+"</button>"
         +'<button class="chip" type="button" data-ai-refine="clean" data-i="'+i+'">'+esc(t("aiRefineClean"))+"</button>"
         +'<button class="chip" type="button" data-ai-refine="color" data-i="'+i+'">'+esc(t("aiRefineColor"))+"</button>"
-        +((isBanner||isAi)?'<button class="chip" type="button" data-ai-refine="image" data-i="'+i+'">'+esc(t("aiRefineImage"))+"</button>":"")
+        +((isBanner||isAi)&&hasImg?'<button class="chip" type="button" data-ai-refine="image" data-i="'+i+'">'+esc(t("aiRefineImage"))+"</button>":"")
         +"</div></article>";
     }).join("")+"</div>";
   /* état de chargement des images IA (sans bloquer l'affichage) */
@@ -4270,14 +4307,14 @@ function aiRefine(i,kind){
     const others=pal.filter(c=>c!==p.opts.accent);
     base.accentAuto=false;base.accent=others[Math.floor(Math.random()*others.length)]||base.accent;
   }
-  if(kind==="image"){imageSeed=p.imageSeed+1;}
+  if(kind==="image"){imageSeed=p.imageSeed+1;base.imgForce=true;}
   const seedInt=(kind==="image")?p.seedInt:Math.floor(Math.random()*2147483647);
   aiProposals[i]=aiMakeProposal(base,seedInt,p.variant,imageSeed);
   aiRenderResults();
 }
 function aiFallbackBanner(i){
   const p=aiProposals[i];if(!p)return;
-  const base=clone(p.opts);base.imageMode="banner";
+  const base=clone(p.opts);base.imageMode="banner";base.imgForce=true;
   aiProposals[i]=aiMakeProposal(base,p.seedInt,p.variant,p.imageSeed+1);
   aiRenderResults();
 }
@@ -4311,7 +4348,8 @@ function aiRenderChips(){
     [["light",t("aiDensity_light")],["balanced",t("aiDensity_balanced")],["rich",t("aiDensity_rich")]],
     aiWiz.density,"data-ai-density");
   const modes=[["none","aiImgNone","aiImgNoneDesc"],["banner","aiImgBanner","aiImgBannerDesc"],
-    ["ai","aiImgAi","aiImgAiDesc"],["urls","aiImgUrls","aiImgUrlsDesc"]];
+    ["ai","aiImgAi","aiImgAiDesc"],["gallery","aiImgGallery","aiImgGalleryDesc"],
+    ["urls","aiImgUrls","aiImgUrlsDesc"]];
   const mm=$("#aiImageModes");
   if(mm)mm.innerHTML=modes.map(m=>'<button class="ai-imgmode" type="button" data-ai-imgmode="'+m[0]
     +'" aria-pressed="'+(aiWiz.imageMode===m[0]?"true":"false")+'"><b>'+esc(t(m[1]))+"</b><span>"
@@ -4324,10 +4362,10 @@ function aiRenderChips(){
 }
 function aiUpdateImageStep(){
   const desc=$("#aiImageDescWrap"),urls=$("#aiImageUrlsWrap");
-  if(desc)desc.hidden=!(aiWiz.imageMode==="ai"||aiWiz.imageMode==="banner");
+  if(desc)desc.hidden=!(aiWiz.imageMode==="ai"||aiWiz.imageMode==="banner"||aiWiz.imageMode==="gallery");
   if(urls)urls.hidden=aiWiz.imageMode!=="urls";
   const pn=$("#aiPolliNote");if(pn)pn.hidden=aiWiz.imageMode!=="ai";
-  const bn=$("#aiBannerNote");if(bn)bn.hidden=aiWiz.imageMode!=="banner";
+  const bn=$("#aiBannerNote");if(bn)bn.hidden=!(aiWiz.imageMode==="banner"||aiWiz.imageMode==="gallery");
 }
 function aiUpdateInfoVisibility(){
   const type=aiResolvedType();
@@ -4342,11 +4380,21 @@ function aiUpdateDetected(){
   if(inf.type)tags.push(t("aiType_"+inf.type));
   if(inf.style)tags.push(t("aiStyle_"+inf.style));
   if(inf.tone)tags.push(t("aiTone_"+inf.tone));
+  if(inf.images==="gallery")tags.push(t("aiDetectedGallery"));
+  if(inf.images==="none")tags.push(t("aiDetectedNoImage"));
   if(inf.subject)tags.push(inf.subject);
   if(inf.pct)tags.push("-"+inf.pct+"%");
   el.innerHTML=tags.length
     ?"<span>"+esc(t("aiDetected"))+"</span>"+tags.map(x=>'<span class="tag">'+esc(x)+"</span>").join("")
     :"<span>"+esc(t("aiDetectedNone"))+"</span>";
+}
+/* Mots-clés explicites dans la phrase (« galerie », « sans image »…) :
+   ils règlent le mode image, modifiable ensuite à l'étape 4. */
+function aiApplyPromptImages(){
+  const inf=aiInfer(aiWiz.prompt);
+  if(inf.images&&aiWiz.imageMode!==inf.images){
+    aiWiz.imageMode=inf.images;aiRenderChips();
+  }
 }
 function aiPrefillImagePrompt(){
   if(aiWiz.imagePromptDirty)return;
@@ -4378,7 +4426,7 @@ function aiSyncInputs(){
   const aa=$("#aiAccentAuto");if(aa)aa.checked=aiWiz.accentAuto;
   const ac=$("#aiAccent");if(ac){ac.value=aiWiz.accent;ac.disabled=aiWiz.accentAuto;}
   const chk=(id,v)=>{const e=$(id);if(e)e.checked=!!v;};
-  chk("#aiElGallery",aiWiz.elements.gallery);chk("#aiElLink",aiWiz.elements.link);
+  chk("#aiElLink",aiWiz.elements.link);
   chk("#aiElBot",aiWiz.elements.bot);chk("#aiElSelect",aiWiz.elements.select);
   chk("#aiElSep",aiWiz.elements.sep);
 }
@@ -4394,7 +4442,7 @@ function aiSurprise(){
   aiWiz.prompt=pool[Math.floor(Math.random()*pool.length)];
   aiWiz.type="auto";aiWiz.style="auto";aiWiz.tone="auto";
   aiWiz.density=["light","balanced","balanced","rich"][Math.floor(Math.random()*4)];
-  aiWiz.elements={gallery:true,link:true,bot:Math.random()<.4,select:Math.random()<.35,sep:true};
+  aiWiz.elements={link:true,bot:Math.random()<.4,select:Math.random()<.35,sep:true};
   aiWiz.imageMode=["banner","banner","ai","none"][Math.floor(Math.random()*4)];
   aiWiz.accentAuto=true;aiWiz.imagePromptDirty=false;
   aiWiz.infos={title:"",server:aiWiz.infos.server,date:"",link:"",reward:"",places:""};
@@ -4402,13 +4450,13 @@ function aiSurprise(){
   aiGenerate3();
 }
 function initAi(){
-  aiLoadSettings();aiSyncInputs();aiRenderDynamic();
+  aiLoadSettings();aiApplyPromptImages();aiSyncInputs();aiRenderDynamic();
   const drawer=$("#aiDrawer");if(!drawer)return;
   drawer.addEventListener("click",e=>{
     const q=s=>e.target.closest(s);
     let b;
     if(b=q("[data-ai-example]")){aiWiz.prompt=t(b.getAttribute("data-ai-example"));
-      $("#aiPrompt").value=aiWiz.prompt;aiUpdateDetected();aiUpdateInfoVisibility();
+      $("#aiPrompt").value=aiWiz.prompt;aiApplyPromptImages();aiUpdateDetected();aiUpdateInfoVisibility();
       aiPrefillImagePrompt();aiSaveSettings();return;}
     if(b=q("[data-ai-type]")){aiWiz.type=b.getAttribute("data-ai-type");}
     else if(b=q("[data-ai-style]")){aiWiz.style=b.getAttribute("data-ai-style");}
@@ -4434,7 +4482,7 @@ function initAi(){
   });
   drawer.addEventListener("input",e=>{
     const id=e.target.id;
-    if(id==="aiPrompt"){aiWiz.prompt=e.target.value;aiUpdateDetected();aiUpdateInfoVisibility();aiPrefillImagePrompt();}
+    if(id==="aiPrompt"){aiWiz.prompt=e.target.value;aiApplyPromptImages();aiUpdateDetected();aiUpdateInfoVisibility();aiPrefillImagePrompt();}
     else if(id==="aiInfoTitle")aiWiz.infos.title=e.target.value;
     else if(id==="aiInfoServer")aiWiz.infos.server=e.target.value;
     else if(id==="aiInfoDate")aiWiz.infos.date=e.target.value;
@@ -4453,7 +4501,6 @@ function initAi(){
     if(id==="aiAccentAuto"){aiWiz.accentAuto=e.target.checked;
       $("#aiAccent").disabled=aiWiz.accentAuto;}
     else if(id==="aiContentLang")aiWiz.contentLang=e.target.value;
-    else if(id==="aiElGallery")aiWiz.elements.gallery=e.target.checked;
     else if(id==="aiElLink")aiWiz.elements.link=e.target.checked;
     else if(id==="aiElBot")aiWiz.elements.bot=e.target.checked;
     else if(id==="aiElSelect")aiWiz.elements.select=e.target.checked;
