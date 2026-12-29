@@ -6,8 +6,8 @@ BlocForge est un éditeur visuel de messages Discord **Components V2** : compose
 
 ## Fonctionnalités
 
-- **Blocs en glisser-déposer** : Container, Text Display, Section, Thumbnail, Media Gallery, Separator, Action Row (boutons), Select menus, File
-- **Édition directe dans l'aperçu** : clique sur un texte, une image, un bouton ou la couleur d'accent pour le modifier sur place, avec le markdown Discord rendu en direct
+- **Blocs en glisser-déposer** depuis un dock flottant : Container, Text Display, Section, Thumbnail, Media Gallery, Separator, Action Row (boutons), Select menus, File
+- **Tout se modifie dans l'aperçu**, sans panneau éditeur latéral : clique sur un texte, une image, un bouton ou la couleur d'accent pour le modifier sur place (markdown Discord rendu en direct), déplace les blocs par leur poignée, et ouvre les réglages avancés de chaque bloc en popover (⚙)
 - **Images côte à côte** : Media Gallery de 2 à 10 images en grille
 - **Envoi via webhook Discord** : colle ton URL de webhook, BlocForge envoie avec `with_components=true` et affiche les erreurs Discord en détail
 - **Export en code** : JSON du payload, Python (requests + discord.py), JavaScript (fetch + discord.js) et cURL, avec bouton copier
